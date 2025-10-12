@@ -5,7 +5,6 @@ Structuration du dépot git (dossiers et fichiers).
 Listing des premières tâches à accomplir et saisie de celles-ci dans le tableau de bord de GitLab 
 
 ## Eva
-
 - Création du prototype sur figma pour l'IHM (insérer lien ???)
 
 ## Maxence 
@@ -13,7 +12,6 @@ Listing des premières tâches à accomplir et saisie de celles-ci dans le table
 ## Antoine 
 
 ## Loïse 
-
 
 
 # Semaine 2 (du 13/10 au 19/10)

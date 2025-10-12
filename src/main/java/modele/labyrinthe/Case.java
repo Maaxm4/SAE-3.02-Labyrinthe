@@ -1,4 +1,23 @@
 package modele.labyrinthe;
 
 public class Case {
+    /*---Attributs :---*/
+    private int x;
+    private int y;
+
+    //Question des marquages et murs (cf. classe Labyritnhe)
+
+    /*---Constructeur :---*/
+    public Case(int x, int y){
+        this.x=x;
+        this.y=y;
+    }
+
+    /*---Getters :---*/
+    public int[] getCoordonnees(){
+        return new int[]{this.x, this.y};
+    }
+
+    /*--- Méthodes :---*/
+    // Les autres méthodes dépendront de comment on voit les choses pour murs et marquages
 }

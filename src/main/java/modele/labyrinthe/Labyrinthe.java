@@ -1,4 +1,56 @@
 package modele.labyrinthe;
+import java.util.*;
 
 public class Labyrinthe {
+    /*---Attributs :---*/
+    private final int LARGEUR;
+    private final int HAUTEUR;
+    private Case[][] grille;
+    private int[] coordEntree= new int[2]; //final ?
+    private int[] coordSortie= new int[2]; // final ?
+    private int[] coordJoueur = new int[2];
+    private Difficulte difficulte;
+
+    /*---Constructeur :---*/
+    public Labyrinthe(int l, int h, Difficulte d){
+        this.LARGEUR=l;
+        this.HAUTEUR=h;
+        this.difficulte=d;
+        this.grille= new Case[LARGEUR][HAUTEUR];
+        //voir pour ajouter coordonnées entrée et sortie au labyrinthe
+    }
+
+    /*---Setters :---*/
+    public void setCoordJoueur(int x, int y){
+        this.coordJoueur[0]=x;
+        this.coordJoueur[1]=y;
+    }
+    public void setCoordEntree(int x, int y){}
+    public void setCoordSortie(int x, int y){}
+
+    /*---Getters :---*/
+    public int[] getCoordEntree(){return this.coordEntree;}
+    public int[] getCoordSortie(){return this.coordSortie;}
+    public int[] getCoordJoueur(){return this.coordJoueur;}
+
+    /*---Méthodes :---*/
+    /*Génération des murs du labyrinthe :*/
+    public void genererMurs(){
+        // à faire selon difficulté
+    }
+
+    /*Changement de position du joueur dans le labyrinthe*/
+    public void deplacerJoueur(Direction d){}
+
+    /*Pile de case représentant le chemin vers la sortie*/
+    public Stack<Case> cheminSortie(){
+        //est ce qu'on se base sur le TP de quali dév ?
+    }
+
+    /*---Affichage :---*/
+    public void afficherGrille(){}
+
+    // pour ce qui est des murs et du marquage de chemin (joueur et réponse de sortie)
+    // on le fait dans case ou ici dans labyrinthe ?
+
 }

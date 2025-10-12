@@ -18,10 +18,9 @@ Celui est composé des membres suivants :
 
 Dans le but de mener à bien cette SAE, nous avons dans un premier temps établit un diagramme de cas d'utilisation.  
 
-*INSERER DIAG*
+![Diagramme de cas d'utilisation](./img/DiagCas.png "Diagramme de cas d'utilisation")
 
 Suite à ce *diagramme de cas d'utilisation*, nous pouvons décrire, dans un second temps, les *fiches techniques* suivantes :
-
 ___
 **Système :** Jeu de labyrinthe  
 **Cas d'utilisation :** Charger un profil  
