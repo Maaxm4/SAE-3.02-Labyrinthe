@@ -13,6 +13,7 @@ public class PartieLibre extends Partie{
     /*---Méthodes :*/
     @Override
     public void demarrerPartie() {
+        this.labyrinthe.genererMurs();
 
     }
 

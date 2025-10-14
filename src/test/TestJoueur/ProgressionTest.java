@@ -1,5 +1,7 @@
-package modele.joueur;
+package test.TestJoueur;
 
+import modele.joueur.Etape;
+import modele.joueur.Progression;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

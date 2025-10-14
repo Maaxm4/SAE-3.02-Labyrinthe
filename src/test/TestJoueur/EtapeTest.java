@@ -1,10 +1,18 @@
-package modele.joueur;
+package test.TestJoueur;
 
+import modele.joueur.Defi;
+import modele.joueur.Etape;
 import modele.labyrinthe.Difficulte;
 import modele.labyrinthe.Labyrinthe;
 import org.junit.jupiter.api.Test;
+import org.testng.annotations.Test;
 
+import static junit.framework.TestCase.assertEquals;
+import static junit.framework.TestCase.assertNotNull;
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.testng.Assert.assertNull;
+
 class EtapeTest {
 
     private Defi[] defis;

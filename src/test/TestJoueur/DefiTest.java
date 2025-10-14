@@ -1,10 +1,13 @@
 
-package modele.joueur;
+package test.TestJoueur;
 
+import modele.joueur.Defi;
 import modele.labyrinthe.Difficulte;
 import modele.labyrinthe.Labyrinthe;
-import org.junit.jupiter.api.Test;
+import org.junit.Test;
 
+import static junit.framework.TestCase.assertEquals;
+import static junit.framework.TestCase.assertTrue;
 import static org.junit.jupiter.api.Assertions.*;
 class DefiTest {
 

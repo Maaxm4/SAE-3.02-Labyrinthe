@@ -1,7 +1,6 @@
 package modele.joueur;
 
 import java.io.Serializable;
-import java.time.LocalDate;
 
 public class Joueur implements Serializable {
     /*--Attributs :---*/
@@ -23,5 +22,4 @@ public class Joueur implements Serializable {
     public String getNom() {return this.nom;}
     public Progression getProgression() {return this.progression;}
     public int getScore(){return this.score;}
-
 }

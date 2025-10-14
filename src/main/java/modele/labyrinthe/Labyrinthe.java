@@ -37,7 +37,7 @@ public class Labyrinthe {
     /*Génération des murs du labyrinthe :*/
     public void genererMurs() {
         Random rand = new Random();
-        double pourcentageMurs = 0.5; // par défaut, 30% de murs ; peut dépendre de difficulte
+        double pourcentageMurs = 0.3; // par défaut, 30% de murs ; peut dépendre de difficulte
 
         // Initialisation des cases
         for (int x = 0; x < LARGEUR; x++) {

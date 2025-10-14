@@ -19,7 +19,7 @@ public class Defi implements Serializable {
     }
 
     /*---Setters :---*/
-    public void defiTermine(){this.termine=true;}
+    public boolean defiTermine(){return this.termine=true;}
 
     /*---Getters :---*/
     public int getLargeur() {
