@@ -5,6 +5,8 @@ public class Case {
     private int x;
     private int y;
 
+    private boolean estMur;
+
     //Question des marquages et murs (cf. classe Labyritnhe)
 
     /*---Constructeur :---*/
@@ -16,6 +18,14 @@ public class Case {
     /*---Getters :---*/
     public int[] getCoordonnees(){
         return new int[]{this.x, this.y};
+    }
+
+    public void setEstMur(boolean estMur) {
+        this.estMur = estMur;
+    }
+
+    public boolean estMur() {
+        return estMur;
     }
 
     /*--- Méthodes :---*/
