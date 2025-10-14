@@ -62,6 +62,7 @@ public class Labyrinthe {
     /*Pile de case représentant le chemin vers la sortie*/
     public Stack<Case> cheminSortie(){
         //est ce qu'on se base sur le TP de quali dév ?
+        return null;
     }
 
     /*---Affichage :---*/
