@@ -40,7 +40,24 @@ public class Labyrinthe {
     }
 
     /*Changement de position du joueur dans le labyrinthe*/
-    public void deplacerJoueur(Direction d){}
+    public void deplacerJoueur(Direction d){
+
+        int[] posJoueur = getCoordJoueur();
+        switch(d){
+            case HAUT:
+                setCoordJoueur(posJoueur[0], posJoueur[1] + 1);
+                break;
+            case BAS: 
+                setCoordJoueur(posJoueur[0], posJoueur[1] - 1);
+                break;
+            case DROITE:
+                setCoordJoueur(posJoueur[0] + 1 , posJoueur[1]);
+                break;
+            case GAUCHE: 
+                setCoordJoueur(posJoueur[0] - 1 , posJoueur[1]);
+        }
+
+    }
 
     /*Pile de case représentant le chemin vers la sortie*/
     public Stack<Case> cheminSortie(){
