@@ -1,6 +1,8 @@
 package modele.joueur;
 
-public class Etape {
+import java.io.Serializable;
+
+public class Etape implements Serializable {
     /*---Attributs :---*/
     //String nom d'étape ?
     private Defi[] defis;

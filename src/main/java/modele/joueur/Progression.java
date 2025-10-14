@@ -1,9 +1,10 @@
 package modele.joueur;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Progression {
+public class Progression implements Serializable {
     /*---Attributs :---*/
     private List<Etape> etapes;
     private int etapeActuelle;
@@ -20,6 +21,8 @@ public class Progression {
     /*---Getters :---*/
     public Etape getEtapeActuelle(){return this.etapes.get(this.etapeActuelle);}
     public List<Etape> getEtapes(){return this.etapes;}
+
+    public int getIntEtapeActuelle(){return this.etapeActuelle;}
 
     /*---Méthodes :---*/
     public void avancerEtape(){
