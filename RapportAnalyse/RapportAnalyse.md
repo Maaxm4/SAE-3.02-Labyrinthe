@@ -10,10 +10,10 @@ date: 07/10/2025
 Le rapport ci-après décrira le travail réalisé par le **_Groupe J1_** lors de la réalisation de la SAE 3.02.
 Celui-ci est composé des membres suivants :  
 
-- Eva CHEN : 
-- Maxence MANGIN : 
-- Antoine USAL : 
-- Loïse VIGNERON : 
+- Eva CHEN : Prototype d'interface Figma, Cas d'utilisation, Prototype de diagramme de classe (V1)
+- Maxence MANGIN : Cas d'utilisation, Fiches techniques, Diagramme de classe (V2)
+- Antoine USAL : Cas d'utilisation, Diagramme de classe (V1/V2)
+- Loïse VIGNERON : Cas d'utilisation, Fiches techniques, Diagramme de classe (V1/V2)
 
 # *Cas d'utilisation* 
 
