@@ -3,6 +3,7 @@ import java.util.*;
 
 public class Labyrinthe {
     /*---Attributs :---*/
+    private int[] sortie;
     private final int LARGEUR;
     private final int HAUTEUR;
     private Case[][] grille;
@@ -68,6 +69,10 @@ public class Labyrinthe {
         return grille;
     }
 
+    boolean estSortie(int[] s) {
+        if (s == null || sortie == null || s.length < 2 || sortie.length < 2) return false;
+        return s[0] == this.sortie[0] && s[1] == this.sortie[1];
+    }
     // pour ce qui est des murs et du marquage de chemin (joueur et réponse de sortie)
     // on le fait dans case ou ici dans labyrinthe ?
 
