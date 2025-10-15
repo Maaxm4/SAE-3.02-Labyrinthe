@@ -17,7 +17,7 @@ Celui-ci est composé des membres suivants :
 
 # *Cas d'utilisation* 
 
-Dans le but de mener à bien cette SAE, nous avons dans un premier temps établit un diagramme de cas d'utilisation.  
+Dans le but de mener à bien cette SAE, nous avons dans un premier temps établi un diagramme de cas d'utilisation.  
 
 ![Diagramme de cas d'utilisation](./img/DiagCas.png "Diagramme de cas d'utilisation"){ width=400px }
 
@@ -134,7 +134,7 @@ Les choix de l'équipe pour cette deuxième version du digramme sont les suivant
 * Création d'une classe abstraite *Partie* avec deux sous-classes (*PartieLibre* et *PartieProgression*), permettant de mutualiser les comportements communs tout en distinguant les deux modes de jeu.  
 * Enrichissement de la classe *Labyrinthe* avec les coordonnées des entrée et sortie et une collection de *Case* pour représenter le labyrinthe (facilitant la gestion des déplacements et de la représentation des murs).  
 * Remaniement de la classe *Progression*, regroupant maintenant plusieurs *Etape*, qui chacunes sont composées de trois *Defi* (facile, normal, difficile), respectant ainsi la logique du mode progression.  
-* La classe *Defi* contient les informations qui seront nécessaires (taille, difficulté) pour la génération d'un labyrinthine conforme aux paramètres attendus.  
+* La classe *Defi* contient les informations qui seront nécessaires (taille, difficulté) pour la génération d'un labyrinthe conforme aux paramètres attendus.  
 
 Cette seconde version du diagramme présente donc une meilleure structure, qui est plus lisible et plus proche du fonctionnement attendu du jeu. Elle constitue une meilleure base pour le développement futur du jeu.  
 
