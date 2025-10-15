@@ -20,7 +20,7 @@ public class Case {
         return new int[]{this.x, this.y};
     }
 
-    public void setEstMur(boolean estMur) {
+    public void setMur(boolean estMur) {
         this.estMur = estMur;
     }
 

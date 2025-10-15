@@ -1,6 +1,6 @@
 package modele.partie;
 
-import modele.labyrinthe.Labyrinthe;
+import modele.labyrinthe.*;
 
 public class PartieLibre extends Partie{
     // attribut difficulté ici ou dans la classe Labyrinthe direct ?
@@ -13,8 +13,7 @@ public class PartieLibre extends Partie{
     /*---Méthodes :*/
     @Override
     public void demarrerPartie() {
-        this.labyrinthe.genererMurs();
-
+        GenererLabyrinthe.generer(20,20,0.3);
     }
 
     @Override

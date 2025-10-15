@@ -34,26 +34,6 @@ public class Labyrinthe {
     public int[] getCoordJoueur(){return this.coordJoueur;}
 
     /*---Méthodes :---*/
-    /*Génération des murs du labyrinthe :*/
-    public void genererMurs() {
-        Random rand = new Random();
-        double pourcentageMurs = 0.3; // par défaut, 30% de murs ; peut dépendre de difficulte
-
-        // Initialisation des cases
-        for (int x = 0; x < LARGEUR; x++) {
-            for (int y = 0; y < HAUTEUR; y++) {
-                grille[x][y] = new Case(x,y);
-                // Entrée et sortie libres
-                if ((x == coordEntree[0] && y == coordEntree[1]) ||
-                        (x == coordSortie[0] && y == coordSortie[1])) {
-                    grille[x][y].setEstMur(false);
-                } else {
-                    grille[x][y].setEstMur(rand.nextDouble() < pourcentageMurs);
-                }
-            }
-        }
-    }
-
 
     /*Changement de position du joueur dans le labyrinthe*/
     public void deplacerJoueur(Direction d){
