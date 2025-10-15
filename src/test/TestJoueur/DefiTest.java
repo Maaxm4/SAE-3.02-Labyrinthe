@@ -1,37 +1,46 @@
-
 package test.TestJoueur;
 
 import modele.joueur.Defi;
 import modele.labyrinthe.Difficulte;
-import modele.labyrinthe.Labyrinthe;
-import org.junit.Test;
-
-import static junit.framework.TestCase.assertEquals;
-import static junit.framework.TestCase.assertTrue;
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+
 class DefiTest {
 
     @Test
-    public void testConstructeur() {
-        Labyrinthe lab = new Labyrinthe(50,50, Difficulte.DIFFICILE);
-        Defi defi = new Defi(lab);
-        assertEquals(lab, defi.getLabyrinthe());
+    void testConstructeurEtGetters() {
+
+        Difficulte difficulte = Difficulte.FACILE; 
+        Defi defi = new Defi(10, 15, difficulte);
+
+        assertEquals(10, defi.getLargeur(), "La largeur doit être 10");
+        assertEquals(15, defi.getHauteur(), "La hauteur doit être 15");
+        assertEquals(difficulte, defi.getDifficulte(), "La difficulté doit correspondre à celle passée au constructeur");
+        assertFalse(defi.isTermine(), "Le défi ne doit pas être terminé par défaut");
     }
 
     @Test
-    public void testDefiTermine(){
-        Labyrinthe lab = new Labyrinthe(50,50, Difficulte.DIFFICILE);
-        Defi defi = new Defi(lab);
-        defi.defiTermine();
-        assertTrue(defi.defiTermine());
+    void testDefiTermine() {
+        Difficulte difficulte = Difficulte.FACILE;
+        Defi defi = new Defi(5, 5, difficulte);
+
+        assertFalse(defi.isTermine(), "Le défi ne doit pas être terminé avant appel de defiTermine");
+
+
+        boolean resultat = defi.defiTermine();
+        assertTrue(resultat, "defiTermine doit retourner true");
+        assertTrue(defi.isTermine(), "Le défi doit être marqué comme terminé après appel de defiTermine");
     }
 
     @Test
-    public void testGetLabyrinthe(){
-        Labyrinthe lab = new Labyrinthe(50,50, Difficulte.DIFFICILE);
-        Defi defi = new Defi(lab);
-        defi.defiTermine();
-        assertEquals(lab, defi.getLabyrinthe());
-    }
+    void testConstructeurValeursLimites() {
 
+        Difficulte difficulte = Difficulte.FACILE;
+        Defi defi = new Defi(1, 1, difficulte);
+
+        assertEquals(1, defi.getLargeur(), "La largeur doit être 1");
+        assertEquals(1, defi.getHauteur(), "La hauteur doit être 1");
+        assertEquals(difficulte, defi.getDifficulte(), "La difficulté doit correspondre");
+        assertFalse(defi.isTermine(), "Le défi ne doit pas être terminé par défaut");
+    }
 }

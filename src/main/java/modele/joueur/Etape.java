@@ -17,6 +17,9 @@ public class Etape implements Serializable {
 
     /*---Getters :---*/
     // ...
+    public Defi[] getDefis(){
+        return defis;
+    }
 
 
     /*---Méthodes :---*/
