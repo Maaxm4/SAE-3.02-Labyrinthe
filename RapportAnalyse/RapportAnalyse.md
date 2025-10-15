@@ -5,7 +5,7 @@ author: Eva CHEN, Maxence MANGIN, Antoine USAL, Loïse VIGNERON
 date: 07/10/2025
 ---
 
-# *Equipe et organisation du travail* 
+## *Equipe et organisation du travail* 
 
 Le rapport ci-après décrira le travail réalisé par le **_Groupe J1_** lors de la réalisation de la SAE 3.02.
 Celui-ci est composé des membres suivants :  
@@ -15,7 +15,8 @@ Celui-ci est composé des membres suivants :
 - Antoine USAL : Cas d'utilisation, Diagramme de classe (V1/V2)
 - Loïse VIGNERON : Cas d'utilisation, Fiches techniques, Diagramme de classe (V1/V2)
 
-# *Cas d'utilisation* 
+
+## *Cas d'utilisation* 
 
 Dans le but de mener à bien cette SAE, nous avons dans un premier temps établi un diagramme de cas d'utilisation.  
 
@@ -38,13 +39,24 @@ ___
 **Scénario nominal :** 
 1. Le joueur sélectionne "Charger une partie".  
 2. Le système affiche un champ de renseignement. 
-3. Le joueur s'identifie en renseignant son pseudonyme dans le champ.  
+3. Le joueur s'identifie en renseignant son pseudonyme dans le champ et valide.  
 4. Le système charge son profil et lui propose le "Mode Progression".  
   
 **Scénario alternatif :**  
 (A) Le profil n'est pas retrouvé. 
 4. (A) Le système affiche une erreur et propose au joueur de se créer un nouveau profil.  
-  
+
+__*Prototypes d'interface*__
+
+![Interface 1.1](./img/CU11.png "Ecran d'accueil")
+![Interface 1.2](./img/CU12.png "Ecran de récupération de profil")
+![Interface 1.3](./img/CU13.png "Ecran de profil chargé")
+
+Cas où le profil n'est pas retrouvé : 
+
+![Interface 1.4](./img/CU14.png "Ecran d'invitation à la création d'un profil")
+
+
 ___
 **Système :** Jeu de labyrinthe  
 **Cas d'utilisation :** Afficher la progression
@@ -59,8 +71,15 @@ ___
 
 **Scénario nominal :**
 1. Le joueur sélectionne "Mode Progression".
-2. Le système affiche les différentes étapes validées et non validées. 
-  
+2. Le système affiche les différentes étapes validées et non validées.
+3. Le joueur clique sur une étape pour voir les défis
+4. Le système affiche les défis de l'étape choisie
+
+__*Prototypes d'interface :*__
+![Interface 2.1](./img/CU21.png "Ecran du profil chargé")
+![Interface 2.2](./img/CU22.png "Ecran des étapes")
+![Interface 2.3](./img/CU23b.png "Ecran des défis")
+
 ___
 **Système :** Jeu de labyrinthe  
 **Cas d'utilisation :** Lancer une partie en "Mode Progression"
@@ -84,7 +103,19 @@ ___
 **Scénario alternatif :**  
 (A) Le mode progression ne charge pas.
 2. (A) Le système affiche un message d'erreur et renvoie le joueur sur le menu d'accueil.  
-  
+
+__*Prototypes d'interface :*__
+![Interface 3.1](./img/CU21.png "Ecran du profil chargé")
+![Interface 3.2](./img/CU22.png "Ecran des étapes")
+![Interface 3.3](./img/CU23.png "Ecran des défis")
+![Interface 3.4](./img/CU24.png "Ecran de la partie")
+
+<br>
+
+Cas où le mode progression ne charge pas :
+![Interface 3.5](./img/CU25.png "Ecran des étapes")
+![Interface 3.6](./img/CU26.png "Ecran d'accueil")
+
 ___
 **Système :** Jeu de labyrinthe  
 **Cas d'utilisation :** Déplacer le joueur dans le labyrinthe
@@ -103,14 +134,19 @@ ___
   
 **Scénario alternatif :**  
 (A) Le pion ne se déplace pas dans la bonne direction.  
+(B) Le pion ne peut pas se déplacer dans la direction (obstacle : mur)
+2. (B) Le système informe le joueur qu'il ne peut pas aller dans cette direction.
 
-___
+__*Prototypes d'interface :*__
+![Interface 3.1](./img/CU31.png "Ecran de la partie (avant déplacement du pion)")
+![Interface 3.2](./img/CU32.png "Ecran de la partie (après déplacement du pion)")
 
-Suite à ces fiches techniques, des prototypes de l'interface ont pu être réalisés :   
-  
-*INSERER IMG PROTOTYPES* 
-  
-# *Diagramme de classes* 
+<br>
+
+Cas où le pion ne peut pas aller dans la direction :
+![Interface 3.3](./img/CU33.png "Ecran de la partie (message d'erreur pour le déplacement du pion)")
+
+## *Diagramme de classes* 
 
 Enfin, grâce au *diagramme d'utilisation* et aux *fiches techniques*, un *diagramme de classes* a pu être établi afin qu'il puisse répondre aux besoins demandés lors du **Jalon 1** de cette SAE. 
 
