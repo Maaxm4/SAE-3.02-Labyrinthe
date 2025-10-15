@@ -24,5 +24,19 @@ public class Parcours {
 
     }
 
+    private static int[] voisinLibre(int[] c){
+        int[][] directions = {
+                {1,0},{-1,0},{0,1},{0,-1}
+        };
+
+        for(int[] d: directions){
+            int nx = c[0] + d[0];
+            int ny = c[1] + d[1];
+
+            if(nx>=0 && nx < )
+        }
+
+    }
+
 
 }
