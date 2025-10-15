@@ -20,4 +20,8 @@ public class PartieLibre extends Partie{
     public void terminerPartie() {
 
     }
+    public Labyrinthe getLabyrinthe() {
+        return labyrinthe;
+    }
+
 }

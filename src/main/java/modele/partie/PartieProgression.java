@@ -25,4 +25,11 @@ public class PartieProgression extends Partie{
     }
 
     public void sauvegarderProgression(){}
+
+    public Joueur getJoueur(){
+        return joueur;
+    }
+    public Labyrinthe getLabyrinthe(){
+        return labyrinthe;
+    }
 }
