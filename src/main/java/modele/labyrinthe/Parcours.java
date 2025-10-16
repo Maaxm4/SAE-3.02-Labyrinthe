@@ -8,7 +8,6 @@ public class Parcours {
 
         Stack<int[]> cell = new Stack<>();
         int[] entree = laby.getCoordEntree();
-        int[] sortie = laby.getCoordSortie();
         // Je fais un tableau pour mémoriser les cases déjà vérifiée (laby.getGrille() --> largeur(colonnes) et laby.getGrille()[0].length --> hauteur (ligne))
         boolean[][] visite = new boolean[laby.getGrille().length][laby.getGrille()[0].length];
         cell.add(entree);
@@ -19,6 +18,8 @@ public class Parcours {
         while (!cell.isEmpty()) {
             int[] c = cell.peek();
             if (laby.estSortie(c)) {
+                sortieTrouve = true;
+                System.out.println("Sortie Possible");
                 return cell;
             }
 
@@ -27,8 +28,14 @@ public class Parcours {
             if (voisin != null){
                 cell.push(voisin);
                 visite[voisin[0]][voisin[1]] = true;
+            }else{
+                cell.pop();
             }
         }
+
+        //No chemin
+
+        return new Stack<>();
 
    }
 
