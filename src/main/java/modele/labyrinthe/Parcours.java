@@ -4,51 +4,52 @@ import java.util.Stack;
 
 
 public class Parcours {
-   public Stack<int[]> parcoursLaby(Labyrinthe laby) {
+    public Stack<int[]> parcoursLaby(Labyrinthe laby) {
 
-       Stack<int[]> cell = new Stack<>();
-       int[] entree = laby.getCoordEntree();
-       int[] sortie = laby.getCoordSortie();
-       boolean[][] visite = new boolean[laby.getGrille().length][laby.getGrille()[0].length];
+        Stack<int[]> cell = new Stack<>();
+        int[] entree = laby.getCoordEntree();
+        int[] sortie = laby.getCoordSortie();
 
-
-       cell.add(entree);
+        boolean[][] visite = new boolean[laby.getGrille().length][laby.getGrille()[0].length];
 
 
-       boolean sortieTrouve = false;
+        cell.add(entree);
 
-       while (!cell.isEmpty()) {
-           int[] c = cell.peek();
-           if (laby.estSortie(c)) {
-               return cell;
-           } else {
 
-           }
-       }
+        boolean sortieTrouve = false;
+
+        while (!cell.isEmpty()) {
+            int[] c = cell.peek();
+            if (laby.estSortie(c)) {
+                return cell;
+            } else {
+
+            }
+        }
 
    }
 
-   private static int[] voisinLibre(Labyrinthe laby, int[] c, boolean[][] visite){
-       int[][] directions = {
-               {1,0},{-1,0},{0,1},{0,-1}
-       };
+    private static int[] voisinLibre(Labyrinthe laby, int[] c, boolean[][] visite){
+        int[][] directions = {
+                {1,0},{-1,0},{0,1},{0,-1}
+        };
 
-       for(int[] d: directions){
-           int nx = c[0] + d[0];
-           int ny = c[1] + d[1];
+        for(int[] d: directions){
+            int nx = c[0] + d[0];
+            int ny = c[1] + d[1];
 
-           if(nx>=0 && nx < laby.getGrille().length){
-                if(ny>=0 && ny < laby.getGrille()[0].length){
-                    Case voisin  = laby.getGrille()[nx][ny];
+            if(nx>=0 && nx < laby.getGrille().length){
+                    if(ny>=0 && ny < laby.getGrille()[0].length){
+                        Case voisin  = laby.getGrille()[nx][ny];
 
-                    if(!voisin.estMur() && !visite[nx][ny]){
-                        return new int[]{nx,ny};
+                        if(!voisin.estMur() && !visite[nx][ny]){
+                            return new int[]{nx,ny};
+                        }
                     }
-                }
-           }
-       }
-       return null;
-   }
+            }
+        }
+        return null;
+    }
 
 
 }
