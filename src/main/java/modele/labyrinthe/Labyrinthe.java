@@ -33,6 +33,8 @@ public class Labyrinthe {
     public int[] getCoordEntree(){return this.coordEntree;}
     public int[] getCoordSortie(){return this.coordSortie;}
     public int[] getCoordJoueur(){return this.coordJoueur;}
+    public Case getCase(int x, int y) {return grille[x][y];}
+
 
     /*---Méthodes :---*/
 
