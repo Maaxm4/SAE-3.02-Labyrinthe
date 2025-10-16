@@ -9,6 +9,8 @@ public class Parcours {
        Stack<int[]> cell = new Stack<>();
        int[] entree = laby.getCoordEntree();
        int[] sortie = laby.getCoordSortie();
+       boolean[][] visite = new boolean[laby.getGrille().length][laby.getGrille()[0].length];
+
 
        cell.add(entree);
 
@@ -26,7 +28,7 @@ public class Parcours {
 
    }
 
-   private static int[] voisinLibre(int[] c){
+   private static int[] voisinLibre(Labyrinthe laby, int[] c, boolean[][] visite){
        int[][] directions = {
                {1,0},{-1,0},{0,1},{0,-1}
        };
@@ -35,9 +37,17 @@ public class Parcours {
            int nx = c[0] + d[0];
            int ny = c[1] + d[1];
 
-           if(nx>=0 && nx < laby.getGrille().length )
-       }
+           if(nx>=0 && nx < laby.getGrille().length){
+                if(ny>=0 && ny < laby.getGrille()[0].length){
+                    Case voisin  = laby.getGrille()[nx][ny];
 
+                    if(!voisin.estMur() && !visite[nx][ny]){
+                        return new int[]{nx,ny};
+                    }
+                }
+           }
+       }
+       return null;
    }
 
 
