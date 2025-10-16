@@ -9,7 +9,9 @@ public class Parcours {
        Stack<int[]> cell = new Stack<>();
        int[] entree = laby.getCoordEntree();
        int[] sortie = laby.getCoordSortie();
+
        cell.add(entree);
+
 
        boolean sortieTrouve = false;
 
@@ -33,7 +35,7 @@ public class Parcours {
            int nx = c[0] + d[0];
            int ny = c[1] + d[1];
 
-           if(nx>=0 && nx < )
+           if(nx>=0 && nx < laby.getGrille().length )
        }
 
    }
