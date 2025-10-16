@@ -226,7 +226,7 @@ ___
   
 **Scénario alternatif :**  
 (A) Le pion ne se déplace pas dans la bonne direction.  
-(B) Le pion ne peut pas se déplacer dans la direction (obstacle : mur)
+(B) Le pion ne peut pas se déplacer dans la direction (obstacle : mur)  
 2. (B) Le système informe le joueur qu'il ne peut pas aller dans cette direction.
 
 \noindent\vspace{1em}
@@ -238,6 +238,8 @@ __*Prototypes d'interface :*__
 \includegraphics[width=0.6\textwidth]{./img/CU31.png}
 \caption{Ecran de la partie (avant déplacement du pion)}
 \end{figure}
+
+\noindent\vspace{10em}
 
 \begin{figure}[H]
 \centering
