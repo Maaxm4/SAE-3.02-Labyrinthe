@@ -1,65 +1,75 @@
 package modele.labyrinthe;
-import java.sql.SQLOutput;
-import java.util.Stack;
+
+import java.util.*;
 
 
 public class Parcours {
-    public Stack<int[]> parcoursLaby(Labyrinthe laby) {
+    private Labyrinthe lab;
 
-        Stack<int[]> cell = new Stack<>();
-        int[] entree = laby.getCoordEntree();
-        // Je fais un tableau pour mémoriser les cases déjà vérifiée (laby.getGrille() --> largeur(colonnes) et laby.getGrille()[0].length --> hauteur (ligne))
-        boolean[][] visite = new boolean[laby.getGrille().length][laby.getGrille()[0].length];
-        cell.add(entree);
-
-
-        boolean sortieTrouve = false;
-
-        while (!cell.isEmpty()) {
-            int[] c = cell.peek();
-            if (laby.estSortie(c)) {
-                sortieTrouve = true;
-                System.out.println("Sortie Possible");
-                return cell;
-            }
-
-            int[] voisin = voisinLibre(laby, c, visite);
-
-            if (voisin != null){
-                cell.push(voisin);
-                visite[voisin[0]][voisin[1]] = true;
-            }else{
-                cell.pop();
-            }
-        }
-
-        //No chemin
-
-        return new Stack<>();
-
-   }
-
-    private static int[] voisinLibre(Labyrinthe laby, int[] c, boolean[][] visite){
-        int[][] directions = {
-                {1,0},{-1,0},{0,1},{0,-1}
-        };
-
-        for(int[] d: directions){
-            int nx = c[0] + d[0];
-            int ny = c[1] + d[1];
-
-            if(nx>=0 && nx < laby.getGrille().length){
-                    if(ny>=0 && ny < laby.getGrille()[0].length){
-                        Case voisin  = laby.getGrille()[nx][ny];
-
-                        if(!voisin.estMur() && !visite[nx][ny]){
-                            return new int[]{nx,ny};
-                        }
-                    }
-            }
-        }
-        return null;
+    public Parcours(Labyrinthe lab){
+        this.lab=lab;
     }
 
+    public List<Case> genererChemin(){
+        List<Case> chemin = new ArrayList<>();
+
+        int x =lab.getCoordEntree()[0];
+        int y = lab.getCoordEntree()[1];
+        Case courant = this.lab.getCase(x,y);
+
+        chemin.add(courant);
+
+        courant= this.lab.getCase(x,y+1);
+        chemin.add(courant);
+
+        int largeur = lab.getLARGEUR();
+        int hauteur = lab.getHAUTEUR();
+
+        boolean sortieFixee = false;
+        Random rand = new Random();
+
+        while(!sortieFixee){
+            List<Case> voisins = getVoisinsChemin(courant);
+
+            List<Case> voisinsValides = new ArrayList<>();
+            for(Case c : voisins){
+                int cx = c.getCoordonnees()[0];
+                if(!chemin.contains(c) && cx > 0 && cx <largeur-1){
+                    voisinsValides.add(c);
+                }
+            }
+
+            courant = voisinsValides.get(rand.nextInt(voisinsValides.size()));
+            chemin.add(courant);
+
+            if(courant.getCoordonnees()[1] == hauteur -1){
+                lab.setCoordSortie(courant.getCoordonnees()[0], courant.getCoordonnees()[1]);
+                sortieFixee=true;
+            }
+        }
+        return chemin;
+    }
+
+    public List<Case> getVoisinsChemin(Case c){
+        List<Case> voisins = new ArrayList<>();
+
+        int x = c.getCoordonnees()[0];
+        int y = c.getCoordonnees()[1];
+
+        int largeur = this.lab.getLARGEUR();
+        int hauteur = this.lab.getHAUTEUR();
+
+        int[][] directions = {{1,0},{-1,0},{0,1},{0,-1}};
+
+        for(int[] d : directions){
+            int nx = d[0];
+            int ny = d[1];
+
+            if((nx >= 0 && nx < largeur) && (ny >= 0 && ny < hauteur)){
+                voisins.add(lab.getCase(nx, ny));
+            }
+        }
+        return voisins;
+    }
 
 }
