@@ -20,13 +20,16 @@ Listing des premières tâches à accomplir et saisie de celles-ci dans le table
 - Fin du prototype
 https://www.figma.com/design/fTxH0H2eaJqD3Tf8VhCHOC/Untitled?node-id=28-11&t=Nui9g7VplQJ98cnJ-1  
 Mot de passe : moebius
+- Création de la classe Parcours
 
 ## Maxence 
 - Génération aléatoire des murs du labyrinthe (sans parcours encore)
 - Affichage du labyrinthe via une vue (à revoir par rapport à App.java)
 
 ## Antoine
-- Classes tests pour les premières méthodes 
+- Classes tests pour les premières méthodes
+- Revisite du fonctionnement des défis
 
 ## Loïse
 - Sérialisation des Objets "Joueurs"
+- Amélioration classe Parcours
