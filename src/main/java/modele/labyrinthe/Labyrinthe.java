@@ -6,7 +6,7 @@ public class Labyrinthe {
     private final int LARGEUR;
     private final int HAUTEUR;
     private Case[][] grille;
-    private int[] coordEntree= new int[2]; //final ?
+    private int[] coordEntree; //final ?
     private int[] coordSortie= new int[2]; // final ?
 
     /*---Constructeur :---*/
@@ -14,10 +14,29 @@ public class Labyrinthe {
         this.LARGEUR=l;
         this.HAUTEUR=h;
         this.grille= new Case[LARGEUR][HAUTEUR];
+        for (int x = 0; x < LARGEUR; x++) {
+            for (int y = 0; y < HAUTEUR; y++) {
+                grille[x][y] = new Case(x, y); // création de l'objet Case
+            }
+        }
+        this.coordEntree = new int[]{1, 0};
     }
 
-    public void setCoordEntree(int x, int y){}
-    public void setCoordSortie(int x, int y){}
+    public void setCoordEntree(int x, int y){
+        coordEntree[0] = x;
+        coordEntree[1] = y;
+        if (grille[x][y] != null) {
+            grille[x][y].setMur(false);
+        }
+    }
+
+    public void setCoordSortie(int x, int y){
+        coordSortie[0] = x;
+        coordSortie[1] = y;
+        if (grille[x][y] != null) {
+            grille[x][y].setMur(false);
+        }
+    }
 
     /*---Getters :---*/
     public int[] getCoordEntree(){return this.coordEntree;}

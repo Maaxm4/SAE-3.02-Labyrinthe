@@ -13,8 +13,8 @@ public class Parcours {
     public List<Case> genererChemin(){
         List<Case> chemin = new ArrayList<>();
 
-        int x =lab.getCoordEntree()[0];
-        int y = lab.getCoordEntree()[1];
+        int x =lab.getCoordEntree()[1];
+        int y = lab.getCoordEntree()[0];
         Case courant = this.lab.getCase(x,y);
 
         chemin.add(courant);
@@ -33,17 +33,21 @@ public class Parcours {
 
             List<Case> voisinsValides = new ArrayList<>();
             for(Case c : voisins){
-                int cx = c.getCoordonnees()[0];
+                int cx = c.getCoordonnees()[1];
                 if(!chemin.contains(c) && cx > 0 && cx <largeur-1){
                     voisinsValides.add(c);
                 }
             }
 
+            if (voisinsValides.isEmpty()) { // Si aucun voisin valide, on arrête la génération pour éviter l'erreur
+                break;
+            }
+
             courant = voisinsValides.get(rand.nextInt(voisinsValides.size()));
             chemin.add(courant);
 
-            if(courant.getCoordonnees()[1] == hauteur -1){
-                lab.setCoordSortie(courant.getCoordonnees()[0], courant.getCoordonnees()[1]);
+            if(courant.getCoordonnees()[0] == hauteur -1){
+                lab.setCoordSortie(courant.getCoordonnees()[1], courant.getCoordonnees()[0]);
                 sortieFixee=true;
             }
         }
@@ -53,8 +57,8 @@ public class Parcours {
     public List<Case> getVoisinsChemin(Case c){
         List<Case> voisins = new ArrayList<>();
 
-        int x = c.getCoordonnees()[0];
-        int y = c.getCoordonnees()[1];
+        int x = c.getCoordonnees()[1];
+        int y = c.getCoordonnees()[0];
 
         int largeur = this.lab.getLARGEUR();
         int hauteur = this.lab.getHAUTEUR();
@@ -62,8 +66,8 @@ public class Parcours {
         int[][] directions = {{1,0},{-1,0},{0,1},{0,-1}};
 
         for(int[] d : directions){
-            int nx = d[0];
-            int ny = d[1];
+            int nx = x + d[1];
+            int ny = y + d[0];
 
             if((nx >= 0 && nx < largeur) && (ny >= 0 && ny < hauteur)){
                 voisins.add(lab.getCase(nx, ny));

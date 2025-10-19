@@ -11,6 +11,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import modele.joueur.Joueur;
+import modele.labyrinthe.Case;
 import modele.labyrinthe.GenererLabyrinthe;
 import modele.labyrinthe.Labyrinthe;
 import javafx.scene.control.Button;
@@ -42,11 +43,23 @@ public class LabyrintheView extends Application {
         for (int x = 0; x < largeur; x++) {
             for (int y = 0; y < hauteur; y++) {
                 Rectangle rect = new Rectangle(TAILLE_CASE, TAILLE_CASE);
-                rect.setFill(laby.getGrille()[x][y].estMur() ? Color.BLACK : Color.WHITE);
+                Case c = laby.getGrille()[x][y];
+
+                if (c.estChemin()) {
+                    rect.setFill(Color.LIGHTBLUE); // chemin en bleu clair
+                } else if (x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1]) {
+                    rect.setFill(Color.GREEN); // entrée
+                } else if (x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1]) {
+                    rect.setFill(Color.RED); // sortie
+                } else {
+                    rect.setFill(c.estMur() ? Color.BLACK : Color.WHITE);
+                }
+
                 rect.setStroke(Color.GRAY);
                 grid.add(rect, x, y);
             }
         }
+
 
         //Boutons directions
         Button haut = new Button("\u2191");

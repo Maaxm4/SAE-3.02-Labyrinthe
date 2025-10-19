@@ -6,6 +6,7 @@ public class Case {
     private int y;
 
     private boolean estMur;
+    private boolean estChemin;
 
     //Question des marquages et murs (cf. classe Labyritnhe)
 
@@ -23,10 +24,12 @@ public class Case {
     public void setMur(boolean estMur) {
         this.estMur = estMur;
     }
+    public void setChemin(boolean estChemin){this.estChemin = estChemin;}
 
     public boolean estMur() {
         return estMur;
     }
+    public boolean estChemin(){return estChemin;}
 
     /*--- Méthodes :---*/
     // Les autres méthodes dépendront de comment on voit les choses pour murs et marquages
