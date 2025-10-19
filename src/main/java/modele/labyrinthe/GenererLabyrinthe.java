@@ -14,17 +14,18 @@ public class GenererLabyrinthe {
         laby.setCoordSortie(largeur - 2, hauteur - 2);
 
         // Création de la grille
+        // Création de la grille
         for (int x = 0; x < largeur; x++) {
             for (int y = 0; y < hauteur; y++) {
                 Case c = new Case(x, y);
 
-                // Murs sur les côtés
-                if (x == 0 || x == largeur - 1 || y == 0 || y == hauteur - 1) {
-                    c.setMur(true);
-                }
-                // Entrée et sortie libres
-                else if ((x == 1 && y == 0) || (x == largeur - 2 && y == hauteur - 2)) {
+                // Entrée et sortie
+                if ((x == 1 && y == 0) || (x == largeur - 2 && y == hauteur - 1)) {
                     c.setMur(false);
+                }
+                // Murs sur les côtés
+                else if (x == 0 || x == largeur - 1 || y == 0 || y == hauteur - 1) {
+                    c.setMur(true);
                 }
                 // Murs aléatoires à l'intérieur
                 else {
@@ -34,6 +35,7 @@ public class GenererLabyrinthe {
                 laby.getGrille()[x][y] = c;
             }
         }
+
 
         return laby;
     }

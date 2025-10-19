@@ -1,17 +1,33 @@
 package vue;
 
 import javafx.application.Application;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
+import modele.joueur.Joueur;
 import modele.labyrinthe.GenererLabyrinthe;
 import modele.labyrinthe.Labyrinthe;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+
+import java.awt.*;
+
+import modele.joueur.Joueur;
 
 public class LabyrintheView extends Application {
 
     private static final int TAILLE_CASE = 10;
+
+    private Joueur joueur;
+    public LabyrintheView(Joueur joueur){
+        this.joueur = joueur;
+    }
 
     @Override
     public void start(Stage stage) {
@@ -19,26 +35,62 @@ public class LabyrintheView extends Application {
         //Crée un labyrinthe
         int largeur = 20;
         int hauteur = 20;
-        Labyrinthe laby = GenererLabyrinthe.generer(largeur,hauteur,0.3);
+        Labyrinthe laby = GenererLabyrinthe.generer(largeur,hauteur,0.45);
 
         GridPane grid = new GridPane();
 
         for (int x = 0; x < largeur; x++) {
             for (int y = 0; y < hauteur; y++) {
                 Rectangle rect = new Rectangle(TAILLE_CASE, TAILLE_CASE);
-                // estMur() renvoie true ou false selon la génération
                 rect.setFill(laby.getGrille()[x][y].estMur() ? Color.BLACK : Color.WHITE);
                 rect.setStroke(Color.GRAY);
                 grid.add(rect, x, y);
             }
         }
-        Scene scene = new Scene(grid);
+
+        //Boutons directions
+        Button haut = new Button("\u2191");
+        Button bas = new Button("\u2193");
+        Button gauche = new Button("\u2190");
+        Button droite = new Button("\u2192");
+
+        haut.setMinSize(40, 40);
+        bas.setMinSize(40, 40);
+        gauche.setMinSize(40, 40);
+        droite.setMinSize(40, 40);
+
+        GridPane boutons = new GridPane();
+        boutons.add(haut, 1, 0);
+        boutons.add(gauche, 0, 1);
+        boutons.add(droite, 2, 1);
+        boutons.add(bas, 1, 2);
+        boutons.setHgap(2);
+        boutons.setVgap(2);
+        boutons.setAlignment(Pos.CENTER);
+
+
+        //infos joueur
+        Label Nom = new Label("Joueur : " + joueur.getNom());
+        Label Etape = new Label("Etape : " + joueur.getProgression().getIntEtapeActuelle());
+        Label Defi = new Label("Defi : ");
+
+        VBox infos = new VBox(5,Nom,Etape,Defi);
+        infos.setPadding(new Insets(10));
+        infos.setAlignment(Pos.TOP_CENTER);
+
+        VBox panneauGauche = new VBox(10,infos,boutons);
+        panneauGauche.setPadding(new Insets(10));
+        panneauGauche.setAlignment(Pos.CENTER);
+
+
+        BorderPane v = new BorderPane();
+        v.setLeft(panneauGauche);
+        v.setCenter(grid);
+
+
+        Scene scene = new Scene(v);
         stage.setScene(scene);
         stage.setTitle("Labyrinthe aléatoire");
         stage.show();
-    }
-
-    public static void main(String[] args) {
-        launch();
     }
 }
