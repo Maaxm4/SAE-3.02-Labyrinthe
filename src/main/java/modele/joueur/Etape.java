@@ -14,7 +14,7 @@ public class Etape implements Serializable {
         this.largeur = largeur;
         this.hauteur = hauteur;
         this.defis = new Defi[3];
-        // Initialiser un Defi pour chaque difficulté avec les dimensions de l'étape
+       
         this.defis[0] = new Defi(largeur, hauteur, Difficulte.FACILE);
         this.defis[1] = new Defi(largeur, hauteur, Difficulte.NORMAL);
         this.defis[2] = new Defi(largeur, hauteur, Difficulte.DIFFICILE);
@@ -39,14 +39,18 @@ public class Etape implements Serializable {
                 return defi;
             }
         }
-        return null; // Ou throw new IllegalArgumentException("Difficulté non trouvée");
+        return null; 
+    }
+
+    public String stringGetDefi(Difficulte difficulte){
+        return getDefi(difficulte).toString();
     }
 
     /*---Méthodes---*/
     public boolean isEtapeTerminee() {
         for (Defi defi : defis) {
             if (defi.isTermine()) {
-                return true; // L'étape est terminée si au moins un défi est complété
+                return true; 
             }
         }
         return false;

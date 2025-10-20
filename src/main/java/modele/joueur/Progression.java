@@ -33,7 +33,7 @@ public class Progression implements Serializable {
         // Ajouter des étapes avec dimensions prédéfinies
         this.addEtape(new Etape(10, 10)); // Étape 1 : 10x10
         this.addEtape(new Etape(15, 15)); // Étape 2 : 15x15
-        // Ajouter d'autres étapes si nécessaire (par exemple, 20x20)
+        
     }
 
     /*---Getters---*/
@@ -59,18 +59,18 @@ public class Progression implements Serializable {
     /*---Méthodes---*/
     public boolean avancerEtape() {
         if (etapes.isEmpty() || etapeActuelle >= etapes.size() - 1) {
-            return false; // Impossible d'avancer
+            return false; 
         }
         if (getEtapeActuelle().isEtapeTerminee()) {
             this.etapeActuelle++;
             return true;
         }
-        return false; // L'étape actuelle n'est pas terminée
+        return false; 
     }
 
     public void addEtape(Etape e) {
         this.etapes.add(e);
-        // Ajouter une entrée dans le tableau de validation
+       
         Map<Difficulte, Boolean> diffValidation = new HashMap<>();
         diffValidation.put(Difficulte.FACILE, false);
         diffValidation.put(Difficulte.NORMAL, false);
@@ -81,7 +81,7 @@ public class Progression implements Serializable {
     public void validerDefi(int numEtape, Difficulte difficulte) {
         if (validation.containsKey(numEtape)) {
             validation.get(numEtape).put(difficulte, true);
-            // Mettre à jour l'état du Defi correspondant
+           
             Etape etape = etapes.get(numEtape);
             Defi defi = etape.getDefi(difficulte);
             if (defi != null) {
