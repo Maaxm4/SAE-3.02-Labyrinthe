@@ -36,7 +36,7 @@ public class Progression implements Serializable {
         
     }
 
-    /*---Getters---*/
+    /*---Getters---*/ 
     public Etape getEtapeActuelle() {
         if (etapes.isEmpty()) {
             return null;
@@ -88,5 +88,21 @@ public class Progression implements Serializable {
                 defi.defiTermine();
             }
         }
+    }
+
+    public String afficherDifficulte(){
+
+        Etape etape = getEtapeActuelle();
+        if(etape == null){
+            return "Pas d'étape disponible";
+        }
+        Difficulte[] ordreDifficultes = {Difficulte.FACILE, Difficulte.NORMAL, Difficulte.DIFFICILE};
+        for (Difficulte diff : ordreDifficultes) {
+            boolean complete = validation.get(this.etapeActuelle).get(diff);
+            if (!complete) {
+                return diff.toString();
+            }
+        }
+        return "Aucune difficulté en cours";
     }
 }
