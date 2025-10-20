@@ -34,8 +34,8 @@ public class LabyrintheView extends Application {
     public void start(Stage stage) {
 
         //Crée un labyrinthe
-        int largeur = 20;
-        int hauteur = 20;
+        int largeur = 30;
+        int hauteur = 30;
         Labyrinthe laby = GenererLabyrinthe.generer(largeur,hauteur,0.45);
 
         GridPane grid = new GridPane();
