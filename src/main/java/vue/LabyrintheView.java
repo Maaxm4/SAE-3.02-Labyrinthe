@@ -12,6 +12,7 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import modele.joueur.Joueur;
 import modele.labyrinthe.Case;
+import modele.labyrinthe.Direction;
 import modele.labyrinthe.GenererLabyrinthe;
 import modele.labyrinthe.Labyrinthe;
 import javafx.scene.control.Button;
@@ -44,12 +45,28 @@ public class LabyrintheView extends Application implements Observateur{
         int hauteur = 20;
         Labyrinthe laby = GenererLabyrinthe.generer(largeur,hauteur,0.45);
 
+        int[] entree = laby.getCoordEntree();
+        int ex = entree[0];
+        int ey = entree[1];
+
+        laby.setCoordJoueur(ex, ey);
+
+        laby.ajouterObservateur(this);
+
+        int[] posJoueur = laby.getCoordJoueur();
+        int jx = posJoueur[0];
+        int jy = posJoueur[1];
+
+
+
         GridPane grid = new GridPane();
 
         for (int x = 0; x < largeur; x++) {
             for (int y = 0; y < hauteur; y++) {
                 Rectangle rect = new Rectangle(TAILLE_CASE, TAILLE_CASE);
                 Case c = laby.getGrille()[x][y];
+                
+                
                 
                 if (x == jx && y == jy) {
                     rect.setFill(Color.GOLD);
@@ -90,6 +107,11 @@ public class LabyrintheView extends Application implements Observateur{
         boutons.setVgap(2);
         boutons.setAlignment(Pos.CENTER);
 
+        haut.setOnAction(e -> laby.deplacerJoueur(Direction.HAUT));
+        bas.setOnAction(e -> laby.deplacerJoueur(Direction.BAS));
+        gauche.setOnAction(e -> laby.deplacerJoueur(Direction.GAUCHE));
+        droite.setOnAction(e -> laby.deplacerJoueur(Direction.DROITE));
+
         
 
 
@@ -128,9 +150,12 @@ public class LabyrintheView extends Application implements Observateur{
                 Rectangle rect = new Rectangle(TAILLE_CASE, TAILLE_CASE);
                 Case c = laby.getGrille()[x][y];
 
+                
                 if (c.estChemin()) {
                     rect.setFill(Color.LIGHTBLUE);
-                } else if (x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1]) {
+                }
+                
+                if (x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1]) {
                     rect.setFill(Color.GREEN);
                 } else if (x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1]) {
                     rect.setFill(Color.RED);
