@@ -90,6 +90,17 @@ public class Progression implements Serializable {
         }
     }
 
+    public int afficherEtape(){
+
+        Etape etape = getEtapeActuelle();
+        if(etape==null){
+            return -1;
+
+        }else {
+            return this.etapeActuelle;
+        }
+    }
+
     public String afficherDifficulte(){
 
         Etape etape = getEtapeActuelle();
