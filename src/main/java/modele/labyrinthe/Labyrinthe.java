@@ -20,7 +20,9 @@ public class Labyrinthe extends Observable {
                 grille[x][y] = new Case(x, y); // création de l'objet Case
             }
         }
-        this.coordEntree = new int[]{1, 0};
+        Random rand = new Random();
+        int colEntree = rand.nextInt(LARGEUR-2)+2;
+        this.coordEntree = new int[]{colEntree, 0};
     }
 
     public void setCoordEntree(int x, int y){

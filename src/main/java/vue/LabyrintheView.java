@@ -42,22 +42,7 @@ public class LabyrintheView extends Application implements Observateur{
         //Crée un labyrinthe
         int largeur = 20;
         int hauteur = 20;
-
-        laby = GenererLabyrinthe.generer(largeur, hauteur, 0.45);
-        
-        int[] entree = laby.getCoordEntree();
-        int ex = entree[0];
-        int ey = entree[1];
-
-        laby.setCoordJoueur(ex, ey);
-
-        grid = new GridPane();
-
-        laby.ajouterObservateur(this);
-
-        int[] posJoueur = laby.getCoordJoueur();
-        int jx = posJoueur[0];
-        int jy = posJoueur[1];
+        Labyrinthe laby = GenererLabyrinthe.generer(largeur,hauteur,0.45);
 
         GridPane grid = new GridPane();
 
