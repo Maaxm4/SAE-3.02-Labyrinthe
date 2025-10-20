@@ -1,13 +1,14 @@
 package modele.labyrinthe;
 import java.util.*;
 
-public class Labyrinthe {
+public class Labyrinthe extends Observable {
     /*---Attributs :---*/
     private final int LARGEUR;
     private final int HAUTEUR;
     private Case[][] grille;
     private int[] coordEntree; //final ?
     private int[] coordSortie= new int[2]; // final ?
+    private int[] coordJoueur = new int[2];
 
     /*---Constructeur :---*/
     public Labyrinthe(int l, int h, Difficulte d){
@@ -37,6 +38,11 @@ public class Labyrinthe {
             grille[x][y].setMur(false);
         }
     }
+    public void setCoordJoueur(int x, int y){
+        this.coordJoueur[0]=x;
+        this.coordJoueur[1]=y;
+    }
+
 
     /*---Getters :---*/
     public int[] getCoordEntree(){return this.coordEntree;}
@@ -47,28 +53,33 @@ public class Labyrinthe {
     }
     public int getLARGEUR(){ return this.LARGEUR;}
     public int getHAUTEUR(){return this.HAUTEUR;}
+    public int[] getCoordJoueur(){return this.coordJoueur;}
 
     /*---Méthodes :---*/
 
-//    /*Changement de position du joueur dans le labyrinthe*/
-//    public void deplacerJoueur(Direction d){
-//
-//        int[] posJoueur = getCoordJoueur();
-//        switch(d){
-//            case HAUT:
-//                setCoordJoueur(posJoueur[0], posJoueur[1] + 1);
-//                break;
-//            case BAS:
-//                setCoordJoueur(posJoueur[0], posJoueur[1] - 1);
-//                break;
-//            case DROITE:
-//                setCoordJoueur(posJoueur[0] + 1 , posJoueur[1]);
-//                break;
-//            case GAUCHE:
-//                setCoordJoueur(posJoueur[0] - 1 , posJoueur[1]);
-//        }
-//
-//    }
+   /*Changement de position du joueur dans le labyrinthe*/
+   public void deplacerJoueur(Direction d){
+
+       int[] posJoueur = getCoordJoueur();
+       switch(d){
+           case HAUT:
+               setCoordJoueur(posJoueur[0], posJoueur[1] + 1);
+               break;
+           case BAS:
+               setCoordJoueur(posJoueur[0], posJoueur[1] - 1);
+               break;
+           case DROITE:
+               setCoordJoueur(posJoueur[0] + 1 , posJoueur[1]);
+               break;
+           case GAUCHE:
+               setCoordJoueur(posJoueur[0] - 1 , posJoueur[1]);
+       }
+
+       notifierObservateurs();
+
+   }
+
+
 
 
     /*---Affichage :---*/

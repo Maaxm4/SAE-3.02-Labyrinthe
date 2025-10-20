@@ -16,12 +16,18 @@ import modele.labyrinthe.GenererLabyrinthe;
 import modele.labyrinthe.Labyrinthe;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.application.Platform;         
+import modele.labyrinthe.Observable;          
+import modele.labyrinthe.Observateur;
 
 import java.awt.*;
 
 import modele.joueur.Joueur;
 
-public class LabyrintheView extends Application {
+public class LabyrintheView extends Application implements Observateur{
+
+    private Labyrinthe laby;
+    private GridPane grid;
 
     private static final int TAILLE_CASE = 10;
 
@@ -36,7 +42,22 @@ public class LabyrintheView extends Application {
         //Crée un labyrinthe
         int largeur = 20;
         int hauteur = 20;
-        Labyrinthe laby = GenererLabyrinthe.generer(largeur,hauteur,0.45);
+
+        laby = GenererLabyrinthe.generer(largeur, hauteur, 0.45);
+        
+        int[] entree = laby.getCoordEntree();
+        int ex = entree[0];
+        int ey = entree[1];
+
+        laby.setCoordJoueur(ex, ey);
+
+        grid = new GridPane();
+
+        laby.ajouterObservateur(this);
+
+        int[] posJoueur = laby.getCoordJoueur();
+        int jx = posJoueur[0];
+        int jy = posJoueur[1];
 
         GridPane grid = new GridPane();
 
@@ -44,7 +65,10 @@ public class LabyrintheView extends Application {
             for (int y = 0; y < hauteur; y++) {
                 Rectangle rect = new Rectangle(TAILLE_CASE, TAILLE_CASE);
                 Case c = laby.getGrille()[x][y];
-
+                
+                if (x == jx && y == jy) {
+                    rect.setFill(Color.GOLD);
+                }
                 if (c.estChemin()) {
                     rect.setFill(Color.LIGHTBLUE); // chemin en bleu clair
                 } else if (x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1]) {
@@ -81,6 +105,8 @@ public class LabyrintheView extends Application {
         boutons.setVgap(2);
         boutons.setAlignment(Pos.CENTER);
 
+        
+
 
         //infos joueur
         Label Nom = new Label("Joueur : " + joueur.getNom());
@@ -106,4 +132,38 @@ public class LabyrintheView extends Application {
         stage.setTitle("Labyrinthe aléatoire");
         stage.show();
     }
+
+     private void construireGrille() {
+        grid.getChildren().clear();
+        int largeur = laby.getLARGEUR();
+        int hauteur = laby.getHAUTEUR();
+
+        for (int x = 0; x < largeur; x++) {
+            for (int y = 0; y < hauteur; y++) {
+                Rectangle rect = new Rectangle(TAILLE_CASE, TAILLE_CASE);
+                Case c = laby.getGrille()[x][y];
+
+                if (c.estChemin()) {
+                    rect.setFill(Color.LIGHTBLUE);
+                } else if (x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1]) {
+                    rect.setFill(Color.GREEN);
+                } else if (x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1]) {
+                    rect.setFill(Color.RED);
+                } else {
+                    rect.setFill(c.estMur() ? Color.BLACK : Color.WHITE);
+                }
+
+                rect.setStroke(Color.GRAY);
+                grid.add(rect, x, y);
+            }
+        }
+    }
+
+    @Override
+    public void mettreAJour(Observable o) {
+        if (o instanceof Labyrinthe) {
+            Platform.runLater(() -> construireGrille());
+        }
+    }
+    
 }
