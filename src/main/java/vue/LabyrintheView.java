@@ -29,10 +29,11 @@ public class LabyrintheView extends Application implements Observateur{
 
     private Labyrinthe laby;
     private GridPane grid;
-
+    private int ancienX, ancienY;
     private static final int TAILLE_CASE = 10;
-
+    private Rectangle[][] cell;
     private Joueur joueur;
+
     public LabyrintheView(Joueur joueur){
         this.joueur = joueur;
     }
@@ -41,15 +42,16 @@ public class LabyrintheView extends Application implements Observateur{
     public void start(Stage stage) {
 
         //Crée un labyrinthe
-        int largeur = 20;
-        int hauteur = 20;
-        Labyrinthe laby = GenererLabyrinthe.generer(largeur,hauteur,0.45);
+        int largeur = 30;
+        int hauteur = 30;
+        this.laby = GenererLabyrinthe.generer(largeur,hauteur,0.45);
+        this.cell = new Rectangle[largeur][hauteur];
 
         int[] entree = laby.getCoordEntree();
         int ex = entree[0];
         int ey = entree[1];
 
-        laby.setCoordJoueur(ex, ey);
+        laby.setCoordJoueur(ex, ey + 1);
 
         laby.ajouterObservateur(this);
 
@@ -57,7 +59,8 @@ public class LabyrintheView extends Application implements Observateur{
         int jx = posJoueur[0];
         int jy = posJoueur[1];
 
-
+        int ancienX = jx;
+        int ancienY = jy;
 
         GridPane grid = new GridPane();
 
@@ -65,17 +68,18 @@ public class LabyrintheView extends Application implements Observateur{
             for (int y = 0; y < hauteur; y++) {
                 Rectangle rect = new Rectangle(TAILLE_CASE, TAILLE_CASE);
                 Case c = laby.getGrille()[x][y];
-                
-                
-                
-                if (x == jx && y == jy) {
-                    rect.setFill(Color.GOLD);
-                }
-                if (c.estChemin()) {
+                boolean marqJoueur = x == jx && y == jy;
+                boolean marqEntree = x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1];
+                boolean marqSortie = x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1];
+
+                if (c.estChemin() && !marqJoueur && !marqEntree && !marqSortie) {
                     rect.setFill(Color.LIGHTBLUE); // chemin en bleu clair
-                } else if (x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1]) {
+                }
+                else if (marqJoueur) {
+                    rect.setFill(Color.GOLD); //Joueur en GOLD
+                } else if (marqEntree) {
                     rect.setFill(Color.GREEN); // entrée
-                } else if (x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1]) {
+                } else if (marqSortie) {
                     rect.setFill(Color.RED); // sortie
                 } else {
                     rect.setFill(c.estMur() ? Color.BLACK : Color.WHITE);
@@ -83,6 +87,7 @@ public class LabyrintheView extends Application implements Observateur{
 
                 rect.setStroke(Color.GRAY);
                 grid.add(rect, x, y);
+                cell[x][y] = rect;
             }
         }
 
@@ -140,40 +145,25 @@ public class LabyrintheView extends Application implements Observateur{
         stage.show();
     }
 
-     private void construireGrille() {
-        grid.getChildren().clear();
-        int largeur = laby.getLARGEUR();
-        int hauteur = laby.getHAUTEUR();
-
-        for (int x = 0; x < largeur; x++) {
-            for (int y = 0; y < hauteur; y++) {
-                Rectangle rect = new Rectangle(TAILLE_CASE, TAILLE_CASE);
-                Case c = laby.getGrille()[x][y];
-
-                
-                if (c.estChemin()) {
-                    rect.setFill(Color.LIGHTBLUE);
-                }
-                
-                if (x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1]) {
-                    rect.setFill(Color.GREEN);
-                } else if (x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1]) {
-                    rect.setFill(Color.RED);
-                } else {
-                    rect.setFill(c.estMur() ? Color.BLACK : Color.WHITE);
-                }
-
-                rect.setStroke(Color.GRAY);
-                grid.add(rect, x, y);
-            }
-        }
-    }
-
     @Override
     public void mettreAJour(Observable o) {
         if (o instanceof Labyrinthe) {
-            Platform.runLater(() -> construireGrille());
-        }
+            Platform.runLater(() -> {
+                int[] pos = laby.getCoordJoueur();
+                int x = pos[0];
+                int y = pos[1];
+
+                Case ancienneCase = laby.getGrille()[ancienX][ancienY];
+                cell[ancienX][ancienY].setFill(Color.WHITE);
+
+                // update la place du joueur
+                cell[x][y].setFill(Color.GOLD);
+
+                // mémorise la nouvelle position
+                ancienX = x;
+                ancienY = y;
+            });
+    }
     }
     
 }

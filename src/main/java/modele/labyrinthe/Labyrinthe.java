@@ -65,10 +65,10 @@ public class Labyrinthe extends Observable {
        int[] posJoueur = getCoordJoueur();
        switch(d){
            case HAUT:
-               setCoordJoueur(posJoueur[0], posJoueur[1] + 1);
+               setCoordJoueur(posJoueur[0], posJoueur[1] - 1 );
                break;
            case BAS:
-               setCoordJoueur(posJoueur[0], posJoueur[1] - 1);
+               setCoordJoueur(posJoueur[0], posJoueur[1] + 1);
                break;
            case DROITE:
                setCoordJoueur(posJoueur[0] + 1 , posJoueur[1]);
