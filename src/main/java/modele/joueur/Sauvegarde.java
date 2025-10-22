@@ -5,33 +5,18 @@ import java.io.*;
 import java.util.*;
 
 public class Sauvegarde {
-    private static final String PATH_FILE = "." + File.separator + "data" + File.separator + "profil_joueur.csv";
+    private static final String PATH_FILE = "." + File.separator + "data" + File.separator + "profil_joueur.ser";
 
-    /* Sauvegarde du profil et de l'avancement du joueur dans un fichier CSV */
-    public static void sauvegarderProfil(Joueur joueur, Progression progression) {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(PATH_FILE))) {
-            // Sauvegarde des informations du joueur
-            writer.write(joueur.getNom() + ";" + joueur.getScore() + ";" + joueur.getMotDePasse() + ";");
-            
 
-            // Sauvegarde des étapes et des défis
-            List<Etape> etapes = progression.getEtapes();
-            Map<Integer, Map<Difficulte, Boolean>> validation = progression.getValidation();
-            for (int i = 0; i < etapes.size(); i++) {
-                Etape etape = etapes.get(i);
-                Map<Difficulte, Boolean> diffValidation = validation.get(i);
-                writer.write(i + ";" + 
-                            etape.getDefis() + ";" + 
-                            diffValidation.get(Difficulte.DIFFICILE) + ";" + 
-                            diffValidation.get(Difficulte.NORMAL) + ";" + 
-                            diffValidation.get(Difficulte.FACILE));
-                
-            }
+        public static void sauvegarderProfil(Joueur joueur, Progression progression) {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(PATH_FILE))) {
+            // Sérialisation des objets Joueur et Progression
+            oos.writeObject(joueur);
+            oos.writeObject(progression);
             System.out.println("Sauvegarde du profil et de l'avancement réussie dans " + PATH_FILE);
         } catch (IOException ioe) {
             System.err.println("Erreur lors de la sauvegarde du profil : " + ioe.getMessage());
-        } 
+        }
     }
-
-    
 }
+
