@@ -10,11 +10,12 @@ public class Parcours {
         this.lab=lab;
     }
 
+    /* Méthode permettant de garantir un labyrinthe avec une solution */
     public List<Case> genererChemin(){
         List<Case> chemin = new ArrayList<>();
 
-        int x =lab.getCoordEntree()[0];  //colonne de la grille
-        int y = lab.getCoordEntree()[1]; // ligne
+        int x = this.lab.getCoordEntree()[0];  //colonne de la grille
+        int y = this.lab.getCoordEntree()[1]; // ligne
         Case courant = this.lab.getCase(x,y);
 
         chemin.add(courant);
@@ -22,8 +23,8 @@ public class Parcours {
         courant= this.lab.getCase(x,y+1);
         chemin.add(courant);
 
-        int largeur = lab.getLARGEUR();
-        int hauteur = lab.getHAUTEUR();
+        int largeur = this.lab.getLARGEUR();
+        int hauteur = this.lab.getHAUTEUR();
         boolean sortieFixee = false;
         Random rand = new Random();
 
@@ -48,7 +49,7 @@ public class Parcours {
 
             if(courant.getCoordonnees()[1] == hauteur -2){
 //                lab.setCoordSortie(courant.getCoordonnees()[0], courant.getCoordonnees()[1]);
-                lab.setCoordSortie(courant.getCoordonnees()[0], hauteur-1);
+                this.lab.setCoordSortie(courant.getCoordonnees()[0], hauteur-1);
                 sortieFixee=true;
             }
 
@@ -58,12 +59,14 @@ public class Parcours {
 //                lab.setCoordSortie(coordFin[0],coordFin[1]);
                 int sortieX=coordFin[0];
                 int sortieY=Math.min(coordFin[1]+1, hauteur-1);
-                lab.setCoordSortie(sortieX,sortieY);
+                this.lab.setCoordSortie(sortieX,sortieY);
             }
         }
 
         return chemin;
     }
+
+    /* Méthodes pour créer la garantie de parcours */
 
     public List<Case> getVoisinsChemin(Case c, List<Case> chemin){
         List<Case> voisins = new ArrayList<>();
@@ -80,10 +83,10 @@ public class Parcours {
             int ny = y + d[0];
 
             if ((nx >= 0 && nx < largeur) && (ny >= 0 && ny < hauteur)) {
-                Case voisin = lab.getCase(nx, ny);
+                Case voisin = this.lab.getCase(nx, ny);
 
                 if (!chemin.contains(voisin) && voisinValideChemin(voisin, chemin)) {
-                    voisins.add(lab.getCase(nx, ny));
+                    voisins.add(this.lab.getCase(nx, ny));
                 }
             }
         }
@@ -101,12 +104,12 @@ public class Parcours {
                 int cx = x + i;
                 int cy = y + j;
 
-                if(cx >=0 && cy>=0 && cx+1< lab.getLARGEUR() && cy +1 < lab.getHAUTEUR()){
+                if(cx >=0 && cy>=0 && cx+1< this.lab.getLARGEUR() && cy +1 < lab.getHAUTEUR()){
                     int cpt=0;
-                    if(chemin.contains(lab.getCase(cx,cy))) cpt++;
-                    if(chemin.contains(lab.getCase(cx,cy+1))) cpt++;
-                    if(chemin.contains(lab.getCase(cx+1,cy))) cpt++;
-                    if(chemin.contains(lab.getCase(cx+1,cy+1))) cpt++;
+                    if(chemin.contains(this.lab.getCase(cx,cy))) cpt++;
+                    if(chemin.contains(this.lab.getCase(cx,cy+1))) cpt++;
+                    if(chemin.contains(this.lab.getCase(cx+1,cy))) cpt++;
+                    if(chemin.contains(this.lab.getCase(cx+1,cy+1))) cpt++;
 
                     if(cpt>2) return false;
                 }
@@ -115,4 +118,74 @@ public class Parcours {
         return true;
     }
 
+    /* PARCOURS EN LARGEUR (pour trouver le plus court chemin */
+
+    public List<Case> plusCourtChemin(){
+        Queue<Case> file = new LinkedList<>();
+        Set<Case> dejaVisitees = new HashSet<>();
+        Map<Case, Case> parent = new HashMap<>();
+
+        int[] coordEntree = this.lab.getCoordEntree();
+        int[] coordSortie = this.lab.getCoordSortie();
+
+        Case depart = this.lab.getCase(coordEntree[0],coordEntree[1]);
+        Case sortie = this.lab.getCase(coordSortie[0],coordSortie[1]);
+
+        file.add(depart);
+        dejaVisitees.add(depart);
+        parent.put(depart, null);
+
+        boolean trouve = false;
+        while(!file.isEmpty() && !trouve){
+            Case courante = file.poll();
+            if(courante.equals(sortie)){
+                trouve=true;
+            }else{
+                List<Case> voisins = getVoisinsParcours(courante);
+                for(Case c : voisins){
+                    if(!c.estMur() && !dejaVisitees.contains(c)){
+                        dejaVisitees.add(c);
+                        parent.put(c, courante);
+                        file.add(c);
+                    }
+                }
+            }
+        }
+
+        if(!trouve) return new ArrayList<Case>();
+
+        List<Case> parcours = new ArrayList<>();
+        Case caseGardee = sortie;
+        while(caseGardee != null){
+            parcours.add(caseGardee);
+            caseGardee=parent.get(caseGardee);
+        }
+        Collections.reverse(parcours);
+
+        return parcours;
+    }
+
+    public List<Case> getVoisinsParcours(Case c){
+        List<Case> voisins = new ArrayList<>();
+
+        int x = c.getCoordonnees()[0];
+        int y = c.getCoordonnees()[1];
+        int largeur = this.lab.getLARGEUR();
+        int hauteur = this.lab.getHAUTEUR();
+
+        int[][] directions = {{1,0},{0,1},{0,-1},{-1,0}}; //Toutes les cases autour de c
+
+        for(int[] d : directions) {
+            int nx = x + d[1];
+            int ny = y + d[0];
+
+            if ((nx >= 0 && nx < largeur) && (ny >= 0 && ny < hauteur)) {
+                Case voisine = this.lab.getCase(nx,ny);
+                if(!voisine.estMur())
+                    voisins.add(voisine);
+            }
+        }
+
+        return voisins;
+    }
 }

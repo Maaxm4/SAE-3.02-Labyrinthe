@@ -14,10 +14,12 @@ import org.w3c.dom.Text;
 
 public class ChoixLibre extends Application {
 
+    @Override
     public void start(Stage stage){
         Label labelPourcentageMurs = new Label("Pourcentage de Murs");
         Label labelLargeur = new Label("Largeur du labyrinthe");
         Label labelHauteur = new Label("Hauteur du labyrinthe");
+
         TextField champPourcentage = new TextField();
         TextField champLargeur = new TextField();
         TextField champHauteur = new TextField();
@@ -50,8 +52,11 @@ public class ChoixLibre extends Application {
             int hauteur = Integer.parseInt(champHauteur.getText());
             double pourcentage = (Integer.parseInt(champPourcentage.getText()))*0.01;
             LabyrintheLibreView lbl = new LabyrintheLibreView(largeur,hauteur,pourcentage);
-            lbl.start(stage);
+//            lbl.start(stage);
+            lbl.afficher(stage);
         });
+
+        annuler.setOnAction(e -> new HomeView().start(stage));
 
         BorderPane bp = new BorderPane();
         bp.setCenter(contenu);

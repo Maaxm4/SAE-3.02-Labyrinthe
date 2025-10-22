@@ -51,3 +51,4 @@ Mot de passe : moebius
 
 ### Loïse 
 - Génération d'un pré-chemin dans le labyrinthe afin de garantir une solution possible lors de la génération de ce dernier
+- Calcul du plus court chemin (parcours en profondeur)

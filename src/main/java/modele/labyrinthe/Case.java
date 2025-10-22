@@ -21,16 +21,21 @@ public class Case {
         return new int[]{this.x, this.y};
     }
 
-    public void setMur(boolean estMur) {
-        this.estMur = estMur;
-    }
-    public void setChemin(boolean estChemin){this.estChemin = estChemin;}
-
     public boolean estMur() {
         return estMur;
     }
     public boolean estChemin(){return estChemin;}
 
-    /*--- Méthodes :---*/
-    // Les autres méthodes dépendront de comment on voit les choses pour murs et marquages
+    /*Méthodes */
+    public void setMur(boolean estMur) {this.estMur = estMur;}
+    public void setChemin(boolean estChemin){this.estChemin = estChemin;}
+
+    @Override
+    public boolean equals(Object obj) {
+        if(this==obj) return true;
+        if(obj==null) return false;
+        if(this.getClass()!=obj.getClass())return false;
+        Case other = (Case) obj;
+        return this.x== other.x && this.y== other.y;
+    }
 }

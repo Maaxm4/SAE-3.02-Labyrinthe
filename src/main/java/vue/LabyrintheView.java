@@ -11,19 +11,13 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import modele.joueur.Joueur;
-import modele.labyrinthe.Case;
-import modele.labyrinthe.Direction;
-import modele.labyrinthe.GenererLabyrinthe;
-import modele.labyrinthe.Labyrinthe;
+import modele.labyrinthe.*;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.application.Platform;         
-import modele.labyrinthe.Observable;          
-import modele.labyrinthe.Observateur;
+import javafx.application.Platform;
 
-import java.awt.*;
+import java.util.List;
 
-import modele.joueur.Joueur;
 
 public class LabyrintheView extends Application implements Observateur{
 
@@ -67,6 +61,9 @@ public class LabyrintheView extends Application implements Observateur{
 
         GridPane grid = new GridPane();
 
+        Parcours parcours = new Parcours(this.laby);
+        List<Case> courtChemin = parcours.plusCourtChemin();
+
         for (int x = 0; x < largeur; x++) {
             for (int y = 0; y < hauteur; y++) {
                 Rectangle rect = new Rectangle(TAILLE_CASE, TAILLE_CASE);
@@ -74,6 +71,7 @@ public class LabyrintheView extends Application implements Observateur{
                 boolean marqJoueur = x == jx && y == jy;
                 boolean marqEntree = x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1];
                 boolean marqSortie = x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1];
+                boolean marqChemin = courtChemin.contains(c);
 
                 if (marqJoueur) {
                     rect.setFill(Color.GOLD); //Joueur en GOLD
@@ -81,6 +79,8 @@ public class LabyrintheView extends Application implements Observateur{
                     rect.setFill(Color.GREEN); // entrée
                 } else if (marqSortie) {
                     rect.setFill(Color.RED); // sortie
+                }else if(marqChemin){
+                    rect.setFill(Color.LIGHTBLUE);
                 } else {
                     rect.setFill(c.estMur() ? Color.BLACK : Color.WHITE);
                 }
@@ -133,7 +133,7 @@ public class LabyrintheView extends Application implements Observateur{
         panneauGauche.setPadding(new Insets(10));
         panneauGauche.setAlignment(Pos.CENTER);
 
-        Label CheminMin = new Label("Labyrinthe possible en " + joueur.getNom() + " mouvement.");
+        Label CheminMin = new Label("Labyrinthe possible en " + courtChemin.size() + " mouvement.");
         Compteur = new Label("Nombre de coups par " + joueur.getNom() + " : " + this.cpt);
 
         VBox mouvement = new VBox(5,CheminMin,Compteur);

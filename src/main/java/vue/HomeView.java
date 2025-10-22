@@ -31,8 +31,9 @@ public class HomeView extends Application {
         Scene scene = new Scene(vb, 400, 400);
 
         partieLibre.setOnAction(e -> {
-            ChoixLibre choixLibre = new ChoixLibre();
-            choixLibre.start(stage);
+//            ChoixLibre choixLibre = new ChoixLibre();
+//            choixLibre.start(stage);
+            new ChoixLibre().start(stage);
         });
 
         chargerProfil.setOnAction(e -> {
