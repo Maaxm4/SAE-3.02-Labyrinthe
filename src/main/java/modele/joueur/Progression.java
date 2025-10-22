@@ -29,10 +29,11 @@ public class Progression implements Serializable {
     }
 
     public Progression() {
-        this(new ArrayList<>(), 0);
+        this(new ArrayList<>(), 1);
         // Ajouter des étapes avec dimensions prédéfinies
         this.addEtape(new Etape(10, 10)); // Étape 1 : 10x10
-        this.addEtape(new Etape(15, 15)); // Étape 2 : 15x15
+        this.addEtape(new Etape(20, 20)); // Étape 2 : 20x20
+        this.addEtape(new Etape(40, 40)); // Étape 2 : 40x40
         
     }
 
