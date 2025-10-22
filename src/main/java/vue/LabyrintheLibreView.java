@@ -23,7 +23,7 @@ import modele.labyrinthe.Observateur;
 
 import modele.joueur.Joueur;
 
-public class LabyrintheLibreView extends Application implements Observateur{
+public class LabyrintheLibreView extends Application implements Observateur {
 
     private Labyrinthe laby;
     private GridPane grid;
@@ -34,8 +34,10 @@ public class LabyrintheLibreView extends Application implements Observateur{
     private int largeur;
     private int hauteur;
     private double pourcentageMurs;
+    private Label Compteur;
+    private int cpt;
 
-    public LabyrintheLibreView(int largeur,int hauteur,double pourcentageMurs){
+    public LabyrintheLibreView(int largeur, int hauteur, double pourcentageMurs) {
         this.largeur = largeur;
         this.hauteur = hauteur;
         this.pourcentageMurs = pourcentageMurs;
@@ -45,7 +47,7 @@ public class LabyrintheLibreView extends Application implements Observateur{
     public void start(Stage stage) {
 
         //Crée un labyrinthe
-        this.laby = GenererLabyrinthe.generer(largeur,hauteur,pourcentageMurs);
+        this.laby = GenererLabyrinthe.generer(largeur, hauteur, pourcentageMurs);
         this.cell = new Rectangle[largeur][hauteur];
 
         int[] entree = laby.getCoordEntree();
@@ -75,8 +77,7 @@ public class LabyrintheLibreView extends Application implements Observateur{
 
                 if (c.estChemin() && !marqJoueur && !marqEntree && !marqSortie) {
                     rect.setFill(Color.LIGHTBLUE); // chemin en bleu clair
-                }
-                else if (marqJoueur) {
+                } else if (marqJoueur) {
                     rect.setFill(Color.GOLD); //Joueur en GOLD
                 } else if (marqEntree) {
                     rect.setFill(Color.GREEN); // entrée
@@ -91,6 +92,7 @@ public class LabyrintheLibreView extends Application implements Observateur{
                 cell[x][y] = rect;
             }
         }
+
 
         //Boutons directions
         Button haut = new Button("\u2191");
@@ -117,10 +119,12 @@ public class LabyrintheLibreView extends Application implements Observateur{
         gauche.setOnAction(e -> laby.deplacerJoueur(Direction.GAUCHE));
         droite.setOnAction(e -> laby.deplacerJoueur(Direction.DROITE));
 
-        VBox panneauGauche = new VBox(10,boutons);
+        VBox panneauGauche = new VBox(10, boutons);
         panneauGauche.setPadding(new Insets(10));
         panneauGauche.setAlignment(Pos.CENTER);
 
+        Label CheminMin = new Label("Labyrinthe possible en (rajouter la méthode) mouvement.");
+        Compteur = new Label("Nombre de coups : " + this.cpt);
 
         BorderPane v = new BorderPane();
         v.setLeft(panneauGauche);
@@ -141,17 +145,19 @@ public class LabyrintheLibreView extends Application implements Observateur{
                 int x = pos[0];
                 int y = pos[1];
 
-                Case ancienneCase = laby.getGrille()[ancienX][ancienY];
-                cell[ancienX][ancienY].setFill(Color.WHITE);
+                Case ancienneCase = laby.getGrille()[this.ancienX][this.ancienY];
+                cell[this.ancienX][this.ancienY].setFill(Color.LIGHTPINK);
 
                 // update la place du joueur
                 cell[x][y].setFill(Color.GOLD);
 
                 // mémorise la nouvelle position
-                ancienX = x;
-                ancienY = y;
+                this.ancienX = x;
+                this.ancienY = y;
+                this.cpt++;
+                Compteur.setText("Nombre de coups : " + this.cpt);
             });
         }
     }
-
 }
+
