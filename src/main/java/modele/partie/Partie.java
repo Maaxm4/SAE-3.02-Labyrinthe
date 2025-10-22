@@ -1,5 +1,7 @@
 package modele.partie;
 
+import modele.joueur.Joueur;
+import modele.joueur.Progression;
 import modele.labyrinthe.Labyrinthe;
 
 public abstract class Partie {
@@ -12,6 +14,5 @@ public abstract class Partie {
     }
 
     /*---Méthodes à implémenter :---*/
-    public abstract void demarrerPartie();
-    public abstract void terminerPartie();
+    public abstract void terminerPartie(Progression prog);
 }
