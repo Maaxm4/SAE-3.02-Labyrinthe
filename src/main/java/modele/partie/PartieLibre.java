@@ -1,5 +1,6 @@
 package modele.partie;
 
+import modele.joueur.Progression;
 import modele.labyrinthe.*;
 
 public class PartieLibre extends Partie{
@@ -11,14 +12,9 @@ public class PartieLibre extends Partie{
     }
 
     /*---Méthodes :*/
-    @Override
-    public void demarrerPartie() {
-        GenererLabyrinthe.generer(20,20,0.3);
-    }
-
-    @Override
-    public void terminerPartie() {
-
+     @Override
+    public void terminerPartie(Progression prog) {
+        // regénérer une nouvelle partie ?
     }
     public Labyrinthe getLabyrinthe() {
         return labyrinthe;

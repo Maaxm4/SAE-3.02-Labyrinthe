@@ -1,6 +1,8 @@
 package modele.partie;
 
 import modele.joueur.Joueur;
+import modele.joueur.Progression;
+import modele.joueur.Sauvegarde;
 import modele.labyrinthe.Labyrinthe;
 
 public class PartieProgression extends Partie{
@@ -15,16 +17,9 @@ public class PartieProgression extends Partie{
 
     /*---Méthodes :---*/
     @Override
-    public void demarrerPartie() {
-        // jsp encore quoi mettre
+    public void terminerPartie(Progression prog) {
+        Sauvegarde.sauvegarderProfil(this.joueur,prog);
     }
-
-    @Override
-    public void terminerPartie() {
-        // idem
-    }
-
-    public void sauvegarderProgression(){}
 
     public Joueur getJoueur(){
         return joueur;

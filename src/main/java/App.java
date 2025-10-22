@@ -12,7 +12,7 @@ public class App extends Application{
 
     @Override
     public void start(Stage stage)throws Exception{
-        Joueur joueur = new Joueur("Chevre");
+        Joueur joueur = new Joueur("Chevre", "vhgvgvh");
         new LabyrintheView(joueur).start(stage);
     }
 }
