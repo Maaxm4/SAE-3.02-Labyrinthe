@@ -33,6 +33,9 @@ public class LabyrintheView extends Application implements Observateur{
     private static final int TAILLE_CASE = 10;
     private Rectangle[][] cell;
     private Joueur joueur;
+    private int cpt = 0;
+    private Label Compteur;
+
 
     public LabyrintheView(Joueur joueur){
         this.joueur = joueur;
@@ -72,10 +75,7 @@ public class LabyrintheView extends Application implements Observateur{
                 boolean marqEntree = x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1];
                 boolean marqSortie = x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1];
 
-                if (c.estChemin() && !marqJoueur && !marqEntree && !marqSortie) {
-                    rect.setFill(Color.LIGHTBLUE); // chemin en bleu clair
-                }
-                else if (marqJoueur) {
+                if (marqJoueur) {
                     rect.setFill(Color.GOLD); //Joueur en GOLD
                 } else if (marqEntree) {
                     rect.setFill(Color.GREEN); // entrée
@@ -133,10 +133,17 @@ public class LabyrintheView extends Application implements Observateur{
         panneauGauche.setPadding(new Insets(10));
         panneauGauche.setAlignment(Pos.CENTER);
 
+        Label CheminMin = new Label("Labyrinthe possible en " + joueur.getNom() + " mouvement.");
+        Compteur = new Label("Nombre de coups par " + joueur.getNom() + " : " + this.cpt);
+
+        VBox mouvement = new VBox(5,CheminMin,Compteur);
+        mouvement.setPadding(new Insets(10));
+        mouvement.setAlignment(Pos.BOTTOM_CENTER);
 
         BorderPane v = new BorderPane();
         v.setLeft(panneauGauche);
         v.setCenter(grid);
+        v.setBottom(mouvement);
 
 
         Scene scene = new Scene(v);
@@ -154,7 +161,7 @@ public class LabyrintheView extends Application implements Observateur{
                 int y = pos[1];
 
                 Case ancienneCase = laby.getGrille()[this.ancienX][this.ancienY];
-                cell[this.ancienX][this.ancienY].setFill(Color.WHITE);
+                cell[this.ancienX][this.ancienY].setFill(Color.LIGHTPINK);
 
                 // update la place du joueur
                 cell[x][y].setFill(Color.GOLD);
@@ -163,6 +170,8 @@ public class LabyrintheView extends Application implements Observateur{
                 this.ancienX = x;
                 this.ancienY = y;
             });
+            this.cpt++;
+            Compteur.setText("Nombre de coups par " + joueur.getNom() + " : " + this.cpt);
     }
     }
     
