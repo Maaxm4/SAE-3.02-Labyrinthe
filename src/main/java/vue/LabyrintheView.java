@@ -59,8 +59,8 @@ public class LabyrintheView extends Application implements Observateur{
         int jx = posJoueur[0];
         int jy = posJoueur[1];
 
-        int ancienX = jx;
-        int ancienY = jy;
+        this.ancienX = jx;
+        this.ancienY = jy;
 
         GridPane grid = new GridPane();
 
@@ -153,15 +153,15 @@ public class LabyrintheView extends Application implements Observateur{
                 int x = pos[0];
                 int y = pos[1];
 
-                Case ancienneCase = laby.getGrille()[ancienX][ancienY];
-                cell[ancienX][ancienY].setFill(Color.WHITE);
+                Case ancienneCase = laby.getGrille()[this.ancienX][this.ancienY];
+                cell[this.ancienX][this.ancienY].setFill(Color.WHITE);
 
                 // update la place du joueur
                 cell[x][y].setFill(Color.GOLD);
 
                 // mémorise la nouvelle position
-                ancienX = x;
-                ancienY = y;
+                this.ancienX = x;
+                this.ancienY = y;
             });
     }
     }
