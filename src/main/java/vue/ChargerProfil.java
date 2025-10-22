@@ -35,8 +35,7 @@ public class ChargerProfil extends Application {
         Button creerJoueur = new Button("Créer Joueur");
 
         creerJoueur.setOnAction(e->{
-            CreerJoueur cj = new CreerJoueur();
-            cj.start(stage);
+            new CreerJoueur().start(stage);
         });
 
         valider.setOnAction(e -> {
@@ -60,7 +59,7 @@ public class ChargerProfil extends Application {
         Scene scene = new Scene(bp, 400, 300);
 
         stage.setScene(scene);
-        stage.setTitle("Accueil");
+        stage.setTitle("Charger le profil");
         stage.show();
     }
 }

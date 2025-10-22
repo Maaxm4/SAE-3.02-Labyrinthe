@@ -1,5 +1,6 @@
 package vue;
 
+import Controleur.LabyrintheController;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -22,10 +23,14 @@ import java.util.List;
 public class LabyrintheView extends Application implements Observateur{
 
     private Labyrinthe laby;
+    private LabyrintheController controller;
+
     private GridPane grid;
+
     private int ancienX, ancienY;
     private static final int TAILLE_CASE = 10;
     private Rectangle[][] cell;
+
     private Joueur joueur;
     private int cpt = 0;
     private Label Compteur;
@@ -42,6 +47,9 @@ public class LabyrintheView extends Application implements Observateur{
         int largeur = 30;
         int hauteur = 30;
         this.laby = GenererLabyrinthe.generer(largeur,hauteur,0.45);
+        this.laby.ajouterObservateur(this);
+        this.controller = new LabyrintheController(laby);
+
         this.cell = new Rectangle[largeur][hauteur];
 
         int[] entree = laby.getCoordEntree();
@@ -49,8 +57,6 @@ public class LabyrintheView extends Application implements Observateur{
         int ey = entree[1];
 
         laby.setCoordJoueur(ex, ey + 1);
-
-        laby.ajouterObservateur(this);
 
         int[] posJoueur = laby.getCoordJoueur();
         int jx = posJoueur[0];
@@ -91,7 +97,6 @@ public class LabyrintheView extends Application implements Observateur{
             }
         }
 
-
         //Boutons directions
         Button haut = new Button("\u2191");
         Button bas = new Button("\u2193");
@@ -112,10 +117,10 @@ public class LabyrintheView extends Application implements Observateur{
         boutons.setVgap(2);
         boutons.setAlignment(Pos.CENTER);
 
-        haut.setOnAction(e -> laby.deplacerJoueur(Direction.HAUT));
-        bas.setOnAction(e -> laby.deplacerJoueur(Direction.BAS));
-        gauche.setOnAction(e -> laby.deplacerJoueur(Direction.GAUCHE));
-        droite.setOnAction(e -> laby.deplacerJoueur(Direction.DROITE));
+        haut.setOnAction(e -> controller.deplacerHaut());
+        bas.setOnAction(e -> controller.deplacerBas());
+        gauche.setOnAction(e -> controller.deplacerGauche());
+        droite.setOnAction(e -> controller.deplacerDroite());
 
         
 
@@ -148,8 +153,20 @@ public class LabyrintheView extends Application implements Observateur{
 
         Scene scene = new Scene(v);
         stage.setScene(scene);
-        stage.setTitle("Labyrinthe aléatoire");
+        stage.setTitle("Labyrinthe Progression");
         stage.show();
+        stage.centerOnScreen();
+        v.requestFocus();
+
+        v.setOnKeyPressed(event -> {
+            switch (event.getCode()) {
+                case UP -> controller.deplacerHaut();
+                case DOWN -> controller.deplacerBas();
+                case LEFT -> controller.deplacerGauche();
+                case RIGHT -> controller.deplacerDroite();
+                default -> {}
+            }
+        });
     }
 
     @Override

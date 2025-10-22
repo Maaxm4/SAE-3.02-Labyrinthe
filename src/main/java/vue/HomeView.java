@@ -28,17 +28,14 @@ public class HomeView extends Application {
         vb.getChildren().addAll(nomJeu, chargerProfil, partieLibre);
         vb.setStyle("-fx-alignment: center; -fx-padding: 50;");
 
-        Scene scene = new Scene(vb, 400, 400);
+        Scene scene = new Scene(vb,400,400);
 
         partieLibre.setOnAction(e -> {
-//            ChoixLibre choixLibre = new ChoixLibre();
-//            choixLibre.start(stage);
             new ChoixLibre().start(stage);
         });
 
         chargerProfil.setOnAction(e -> {
-            ChargerProfil cp = new ChargerProfil();
-            cp.start(stage);
+             new ChargerProfil().start(stage);
         });
 
         stage.setScene(scene);

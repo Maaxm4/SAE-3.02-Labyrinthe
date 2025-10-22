@@ -56,16 +56,20 @@ public class ChoixLibre extends Application {
             lbl.afficher(stage);
         });
 
-        annuler.setOnAction(e -> new HomeView().start(stage));
+        annuler.setOnAction(e ->{
+            new HomeView().start(stage);
+        });
 
         BorderPane bp = new BorderPane();
         bp.setCenter(contenu);
         bp.setBottom(boutons);
 
-        Scene scene = new Scene(bp, 400, 300);
+        BorderPane.setAlignment(contenu,Pos.CENTER);
+
+        Scene scene = new Scene(bp,400,400);
 
         stage.setScene(scene);
-        stage.setTitle("ChoixLibre");
+        stage.setTitle("Choix Libre");
         stage.show();
     }
 }

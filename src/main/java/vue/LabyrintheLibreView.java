@@ -1,6 +1,6 @@
 package vue;
 
-import javafx.application.Application;
+import Controleur.LabyrintheController;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -10,7 +10,6 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
-import modele.joueur.Joueur;
 import modele.labyrinthe.*;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -18,12 +17,13 @@ import javafx.application.Platform;
 
 import java.util.List;
 
-import modele.joueur.Joueur;
-
 public class LabyrintheLibreView implements Observateur { //extends Application
 
     private Labyrinthe laby;
+    private LabyrintheController controller;
+
     private GridPane grid;
+
     private int ancienX, ancienY;
     private static final int TAILLE_CASE = 15;
     private Rectangle[][] cell;
@@ -46,6 +46,9 @@ public class LabyrintheLibreView implements Observateur { //extends Application
 
         //Crée un labyrinthe
         this.laby = GenererLabyrinthe.generer(largeur, hauteur, pourcentageMurs);
+        this.laby.ajouterObservateur(this);
+        this.controller = new LabyrintheController(laby);
+
         this.cell = new Rectangle[largeur][hauteur];
 
         int[] entree = laby.getCoordEntree();
@@ -53,8 +56,6 @@ public class LabyrintheLibreView implements Observateur { //extends Application
         int ey = entree[1];
 
         laby.setCoordJoueur(ex, ey + 1);
-
-        laby.ajouterObservateur(this);
 
         int[] posJoueur = laby.getCoordJoueur();
         int jx = posJoueur[0];
@@ -102,6 +103,12 @@ public class LabyrintheLibreView implements Observateur { //extends Application
         Button gauche = new Button("\u2190");
         Button droite = new Button("\u2192");
 
+        haut.setFocusTraversable(false);
+        bas.setFocusTraversable(false);
+        gauche.setFocusTraversable(false);
+        droite.setFocusTraversable(false);
+
+
         haut.setMinSize(40, 40);
         bas.setMinSize(40, 40);
         gauche.setMinSize(40, 40);
@@ -116,14 +123,16 @@ public class LabyrintheLibreView implements Observateur { //extends Application
         boutons.setVgap(2);
         boutons.setAlignment(Pos.CENTER);
 
-        haut.setOnAction(e -> laby.deplacerJoueur(Direction.HAUT));
-        bas.setOnAction(e -> laby.deplacerJoueur(Direction.BAS));
-        gauche.setOnAction(e -> laby.deplacerJoueur(Direction.GAUCHE));
-        droite.setOnAction(e -> laby.deplacerJoueur(Direction.DROITE));
+        haut.setOnAction(e -> controller.deplacerHaut());
+        bas.setOnAction(e -> controller.deplacerBas());
+        gauche.setOnAction(e -> controller.deplacerGauche());
+        droite.setOnAction(e -> controller.deplacerDroite());
 
         VBox panneauGauche = new VBox(10, boutons);
         panneauGauche.setPadding(new Insets(10));
         panneauGauche.setAlignment(Pos.CENTER);
+
+        grid.setAlignment(Pos.CENTER);
 
         Label CheminMin = new Label("Labyrinthe possible en "+courtChemin.size()+ " mouvements.");
         Compteur = new Label("Nombre de coups : " + this.cpt);
@@ -137,11 +146,25 @@ public class LabyrintheLibreView implements Observateur { //extends Application
         v.setCenter(grid);
         v.setBottom(mouvement);
 
-
         Scene scene = new Scene(v);
         stage.setScene(scene);
-        stage.setTitle("Labyrinthe aléatoire");
+        stage.setTitle("Labyrinthe Libre");
+
+        stage.setMaximized(true);
         stage.show();
+
+        stage.centerOnScreen();
+        v.requestFocus();
+
+        v.setOnKeyPressed(event -> {
+            switch (event.getCode()) {
+                case UP -> controller.deplacerHaut();
+                case DOWN -> controller.deplacerBas();
+                case LEFT -> controller.deplacerGauche();
+                case RIGHT -> controller.deplacerDroite();
+                default -> {}
+            }
+        });
     }
 
     @Override
