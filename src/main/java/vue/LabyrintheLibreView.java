@@ -62,8 +62,8 @@ public class LabyrintheLibreView extends Application implements Observateur {
         int jx = posJoueur[0];
         int jy = posJoueur[1];
 
-        int ancienX = jx;
-        int ancienY = jy;
+        this.ancienX = jx;
+        this.ancienY = jy;
 
         GridPane grid = new GridPane();
 
@@ -75,9 +75,7 @@ public class LabyrintheLibreView extends Application implements Observateur {
                 boolean marqEntree = x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1];
                 boolean marqSortie = x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1];
 
-                if (c.estChemin() && !marqJoueur && !marqEntree && !marqSortie) {
-                    rect.setFill(Color.LIGHTBLUE); // chemin en bleu clair
-                } else if (marqJoueur) {
+                if (marqJoueur) {
                     rect.setFill(Color.GOLD); //Joueur en GOLD
                 } else if (marqEntree) {
                     rect.setFill(Color.GREEN); // entrée
@@ -126,9 +124,14 @@ public class LabyrintheLibreView extends Application implements Observateur {
         Label CheminMin = new Label("Labyrinthe possible en (rajouter la méthode) mouvement.");
         Compteur = new Label("Nombre de coups : " + this.cpt);
 
+        VBox mouvement = new VBox(5,CheminMin,Compteur);
+        mouvement.setPadding(new Insets(10));
+        mouvement.setAlignment(Pos.BOTTOM_CENTER);
+
         BorderPane v = new BorderPane();
         v.setLeft(panneauGauche);
         v.setCenter(grid);
+        v.setBottom(mouvement);
 
 
         Scene scene = new Scene(v);
