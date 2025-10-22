@@ -1,0 +1,157 @@
+package vue;
+
+import javafx.application.Application;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
+import javafx.stage.Stage;
+import modele.joueur.Joueur;
+import modele.labyrinthe.Case;
+import modele.labyrinthe.Direction;
+import modele.labyrinthe.GenererLabyrinthe;
+import modele.labyrinthe.Labyrinthe;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.application.Platform;
+import modele.labyrinthe.Observable;
+import modele.labyrinthe.Observateur;
+
+import modele.joueur.Joueur;
+
+public class LabyrintheLibreView extends Application implements Observateur{
+
+    private Labyrinthe laby;
+    private GridPane grid;
+    private int ancienX, ancienY;
+    private static final int TAILLE_CASE = 15;
+    private Rectangle[][] cell;
+
+    private int largeur;
+    private int hauteur;
+    private double pourcentageMurs;
+
+    public LabyrintheLibreView(int largeur,int hauteur,double pourcentageMurs){
+        this.largeur = largeur;
+        this.hauteur = hauteur;
+        this.pourcentageMurs = pourcentageMurs;
+    }
+
+    @Override
+    public void start(Stage stage) {
+
+        //Crée un labyrinthe
+        this.laby = GenererLabyrinthe.generer(largeur,hauteur,pourcentageMurs);
+        this.cell = new Rectangle[largeur][hauteur];
+
+        int[] entree = laby.getCoordEntree();
+        int ex = entree[0];
+        int ey = entree[1];
+
+        laby.setCoordJoueur(ex, ey + 1);
+
+        laby.ajouterObservateur(this);
+
+        int[] posJoueur = laby.getCoordJoueur();
+        int jx = posJoueur[0];
+        int jy = posJoueur[1];
+
+        int ancienX = jx;
+        int ancienY = jy;
+
+        GridPane grid = new GridPane();
+
+        for (int x = 0; x < largeur; x++) {
+            for (int y = 0; y < hauteur; y++) {
+                Rectangle rect = new Rectangle(TAILLE_CASE, TAILLE_CASE);
+                Case c = laby.getGrille()[x][y];
+                boolean marqJoueur = x == jx && y == jy;
+                boolean marqEntree = x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1];
+                boolean marqSortie = x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1];
+
+                if (c.estChemin() && !marqJoueur && !marqEntree && !marqSortie) {
+                    rect.setFill(Color.LIGHTBLUE); // chemin en bleu clair
+                }
+                else if (marqJoueur) {
+                    rect.setFill(Color.GOLD); //Joueur en GOLD
+                } else if (marqEntree) {
+                    rect.setFill(Color.GREEN); // entrée
+                } else if (marqSortie) {
+                    rect.setFill(Color.RED); // sortie
+                } else {
+                    rect.setFill(c.estMur() ? Color.BLACK : Color.WHITE);
+                }
+
+                rect.setStroke(Color.GRAY);
+                grid.add(rect, x, y);
+                cell[x][y] = rect;
+            }
+        }
+
+        //Boutons directions
+        Button haut = new Button("\u2191");
+        Button bas = new Button("\u2193");
+        Button gauche = new Button("\u2190");
+        Button droite = new Button("\u2192");
+
+        haut.setMinSize(40, 40);
+        bas.setMinSize(40, 40);
+        gauche.setMinSize(40, 40);
+        droite.setMinSize(40, 40);
+
+        GridPane boutons = new GridPane();
+        boutons.add(haut, 1, 0);
+        boutons.add(gauche, 0, 1);
+        boutons.add(droite, 2, 1);
+        boutons.add(bas, 1, 2);
+        boutons.setHgap(2);
+        boutons.setVgap(2);
+        boutons.setAlignment(Pos.CENTER);
+
+        haut.setOnAction(e -> laby.deplacerJoueur(Direction.HAUT));
+        bas.setOnAction(e -> laby.deplacerJoueur(Direction.BAS));
+        gauche.setOnAction(e -> laby.deplacerJoueur(Direction.GAUCHE));
+        droite.setOnAction(e -> laby.deplacerJoueur(Direction.DROITE));
+
+        VBox panneauGauche = new VBox(10,boutons);
+        panneauGauche.setPadding(new Insets(10));
+        panneauGauche.setAlignment(Pos.CENTER);
+
+
+        BorderPane v = new BorderPane();
+        v.setLeft(panneauGauche);
+        v.setCenter(grid);
+
+
+        Scene scene = new Scene(v);
+        stage.setScene(scene);
+        stage.setTitle("Labyrinthe aléatoire");
+        stage.show();
+    }
+
+    @Override
+    public void mettreAJour(Observable o) {
+        if (o instanceof Labyrinthe) {
+            Platform.runLater(() -> {
+                int[] pos = laby.getCoordJoueur();
+                int x = pos[0];
+                int y = pos[1];
+
+                Case ancienneCase = laby.getGrille()[ancienX][ancienY];
+                cell[ancienX][ancienY].setFill(Color.WHITE);
+
+                // update la place du joueur
+                cell[x][y].setFill(Color.GOLD);
+
+                // mémorise la nouvelle position
+                ancienX = x;
+                ancienY = y;
+            });
+        }
+    }
+
+}
