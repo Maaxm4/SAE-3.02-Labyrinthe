@@ -1,9 +1,6 @@
 import javafx.application.Application;
 import javafx.stage.Stage;
-import modele.joueur.Joueur;
-import vue.LabyrintheView;
-
-import static javafx.application.Application.launch;
+import vue.HomeView;
 
 public class App extends Application{
     public static void main(String[] args) {
@@ -12,7 +9,6 @@ public class App extends Application{
 
     @Override
     public void start(Stage stage)throws Exception{
-        Joueur joueur = new Joueur("Chevre", "vhgvgvh");
-        new LabyrintheView(joueur).start(stage);
+        new HomeView().start(stage);
     }
 }
