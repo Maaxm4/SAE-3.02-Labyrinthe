@@ -63,22 +63,31 @@ public class Labyrinthe extends Observable {
    public void deplacerJoueur(Direction d){
 
        int[] posJoueur = getCoordJoueur();
+       int nx = posJoueur[0];
+       int ny= posJoueur[1];
+       int[] entree = this.getCoordEntree();
+
        switch(d){
            case HAUT:
-               setCoordJoueur(posJoueur[0], posJoueur[1] - 1 );
+               ny--;
                break;
            case BAS:
-               setCoordJoueur(posJoueur[0], posJoueur[1] + 1);
+               ny++;
                break;
            case DROITE:
-               setCoordJoueur(posJoueur[0] + 1 , posJoueur[1]);
+               nx++;
                break;
            case GAUCHE:
-               setCoordJoueur(posJoueur[0] - 1 , posJoueur[1]);
+               nx--;
        }
 
-       notifierObservateurs();
-
+       Case nouvelleCase = getCase(nx, ny);
+       int[] nouvelleCaseCoord = nouvelleCase.getCoordonnees();
+       boolean estEntree = (nouvelleCaseCoord[0] == entree[0] && nouvelleCaseCoord[1] == entree[1]);
+       if(!nouvelleCase.estMur() && !estEntree){
+            setCoordJoueur(nx, ny);
+           notifierObservateurs();
+       }
    }
 
 
