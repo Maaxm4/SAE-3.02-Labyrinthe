@@ -58,7 +58,7 @@ public class LabyrintheView extends Application implements Observateur{
 
         laby.ajouterObservateur(this);
 
-        int[] posJoueur = laby.getCoordJoueur();œ
+        int[] posJoueur = laby.getCoordJoueur();
         int jx = posJoueur[0];
         int jy = posJoueur[1];
 
