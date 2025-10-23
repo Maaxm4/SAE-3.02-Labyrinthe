@@ -17,12 +17,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.application.Platform;
 import modele.partie.PartieProgression;
-
 import java.util.List;
 
-
 public class LabyrintheView extends Application implements Observateur{
-
     private Labyrinthe laby;
     private LabyrintheController controller;
     private int ancienX, ancienY;
@@ -32,15 +29,11 @@ public class LabyrintheView extends Application implements Observateur{
     private int cpt = 0;
     private Label Compteur;
     private PartieProgression partie;
-
-
     public LabyrintheView(Joueur joueur){
         this.joueur = joueur;
     }
-
     @Override
     public void start(Stage stage) {
-
         //Crée un labyrinthe
         int largeur = 30;
         int hauteur = 30;
@@ -120,9 +113,6 @@ public class LabyrintheView extends Application implements Observateur{
         gauche.setOnAction(e -> controller.deplacerGauche());
         droite.setOnAction(e -> controller.deplacerDroite());
 
-        
-
-
         //infos joueur
         Label Nom = new Label("Joueur : " + joueur.getNom());
         Label Etape = new Label("Etape : " + joueur.getProgression().getIntEtapeActuelle());
@@ -148,7 +138,6 @@ public class LabyrintheView extends Application implements Observateur{
         v.setCenter(grid);
         v.setBottom(mouvement);
 
-
         Scene scene = new Scene(v);
         stage.setScene(scene);
         stage.setTitle("Labyrinthe Progression");
@@ -166,7 +155,6 @@ public class LabyrintheView extends Application implements Observateur{
             }
         });
     }
-
     @Override
     public void mettreAJour(Observable o) {
         if (o instanceof Labyrinthe) {
@@ -192,5 +180,4 @@ public class LabyrintheView extends Application implements Observateur{
             }
         }
     }
-    
 }
