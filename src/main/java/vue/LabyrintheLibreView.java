@@ -11,6 +11,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import modele.labyrinthe.*;
+import modele.partie.*;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.application.Platform;
@@ -21,18 +22,16 @@ public class LabyrintheLibreView implements Observateur { //extends Application
 
     private Labyrinthe laby;
     private LabyrintheController controller;
-
     private GridPane grid;
-
     private int ancienX, ancienY;
     private static final int TAILLE_CASE = 15;
     private Rectangle[][] cell;
-
     private int largeur;
     private int hauteur;
     private double pourcentageMurs;
     private Label Compteur;
     private int cpt;
+    private Partie partie;
 
     public LabyrintheLibreView(int largeur, int hauteur, double pourcentageMurs) {
         this.largeur = largeur;
@@ -48,8 +47,9 @@ public class LabyrintheLibreView implements Observateur { //extends Application
         this.laby = GenererLabyrinthe.generer(largeur, hauteur, pourcentageMurs);
         this.laby.ajouterObservateur(this);
         this.controller = new LabyrintheController(laby);
-
         this.cell = new Rectangle[largeur][hauteur];
+
+        this.partie = new Partie(laby) ;
 
         int[] entree = laby.getCoordEntree();
         int ex = entree[0];
@@ -186,6 +186,10 @@ public class LabyrintheLibreView implements Observateur { //extends Application
                 this.ancienY = y;
                 this.cpt++;
                 Compteur.setText("Nombre de coups : " + this.cpt);
+
+                if(partie.terminerPartie(laby)){
+                    Compteur.setText("TEst");
+                }
             });
         }
     }
