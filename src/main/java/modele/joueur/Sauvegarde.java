@@ -23,9 +23,9 @@ public class Sauvegarde {
             for (int i = 0; i < progression.getEtapes().size(); i++) {
                 Map<Difficulte, Boolean> diffValidation = validation.get(i);
                 sb.append("etape ").append(i + 1).append(" facile:")
-                  .append(diffValidation.get(Difficulte.FACILE)).append(",");
+                  .append(diffValidation.get(Difficulte.FACILE)).append(";");
                 sb.append("etape ").append(i + 1).append(" normal:")
-                  .append(diffValidation.get(Difficulte.NORMAL)).append(",");
+                  .append(diffValidation.get(Difficulte.NORMAL)).append(";");
                 sb.append("etape ").append(i + 1).append(" difficile:")
                   .append(diffValidation.get(Difficulte.DIFFICILE));
                 if (i < progression.getEtapes().size() - 1) {
