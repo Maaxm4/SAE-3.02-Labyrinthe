@@ -40,79 +40,75 @@ public class Sauvegarde {
 
     public static Object[] chargerProfil(String nom, String motDePasse) {
         try (BufferedReader reader = new BufferedReader(new FileReader(PATH_FILE_CSV))) {
-            String line = reader.readLine();
-            if (line == null) {
-                System.err.println("Fichier CSV vide.");
-                return new Object[]{null, null};
-            }
+            String line;
+            while ((line = reader.readLine()) != null) {
+                // Parser la ligne
+                String[] parts = line.split(";");
+                if (parts.length < 3) {
+                    System.err.println("Format de fichier CSV invalide pour une ligne.");
+                    continue;
+                }
 
-            // Parser la ligne
-            String[] parts = line.split(";");
-            if (parts.length < 3) {
-                System.err.println("Format de fichier CSV invalide.");
-                return new Object[]{null, null};
-            }
+                String savedNom = parts[0];
+                String savedMotDePasse = parts[1];
+                int score;
+                try {
+                    score = Integer.parseInt(parts[2]);
+                } catch (NumberFormatException e) {
+                    System.err.println("Erreur de format pour le score : " + e.getMessage());
+                    continue;
+                }
 
-            String savedNom = parts[0];
-            String savedMotDePasse = parts[1];
-            int score;
-            try {
-                score = Integer.parseInt(parts[2]);
-            } catch (NumberFormatException e) {
-                System.err.println("Erreur de format pour le score : " + e.getMessage());
-                return new Object[]{null, null};
-            }
+                // Vérification du nom et du mot de passe
+                if (savedNom.equals(nom) && verifierMotDePasse(savedMotDePasse, motDePasse)) {
+                    // Créer une nouvelle progression
+                    Progression progression = new Progression();
+                    Map<Integer, Map<Difficulte, Boolean>> validation = progression.getValidation();
 
-            // Vérification du nom et du mot de passe
-            if (!savedNom.equals(nom) || !verifierMotDePasse(savedMotDePasse, motDePasse)) {
-                System.out.println("Nom ou mot de passe incorrect.");
-                return new Object[]{null, null};
-            }
+                    // Les étapes et difficultés
+                    if (parts.length > 3) {
+                        String[] etapeParts = parts[3].split(",");
+                        for (String etapePart : etapeParts) {
+                            String[] keyValue = etapePart.split(":");
+                            if (keyValue.length != 2) {
+                                continue;
+                            }
+                            String key = keyValue[0].trim();
+                            boolean value = Boolean.parseBoolean(keyValue[1].trim());
 
-            // Créer une nouvelle progression
-            Progression progression = new Progression();
-            Map<Integer, Map<Difficulte, Boolean>> validation = progression.getValidation();
+                            // Extraire numéro d'étape et difficulté
+                            if (key.startsWith("etape ")) {
+                                String[] keyParts = key.split(" ");
+                                if (keyParts.length != 3) {
+                                    continue;
+                                }
+                                int etapeNum = Integer.parseInt(keyParts[1]) - 1;
+                                String diffStr = keyParts[2].toUpperCase();
+                                Difficulte diff;
+                                try {
+                                    diff = Difficulte.valueOf(diffStr);
+                                } catch (IllegalArgumentException e) {
+                                    continue;
+                                }
 
-            //les étapes et difficultés
-            if (parts.length > 3) {
-                String[] etapeParts = parts[3].split(";");
-                for (String etapePart : etapeParts) {
-                    String[] keyValue = etapePart.split(":");
-                    if (keyValue.length != 2) {
-                        continue;
-                    }
-                    String key = keyValue[0].trim();
-                    boolean value = Boolean.parseBoolean(keyValue[1].trim());
-
-                    // Extraire numéro d'étape et difficulté
-                    if (key.startsWith("etape ")) {
-                        String[] keyParts = key.split(" ");
-                        if (keyParts.length != 3) {
-                            continue;
-                        }
-                        int etapeNum = Integer.parseInt(keyParts[1]) - 1;
-                        String diffStr = keyParts[2].toUpperCase();
-                        Difficulte diff;
-                        try {
-                            diff = Difficulte.valueOf(diffStr);
-                        } catch (IllegalArgumentException e) {
-                            continue;
-                        }
-
-                        if (validation.containsKey(etapeNum)) {
-                            validation.get(etapeNum).put(diff, value);
-                            if (value) {
-                                progression.validerDefi(etapeNum, diff);
+                                if (validation.containsKey(etapeNum)) {
+                                    validation.get(etapeNum).put(diff, value);
+                                    if (value) {
+                                        progression.validerDefi(etapeNum, diff);
+                                    }
+                                }
                             }
                         }
                     }
+
+                    // Créer le joueur avec les données chargées
+                    Joueur joueur = new Joueur(nom, progression, score, motDePasse);
+                    System.out.println("Chargement du profil et de l'avancement réussi pour " + nom);
+                    return new Object[]{joueur, progression};
                 }
             }
-
-            // Créer le joueur avec les données chargées
-            Joueur joueur = new Joueur(nom, progression, score, motDePasse);
-            System.out.println("Chargement du profil et de l'avancement réussi pour " + nom);
-            return new Object[]{joueur, progression};
+            System.out.println("Nom ou mot de passe incorrect.");
+            return new Object[]{null, null};
         } catch (FileNotFoundException fnfe) {
             System.err.println("Fichier CSV non trouvé : " + fnfe.getMessage());
         } catch (IOException ioe) {
