@@ -44,7 +44,7 @@ public class HomeView extends Application {
         bp.setTop(nomJeu);
         BorderPane.setAlignment(nomJeu, Pos.CENTER);
         bp.setBottom(boutons);
-
+        
         Image image = new Image(getClass().getResourceAsStream("/images/Labyfelemwane.PNG"));
         BackgroundSize backgroundSize = new BackgroundSize(100, 100, true, true, true, false);
         BackgroundImage backgroundImage = new BackgroundImage(image,
