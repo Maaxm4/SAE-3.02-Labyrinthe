@@ -82,23 +82,18 @@ public class Labyrinthe extends Observable {
                nx--;
        }
 
+       if (nx < 0 || ny < 0 || nx >= getLARGEUR() || ny >= getHAUTEUR()) {
+           return;
+       }
+
        Case nouvelleCase = getCase(nx, ny);
        int[] nouvelleCaseCoord = nouvelleCase.getCoordonnees();
        boolean estEntree = (nouvelleCaseCoord[0] == entree[0] && nouvelleCaseCoord[1] == entree[1]);
        boolean estSortie = (nouvelleCaseCoord[0] == sortie[0] && nouvelleCaseCoord[1] == sortie[1]);
+
        if(!nouvelleCase.estMur() && !estEntree || estSortie){
-            setCoordJoueur(nx, ny);
+           setCoordJoueur(nx, ny);
            notifierObservateurs();
        }
    }
-
-
-
-
-    /*---Affichage :---*/
-    public void afficherGrille(){}
-
-    // pour ce qui est des murs et du marquage de chemin (joueur et réponse de sortie)
-    // on le fait dans case ou ici dans labyrinthe ?
-
 }
