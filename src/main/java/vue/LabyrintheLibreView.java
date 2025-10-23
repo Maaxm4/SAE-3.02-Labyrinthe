@@ -96,7 +96,6 @@ public class LabyrintheLibreView implements Observateur { //extends Application
             }
         }
 
-
         //Boutons directions
         Button haut = new Button("\u2191");
         Button bas = new Button("\u2193");
@@ -124,9 +123,20 @@ public class LabyrintheLibreView implements Observateur { //extends Application
         boutons.setAlignment(Pos.CENTER);
 
         haut.setOnAction(e -> controller.deplacerHaut());
-        bas.setOnAction(e -> controller.deplacerBas());
+        bas.setOnAction(e ->controller.deplacerBas());
         gauche.setOnAction(e -> controller.deplacerGauche());
-        droite.setOnAction(e -> controller.deplacerDroite());
+        droite.setOnAction(e ->controller.deplacerDroite());
+
+        Button reset = new Button("Reset");
+        reset.setMinSize(80,40);
+        reset.setFocusTraversable(false);
+        reset.setOnAction(e ->{ resetLabyrinthe(stage);
+        });
+
+        VBox topBar = new VBox(reset);
+        topBar.setPadding(new Insets(10));
+        topBar.setAlignment(Pos.TOP_LEFT);
+
 
         VBox panneauGauche = new VBox(10, boutons);
         panneauGauche.setPadding(new Insets(10));
@@ -145,12 +155,14 @@ public class LabyrintheLibreView implements Observateur { //extends Application
         v.setLeft(panneauGauche);
         v.setCenter(grid);
         v.setBottom(mouvement);
+        v.setTop(topBar);
+
 
         Scene scene = new Scene(v);
         stage.setScene(scene);
         stage.setTitle("Labyrinthe Libre");
 
-        stage.setMaximized(true);
+        stage.setFullScreen(true);
         stage.show();
 
         stage.centerOnScreen();
@@ -166,6 +178,13 @@ public class LabyrintheLibreView implements Observateur { //extends Application
             }
         });
     }
+
+    private void resetLabyrinthe(Stage stage) {
+        this.cpt = 0;
+        this.laby = null;
+        afficher(stage);
+    }
+
 
     @Override
     public void mettreAJour(Observable o) {
