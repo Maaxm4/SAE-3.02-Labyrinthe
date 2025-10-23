@@ -40,14 +40,18 @@ Mot de passe : moebius
 
 ### Eva
 - Représentation et déplacement du joueur
+- Méthode de fin de partie Libre et Progressif
+- Bloquage des mouvements du joueurs lorsqu'il atteint la sortie
 
 ### Maxence
 - Fenêtre d'accueil du jeu
 - Affichage des pseudos/étapes/défis en plus du labyrinthe (IHM)
+- Finalisation de toutes les vues
 
 ### Antoine
 - Restructuration des classes concernant la progression 
 - Sérialisation de ces nouvelles classes 
+- Sauvegarde et Chargement des joueurs
 
 ### Loïse 
 - Génération d'un pré-chemin dans le labyrinthe afin de garantir une solution possible lors de la génération de ce dernier
