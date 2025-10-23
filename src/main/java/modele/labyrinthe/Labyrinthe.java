@@ -66,6 +66,7 @@ public class Labyrinthe extends Observable {
        int nx = posJoueur[0];
        int ny= posJoueur[1];
        int[] entree = this.getCoordEntree();
+       int[] sortie = this.getCoordSortie();
 
        switch(d){
            case HAUT:
@@ -84,7 +85,8 @@ public class Labyrinthe extends Observable {
        Case nouvelleCase = getCase(nx, ny);
        int[] nouvelleCaseCoord = nouvelleCase.getCoordonnees();
        boolean estEntree = (nouvelleCaseCoord[0] == entree[0] && nouvelleCaseCoord[1] == entree[1]);
-       if(!nouvelleCase.estMur() && !estEntree){
+       boolean estSortie = (nouvelleCaseCoord[0] == sortie[0] && nouvelleCaseCoord[1] == sortie[1]);
+       if(!nouvelleCase.estMur() && !estEntree || estSortie){
             setCoordJoueur(nx, ny);
            notifierObservateurs();
        }

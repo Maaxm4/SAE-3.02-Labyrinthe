@@ -16,7 +16,7 @@ public class PartieProgression extends Partie{
     }
 
     /*---Méthodes :---*/
-    @Override
+
     public void terminerPartie(Progression prog) {
         Sauvegarde.sauvegarderProfil(this.joueur,prog);
     }

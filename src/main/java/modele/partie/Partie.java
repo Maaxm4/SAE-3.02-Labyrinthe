@@ -14,5 +14,7 @@ public abstract class Partie {
     }
 
     /*---Méthodes à implémenter :---*/
-    public abstract void terminerPartie(Progression prog);
+    public boolean terminerPartie(Labyrinthe laby){
+        return laby.getCoordSortie() == laby.getCoordJoueur();
+    }
 }
