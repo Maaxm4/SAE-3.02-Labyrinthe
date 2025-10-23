@@ -9,36 +9,34 @@ public class Sauvegarde {
     private static final String PATH_FILE_CSV = "profil_joueur.csv";
 
     public static void sauvegarderProfil(Joueur joueur, Progression progression) {
-        
+    try (PrintWriter writer = new PrintWriter(new FileWriter(PATH_FILE_CSV, true))) {
+        // Construire la chaîne au format demandé
+        StringBuilder sb = new StringBuilder();
+        sb.append(joueur.getNom()).append(";")
+          .append(joueur.getMotDePasse()).append(";")
+          .append(joueur.getScore()).append(";");
 
-        try (PrintWriter writer = new PrintWriter(new FileWriter(PATH_FILE_CSV))) {
-            // Construire la chaîne au format demandé
-            StringBuilder sb = new StringBuilder();
-            sb.append(joueur.getNom()).append(";")
-              .append(joueur.getMotDePasse()).append(";")
-              .append(joueur.getScore()).append(";");
-
-            // Écrire l'état de validation pour chaque étape et difficulté
-            Map<Integer, Map<Difficulte, Boolean>> validation = progression.getValidation();
-            for (int i = 0; i < progression.getEtapes().size(); i++) {
-                Map<Difficulte, Boolean> diffValidation = validation.get(i);
-                sb.append("etape ").append(i + 1).append(" facile:")
-                  .append(diffValidation.get(Difficulte.FACILE)).append(";");
-                sb.append("etape ").append(i + 1).append(" normal:")
-                  .append(diffValidation.get(Difficulte.NORMAL)).append(";");
-                sb.append("etape ").append(i + 1).append(" difficile:")
-                  .append(diffValidation.get(Difficulte.DIFFICILE));
-                if (i < progression.getEtapes().size() - 1) {
-                    sb.append(",");
-                }
+        // Écrire l'état de validation pour chaque étape et difficulté
+        Map<Integer, Map<Difficulte, Boolean>> validation = progression.getValidation();
+        for (int i = 0; i < progression.getEtapes().size(); i++) {
+            Map<Difficulte, Boolean> diffValidation = validation.get(i);
+            sb.append("etape ").append(i + 1).append(" facile:")
+              .append(diffValidation.get(Difficulte.FACILE)).append(";");
+            sb.append("etape ").append(i + 1).append(" normal:")
+              .append(diffValidation.get(Difficulte.NORMAL)).append(";");
+            sb.append("etape ").append(i + 1).append(" difficile:")
+              .append(diffValidation.get(Difficulte.DIFFICILE));
+            if (i < progression.getEtapes().size() - 1) {
+                sb.append(",");
             }
-
-            writer.println(sb.toString());
-            System.out.println("Sauvegarde du profil et de l'avancement réussie dans " + PATH_FILE_CSV);
-        } catch (IOException ioe) {
-            System.err.println("Erreur lors de la sauvegarde du profil : " + ioe.getMessage());
         }
+
+        writer.println(sb.toString());
+        System.out.println("Sauvegarde du profil et de l'avancement réussie dans " + PATH_FILE_CSV);
+    } catch (IOException ioe) {
+        System.err.println("Erreur lors de la sauvegarde du profil : " + ioe.getMessage());
     }
+}
 
     public static Object[] chargerProfil(String nom, String motDePasse) {
         try (BufferedReader reader = new BufferedReader(new FileReader(PATH_FILE_CSV))) {
