@@ -21,6 +21,7 @@ public class PartieProgression extends Partie{
         int[] joueur = laby.getCoordJoueur();
 
         if(sortie[0] == joueur[0] && sortie[1] == joueur[1]) {
+            laby.bloquerMouvement();
             Defi defiActuel = prog.getEtapeActuelle().getDefi(diff);
             defiActuel.defiTermine();
             Sauvegarde.sauvegarderProfil(this.joueur, prog);

@@ -16,6 +16,7 @@ public class Partie {
         int[] sortie = laby.getCoordSortie();
         int[] joueur = laby.getCoordJoueur();
         if(sortie[0] == joueur[0] && sortie[1] == joueur[1]) {
+            laby.bloquerMouvement();
             return true;
         }
         return false;

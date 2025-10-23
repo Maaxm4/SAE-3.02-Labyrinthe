@@ -9,6 +9,7 @@ public class Labyrinthe extends Observable {
     private int[] coordEntree; //final ?
     private int[] coordSortie= new int[2]; // final ?
     private int[] coordJoueur = new int[2];
+    private boolean mouvementBloque = false;
 
     /*---Constructeur :---*/
     public Labyrinthe(int l, int h, Difficulte d){
@@ -68,6 +69,8 @@ public class Labyrinthe extends Observable {
        int[] entree = this.getCoordEntree();
        int[] sortie = this.getCoordSortie();
 
+
+
        switch(d){
            case HAUT:
                ny--;
@@ -86,14 +89,25 @@ public class Labyrinthe extends Observable {
            return;
        }
 
+       if (mouvementBloque) return;
+
        Case nouvelleCase = getCase(nx, ny);
        int[] nouvelleCaseCoord = nouvelleCase.getCoordonnees();
        boolean estEntree = (nouvelleCaseCoord[0] == entree[0] && nouvelleCaseCoord[1] == entree[1]);
        boolean estSortie = (nouvelleCaseCoord[0] == sortie[0] && nouvelleCaseCoord[1] == sortie[1]);
+
 
        if(!nouvelleCase.estMur() && !estEntree || estSortie){
            setCoordJoueur(nx, ny);
            notifierObservateurs();
        }
    }
+
+    public void bloquerMouvement() {
+        this.mouvementBloque = true;
+    }
+
+    public void debloquerMouvement() {
+        this.mouvementBloque = false;
+    }
 }
