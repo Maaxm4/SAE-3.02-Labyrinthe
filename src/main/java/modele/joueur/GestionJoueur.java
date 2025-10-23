@@ -3,7 +3,7 @@ package modele.joueur;
 import java.io.*;
 import java.util.*;
 
-public class GestionJoueur {
+public class GestionJoueur implements Serializable{
     private static final String PATH_FILE = "."+ File.separator+"data"+File.separator+"joueurs.csv";
 
     /* Sauvegarde des joueurs */
