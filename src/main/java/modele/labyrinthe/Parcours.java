@@ -123,7 +123,7 @@ public class Parcours {
 
         Case depart = this.lab.getCase(coordEntree[0],coordEntree[1]);
         Case sortie = this.lab.getCase(coordSortie[0],coordSortie[1]);
-//        sortie.setMur(false);
+        sortie.setMur(false);
 
         depart.setEstVisitee(true);
         file.add(depart);
