@@ -100,15 +100,30 @@ public class LabyrintheLibreView implements Observateur { //extends Application
 
         //Boutons directions
         Button haut = new Button("\u2191");
+        haut.setStyle(
+                "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;"
+        );
         Button bas = new Button("\u2193");
+        bas.setStyle(
+                "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;"
+        );
         Button gauche = new Button("\u2190");
+        gauche.setStyle(
+                "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;"
+        );
         Button droite = new Button("\u2192");
+        droite.setStyle(
+                "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;"
+        );
 
         haut.setFocusTraversable(false);
         bas.setFocusTraversable(false);
         gauche.setFocusTraversable(false);
         droite.setFocusTraversable(false);
-
 
         haut.setMinSize(40, 40);
         bas.setMinSize(40, 40);
@@ -130,15 +145,25 @@ public class LabyrintheLibreView implements Observateur { //extends Application
         droite.setOnAction(e ->controller.deplacerDroite());
 
         Button reset = new Button("Reset");
-        reset.setMinSize(80,40);
-        reset.setFocusTraversable(false);
+        reset.setStyle(
+                "-fx-background-color: #3498db;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 20 10 20;"
+        );
+
         reset.setOnAction(e ->{ resetLabyrinthe(stage);
         });
 
-        VBox topBar = new VBox(reset);
-        topBar.setPadding(new Insets(10));
-        topBar.setAlignment(Pos.TOP_LEFT);
+        Button accueil = new Button("Accueil");
+        accueil.setStyle(
+                "-fx-background-color: #3498db;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 20 10 20;"
+        );
 
+        accueil.setOnAction(e -> new HomeView().start(stage));
+
+        VBox topBar = new VBox(10,reset,accueil);
+        topBar.setPadding(new Insets(10));
+        topBar.setAlignment(Pos.TOP_RIGHT);
 
         VBox panneauGauche = new VBox(10, boutons);
         panneauGauche.setPadding(new Insets(10));

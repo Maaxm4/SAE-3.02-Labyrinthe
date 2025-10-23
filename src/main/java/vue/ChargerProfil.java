@@ -18,7 +18,7 @@ import javafx.stage.Stage;
 public class ChargerProfil extends Application {
     public void start(Stage stage) {
 
-        Label chargeProfil = new Label("Creer votre profil");
+        Label chargeProfil = new Label("Charger votre profil");
         Label labelNom = new Label("Nom du joueur");
         Label labelMdp = new Label("Mot de passe ");
         TextField champNom = new TextField();
@@ -49,7 +49,7 @@ public class ChargerProfil extends Application {
                 "-fx-background-color: #3498db;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
                         "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 20 10 20;"
         );
-        Button creerJoueur = new Button("Charger Profil");
+        Button creerJoueur = new Button("Creer Profil");
         creerJoueur.setStyle(
                 "-fx-background-color: #3498db;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
                         "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 20 10 20;"
