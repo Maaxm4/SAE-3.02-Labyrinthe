@@ -2,20 +2,23 @@ package vue;
 
 import Controleur.ChargerProfilController;
 import javafx.application.Application;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.CycleMethod;
+import javafx.scene.paint.LinearGradient;
+import javafx.scene.paint.Stop;
 import javafx.stage.Stage;
 
 public class ChargerProfil extends Application {
     public void start(Stage stage) {
 
-        Label chargeProfil = new Label("Charger votre profil");
+        Label chargeProfil = new Label("Creer votre profil");
         Label labelNom = new Label("Nom du joueur");
         Label labelMdp = new Label("Mot de passe ");
         TextField champNom = new TextField();
@@ -37,8 +40,20 @@ public class ChargerProfil extends Application {
         contenu.setStyle("-fx-padding: 20;");
 
         Button annuler = new Button("Annuler");
+        annuler.setStyle(
+                "-fx-background-color: #3498db;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 20 10 20;"
+        );
         Button valider = new Button("Valider");
-        Button creerJoueur = new Button("Créer Joueur");
+        valider.setStyle(
+                "-fx-background-color: #3498db;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 20 10 20;"
+        );
+        Button creerJoueur = new Button("Charger Profil");
+        creerJoueur.setStyle(
+                "-fx-background-color: #3498db;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 20 10 20;"
+        );
 
         creerJoueur.setOnAction(e->{
             new CreerJoueur().start(stage);
@@ -65,11 +80,25 @@ public class ChargerProfil extends Application {
         boutons.setAlignment(Pos.BOTTOM_RIGHT);
         boutons.setStyle("-fx-padding: 20;");
 
+        Region region = new Region();
+        region.setBackground(new Background(new BackgroundFill(
+                new LinearGradient(0, 0, 1, 1, true, CycleMethod.NO_CYCLE,
+                        new Stop(0, Color.web("#3498db")),
+                        new Stop(1, Color.web("#f57c00"))),
+                CornerRadii.EMPTY, Insets.EMPTY
+        )));
+        region.prefWidthProperty().bind(stage.widthProperty());
+        region.prefHeightProperty().bind(stage.heightProperty());
+
         BorderPane bp = new BorderPane();
         bp.setCenter(contenu);
         bp.setBottom(boutons);
+        bp.setBackground(Background.EMPTY);
 
-        Scene scene = new Scene(bp, 400, 300);
+        StackPane sp = new StackPane();
+        sp.getChildren().addAll(region,bp);
+
+        Scene scene = new Scene(sp, 400, 300);
 
         stage.setScene(scene);
         stage.setTitle("Charger le profil");

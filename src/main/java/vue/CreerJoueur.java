@@ -1,14 +1,17 @@
 package vue;
 
 import javafx.application.Application;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.CycleMethod;
+import javafx.scene.paint.LinearGradient;
+import javafx.scene.paint.Stop;
 import javafx.stage.Stage;
 import modele.joueur.Sauvegarde;
 
@@ -37,8 +40,20 @@ public class CreerJoueur extends Application {
         contenu.setStyle("-fx-padding: 20;");
 
         Button annuler = new Button("Annuler");
+        annuler.setStyle(
+                "-fx-background-color: #3498db;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
+                    "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 20 10 20;"
+        );
         Button valider = new Button("Valider");
+        valider.setStyle(
+                "-fx-background-color: #3498db;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 20 10 20;"
+        );
         Button chargerProfil = new Button("Charger Profil");
+        chargerProfil.setStyle(
+                "-fx-background-color: #3498db;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 20 10 20;"
+        );
 
         chargerProfil.setOnAction(e -> {
             new ChargerProfil().start(stage);
@@ -58,11 +73,25 @@ public class CreerJoueur extends Application {
         boutons.setAlignment(Pos.BOTTOM_RIGHT);
         boutons.setStyle("-fx-padding: 20;");
 
+        Region region = new Region();
+        region.setBackground(new Background(new BackgroundFill(
+                new LinearGradient(0, 0, 1, 1, true, CycleMethod.NO_CYCLE,
+                        new Stop(0, Color.web("#3498db")),
+                        new Stop(1, Color.web("#f57c00"))),
+                CornerRadii.EMPTY, Insets.EMPTY
+        )));
+        region.prefWidthProperty().bind(stage.widthProperty());
+        region.prefHeightProperty().bind(stage.heightProperty());
+
         BorderPane bp = new BorderPane();
         bp.setCenter(contenu);
         bp.setBottom(boutons);
+        bp.setBackground(Background.EMPTY);
 
-        Scene scene = new Scene(bp, 400, 300);
+        StackPane sp = new StackPane();
+        sp.getChildren().addAll(region,bp);
+
+        Scene scene = new Scene(sp, 400, 300);
 
         stage.setScene(scene);
         stage.setTitle("Creer Joueur");

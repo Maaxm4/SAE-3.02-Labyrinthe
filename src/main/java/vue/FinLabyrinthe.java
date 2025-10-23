@@ -17,6 +17,11 @@ public class FinLabyrinthe {
         finJeu.setAlignment(Pos.CENTER);
 
         Button passer = new Button("Passer");
+        passer.setStyle(
+                "-fx-background-color: #3498db;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 20 10 20;"
+        );
+
         passer.setMinWidth(80);
         passer.setMinHeight(40);
         passer.setOnAction(e -> {
@@ -34,7 +39,7 @@ public class FinLabyrinthe {
         bp.setCenter(fin);
         bp.setBottom(pass);
 
-        Scene scene = new Scene(bp,300,100);
+        Scene scene = new Scene(bp,500,300);
 
 
         stage.setScene(scene);

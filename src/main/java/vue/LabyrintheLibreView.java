@@ -4,10 +4,11 @@ import Controleur.LabyrintheController;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import javafx.scene.paint.CycleMethod;
+import javafx.scene.paint.LinearGradient;
+import javafx.scene.paint.Stop;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import modele.labyrinthe.*;
@@ -153,14 +154,28 @@ public class LabyrintheLibreView implements Observateur { //extends Application
         mouvement.setPadding(new Insets(10));
         mouvement.setAlignment(Pos.BOTTOM_CENTER);
 
-        BorderPane v = new BorderPane();
-        v.setLeft(panneauGauche);
-        v.setCenter(grid);
-        v.setBottom(mouvement);
-        v.setTop(topBar);
+        Region region = new Region();
+        region.setBackground(new Background(new BackgroundFill(
+                new LinearGradient(0, 0, 1, 1, true, CycleMethod.NO_CYCLE,
+                        new Stop(0, Color.web("#3498db")),
+                        new Stop(1, Color.web("#f57c00"))),
+                CornerRadii.EMPTY, Insets.EMPTY
+        )));
+        region.prefWidthProperty().bind(stage.widthProperty());
+        region.prefHeightProperty().bind(stage.heightProperty());
+
+        BorderPane bp = new BorderPane();
+        bp.setLeft(panneauGauche);
+        bp.setCenter(grid);
+        bp.setBottom(mouvement);
+        bp.setTop(topBar);
+        bp.setBackground(Background.EMPTY);
+
+        StackPane sp = new StackPane();
+        sp.getChildren().addAll(region,bp);
 
 
-        Scene scene = new Scene(v);
+        Scene scene = new Scene(sp);
         stage.setScene(scene);
         stage.setTitle("Labyrinthe Libre");
 
@@ -169,9 +184,9 @@ public class LabyrintheLibreView implements Observateur { //extends Application
         stage.show();
 
         stage.centerOnScreen();
-        v.requestFocus();
+        bp.requestFocus();
 
-        v.setOnKeyPressed(event -> {
+        bp.setOnKeyPressed(event -> {
             switch (event.getCode()) {
                 case UP -> controller.deplacerHaut();
                 case DOWN -> controller.deplacerBas();
