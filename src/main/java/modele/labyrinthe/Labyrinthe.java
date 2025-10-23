@@ -96,8 +96,8 @@ public class Labyrinthe extends Observable {
 
        if(!nouvelleCase.estMur() && !estEntree || estSortie){
            setCoordJoueur(nx, ny);
-           notifierObservateurs();
        }
+       notifierObservateurs();
    }
 
     public void bloquerMouvement() {

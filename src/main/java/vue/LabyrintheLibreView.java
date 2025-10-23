@@ -197,8 +197,13 @@ public class LabyrintheLibreView implements Observateur { //extends Application
                 int x = pos[0];
                 int y = pos[1];
 
-                if (x == this.ancienX && y == this.ancienY) {
-                    this.cptMur++;
+                boolean aFrappeMur = (x == this.ancienX && y == this.ancienY);
+                if (aFrappeMur) {
+                    cptMur++;
+                } else {
+                    // mettre à jour la case précédente seulement si le joueur a bougé
+                    cell[this.ancienX][this.ancienY].setFill(Color.LIGHTPINK);
+                    this.cpt++;
                 }
 
                 Case ancienneCase = laby.getGrille()[this.ancienX][this.ancienY];
@@ -210,17 +215,18 @@ public class LabyrintheLibreView implements Observateur { //extends Application
                 // mémorise la nouvelle position
                 this.ancienX = x;
                 this.ancienY = y;
-                this.cpt++;
 
                 Compteur.setText("Nombre de coups : " + this.cpt);
-                if(cptMur >=100){
+                if(cptMur >= 1005){
+                    CptMur.setText("T'es un détraqué toi, t'es quand même resté un total de 33,60 secondes à foncer sans un mur");
+                }else if(cptMur >=100){
                     CptMur.setText("Bon tu sais quoi? J'abandonne, débrouilles-toi");
                 } else if(cptMur >= 60){
                     CptMur.setText("J'suis pas sûr, mais je crois c'est toujours un mur que tu tapes");
                 } else if (cptMur>=40) {
                     CptMur.setText("Après tout... pourquoi pas hein?");
                 } else if(cptMur >=20){
-                    CptMur.setText("Noir = Mur, Blanc: Chemin, Vert: Entrée, Rouge: Sortie, Gold : toi, joueur");
+                    CptMur.setText("Noir = Mur, Blanc: Cheminx, Vert: Entrée, Rouge: Sortie, Gold : toi, joueur");
                 } else if (cptMur >=10){
                     CptMur.setText("Hum, les cases noires sont des murs au cas où");
                 } else if(cptMur >= 2){
