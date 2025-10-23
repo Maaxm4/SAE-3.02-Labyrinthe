@@ -2,8 +2,6 @@ package Controleur;
 
 import modele.labyrinthe.Direction;
 import modele.labyrinthe.Labyrinthe;
-import modele.labyrinthe.Observateur;
-import vue.LabyrintheLibreView;
 
 public class LabyrintheController {
     private Labyrinthe laby;

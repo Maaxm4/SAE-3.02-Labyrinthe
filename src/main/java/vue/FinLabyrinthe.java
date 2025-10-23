@@ -1,15 +1,44 @@
-/*package vue;
+package vue;
 
-import javafx.application.Application;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
-import javax.swing.*;
+public class FinLabyrinthe {
 
-public class Finlabyrinthe extends Application {
+    public void afficherFin(Stage stage) {
 
-    public void afficher(){
-        Label Fin = new Label("Vous avez fini !");
-        Button Passer = new Button("Passer");
+        Label finJeu = new Label("Bravo !");
+        finJeu.setStyle("-fx-font-size: 36px; -fx-text-fill: green;");
+        finJeu.setAlignment(Pos.CENTER);
+
+        Button passer = new Button("Passer");
+        passer.setMinWidth(80);
+        passer.setMinHeight(40);
+        passer.setOnAction(e -> {
+            stage.close();
+        });
+
+        VBox pass = new VBox(20,passer);
+        pass.setAlignment(Pos.BOTTOM_RIGHT);
+        pass.setStyle("-fx-padding: 5;");
+
+
+        VBox fin = new VBox(20,finJeu);
+
+        BorderPane bp = new BorderPane();
+        bp.setCenter(fin);
+        bp.setBottom(pass);
+
+        Scene scene = new Scene(bp,300,100);
+
+
+        stage.setScene(scene);
+        stage.setTitle("");
+        stage.show();
     }
-}*/
+}

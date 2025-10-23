@@ -12,8 +12,6 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import modele.joueur.Joueur;
 
-import javax.swing.*;
-
 public class ChargerProfil extends Application {
     public void start(Stage stage) {
 
@@ -60,6 +58,8 @@ public class ChargerProfil extends Application {
 
         stage.setScene(scene);
         stage.setTitle("Charger le profil");
+        stage.setFullScreen(true);
+        stage.setFullScreenExitHint("");
         stage.show();
     }
 }

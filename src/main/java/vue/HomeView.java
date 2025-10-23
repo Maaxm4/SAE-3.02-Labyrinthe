@@ -6,9 +6,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import modele.joueur.Joueur;
 
 public class HomeView extends Application {
 
@@ -40,6 +37,8 @@ public class HomeView extends Application {
 
         stage.setScene(scene);
         stage.setTitle("Accueil");
+        stage.setFullScreen(true);
+        stage.setFullScreenExitHint("");
         stage.show();
     }
 }

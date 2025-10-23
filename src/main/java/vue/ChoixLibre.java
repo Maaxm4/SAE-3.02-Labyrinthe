@@ -10,7 +10,6 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import org.w3c.dom.Text;
 
 public class ChoixLibre extends Application {
 
@@ -70,6 +69,8 @@ public class ChoixLibre extends Application {
 
         stage.setScene(scene);
         stage.setTitle("Choix Libre");
+        stage.setFullScreen(true);
+        stage.setFullScreenExitHint("");
         stage.show();
     }
 }

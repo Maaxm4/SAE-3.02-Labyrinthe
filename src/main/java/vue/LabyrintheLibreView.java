@@ -162,6 +162,7 @@ public class LabyrintheLibreView implements Observateur { //extends Application
         stage.setTitle("Labyrinthe Libre");
 
         stage.setFullScreen(true);
+        stage.setFullScreenExitHint("");
         stage.show();
 
         stage.centerOnScreen();
@@ -206,7 +207,7 @@ public class LabyrintheLibreView implements Observateur { //extends Application
                 Compteur.setText("Nombre de coups : " + this.cpt);
 
                 if(partie.terminerPartie(laby)){
-                    Compteur.setText("TEst");
+                    new FinLabyrinthe().afficherFin(new Stage());
                 }
             });
         }

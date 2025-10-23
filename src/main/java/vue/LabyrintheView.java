@@ -152,6 +152,8 @@ public class LabyrintheView extends Application implements Observateur{
         Scene scene = new Scene(v);
         stage.setScene(scene);
         stage.setTitle("Labyrinthe Progression");
+        stage.setFullScreen(true);
+        stage.setFullScreenExitHint("");
         stage.show();
         stage.centerOnScreen();
         v.requestFocus();

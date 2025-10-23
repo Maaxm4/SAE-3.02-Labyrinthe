@@ -12,8 +12,6 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import modele.joueur.Joueur;
 
-import javax.swing.*;
-
 public class CreerJoueur extends Application {
     public void start(Stage stage) {
 
@@ -60,6 +58,8 @@ public class CreerJoueur extends Application {
 
         stage.setScene(scene);
         stage.setTitle("Creer Joueur");
+        stage.setFullScreen(true);
+        stage.setFullScreenExitHint("");
         stage.show();
     }
 }
