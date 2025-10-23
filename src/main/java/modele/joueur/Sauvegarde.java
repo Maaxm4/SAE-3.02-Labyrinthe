@@ -2,11 +2,15 @@ package modele.joueur;
 
 import modele.labyrinthe.Difficulte;
 import java.io.*;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class Sauvegarde {
     private static final String PATH_FILE_CSV = "profil_joueur.csv";
+    private static final String DATA_FOLDER = "data";
+    private static final String FILE_SER = "profil_joueur.ser";
 
     public static void sauvegarderProfil(Joueur joueur, Progression progression) {
     try (PrintWriter writer = new PrintWriter(new FileWriter(PATH_FILE_CSV, true))) {
@@ -129,4 +133,58 @@ public class Sauvegarde {
     public static boolean verifierMotDePasse(String savedMotDePasse, String motDePasse) {
         return savedMotDePasse.equals(motDePasse);
     }
+
+    /* SERIALISATION */
+    public static void sauvegardeSer(List<Joueur> joueurs){
+        File dossier = new File(DATA_FOLDER);
+        if(!dossier.exists()){
+            dossier.mkdirs();
+        }
+
+        File fichier = new File(dossier,FILE_SER);
+
+        try(ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(fichier))){
+            oos.writeObject(joueurs);
+            oos.flush();
+        }catch (IOException ioe){
+            System.err.println("Erreur lors de la sauvegarde : " + ioe);
+        }
+    }
+
+    public static List<Joueur> chargerSer(){
+        File fichier=new File(DATA_FOLDER,FILE_SER);
+        if(!fichier.exists()){
+            System.err.println("Aucun fichier existant.");
+            return new ArrayList<>();
+        }
+
+        try(ObjectInputStream ois = new ObjectInputStream(new FileInputStream(fichier))){
+            List<Joueur> listeJoueurs = (List<Joueur>) ois.readObject();
+            return listeJoueurs;
+        } catch (IOException | ClassNotFoundException e) {
+            System.err.println("Erreur lors du chargement : " + e);
+            return new ArrayList<>();
+        }
+
+    }
+
+    private static void ajouterJoueurSer(Joueur joueur){
+        List<Joueur> listeJoueurs = chargerSer();
+        listeJoueurs.add(joueur);
+        sauvegardeSer(listeJoueurs);
+    }
+
+    public static void majJoueurSer(Joueur joueur){ // fonction à utiliser pour enregistrer un joueur (car contrôle si déjà existant ou non!)
+        List<Joueur> listeJoueurs= chargerSer();
+        boolean trouve = false;
+        int cpt=0;
+
+        listeJoueurs.remove(joueur); // on supprime l'ancien profil
+
+        listeJoueurs.add(joueur); // on rajoute celui actualisé
+
+        sauvegardeSer(listeJoueurs);
+    }
+
+
 }

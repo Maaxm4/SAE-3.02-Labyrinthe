@@ -42,4 +42,13 @@ public class Joueur implements Serializable {
     public void ajouterScore(int points) {
         this.score += points;
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if(this==obj) return true;
+        if(obj==null) return false;
+        if(obj.getClass() != this.getClass()) return false;
+        Joueur other = (Joueur) obj;
+        return nom.equalsIgnoreCase(other.nom);
+    }
 }
