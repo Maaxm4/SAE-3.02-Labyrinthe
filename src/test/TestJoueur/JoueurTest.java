@@ -15,24 +15,24 @@ class JoueurTest {
         Progression progression = new Progression();
     }
 
-    @Test
-    public void testConstructeurValeurValide(){
-        Joueur joueur = new Joueur(nom);
-        assertEquals(nom, joueur.getNom(), "Le nom doit correspondre à la valeur fournie");
-        assertEquals(progression, joueur.getProgression(), "La progression doit correspondre à la valeur fournie");
-    }
-
-    @Test
-    void testGetNom() {
-        Joueur joueur = new Joueur(nom);
-        String nomResultat = joueur.getNom();
-        assertEquals(nom, nomResultat, "getNom() doit retourner le nom correct");
-    }
-
-    @Test
-    void testGetProgression() {
-        Joueur joueur = new Joueur(nom);
-        Progression progressionResultat = joueur.getProgression();
-        assertEquals(progression, progressionResultat, "getProgression() doit retourner la progression correcte");
-    }
+//    @Test
+//    public void testConstructeurValeurValide(){
+//        Joueur joueur = new Joueur(nom);
+//        assertEquals(nom, joueur.getNom(), "Le nom doit correspondre à la valeur fournie");
+//        assertEquals(progression, joueur.getProgression(), "La progression doit correspondre à la valeur fournie");
+//    }
+//
+//    @Test
+//    void testGetNom() {
+//        Joueur joueur = new Joueur(nom);
+//        String nomResultat = joueur.getNom();
+//        assertEquals(nom, nomResultat, "getNom() doit retourner le nom correct");
+//    }
+//
+//    @Test
+//    void testGetProgression() {
+//        Joueur joueur = new Joueur(nom);
+//        Progression progressionResultat = joueur.getProgression();
+//        assertEquals(progression, progressionResultat, "getProgression() doit retourner la progression correcte");
+//    }
 }

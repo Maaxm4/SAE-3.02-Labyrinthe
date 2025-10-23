@@ -48,7 +48,6 @@ public class Parcours {
             chemin.add(courant);
 
             if(courant.getCoordonnees()[1] == hauteur -2){
-//                lab.setCoordSortie(courant.getCoordonnees()[0], courant.getCoordonnees()[1]);
                 this.lab.setCoordSortie(courant.getCoordonnees()[0], hauteur-1);
                 sortieFixee=true;
             }
@@ -56,7 +55,6 @@ public class Parcours {
             if(!sortieFixee){
                 Case fin = chemin.get(chemin.size()-1);
                 int[] coordFin = fin.getCoordonnees();
-//                lab.setCoordSortie(coordFin[0],coordFin[1]);
                 int sortieX=coordFin[0];
                 int sortieY=Math.min(coordFin[1]+1, hauteur-1);
                 this.lab.setCoordSortie(sortieX,sortieY);
@@ -66,8 +64,7 @@ public class Parcours {
         return chemin;
     }
 
-    /* Méthodes pour créer la garantie de parcours */
-
+    /* Méthodes pour créer la garantie de parcours, recherchant les voisins déjà dans le chemin */
     public List<Case> getVoisinsChemin(Case c, List<Case> chemin){
         List<Case> voisins = new ArrayList<>();
 
@@ -97,8 +94,6 @@ public class Parcours {
         int x = c.getCoordonnees()[0];
         int y = c.getCoordonnees()[1];
 
-//        if(x>= lab.getLARGEUR()-1 || y>=lab.getHAUTEUR()-1) return false;
-
         for(int i=-1; i<=0; i++){
             for(int j=-1; j<=0;j++){
                 int cx = x + i;
@@ -118,49 +113,49 @@ public class Parcours {
         return true;
     }
 
-    /* PARCOURS EN LARGEUR (pour trouver le plus court chemin */
 
+    /* PARCOURS EN LARGEUR (pour trouver le plus court chemin */
     public List<Case> plusCourtChemin(){
         Queue<Case> file = new LinkedList<>();
-        Set<Case> dejaVisitees = new HashSet<>();
-        Map<Case, Case> parent = new HashMap<>();
 
         int[] coordEntree = this.lab.getCoordEntree();
         int[] coordSortie = this.lab.getCoordSortie();
 
         Case depart = this.lab.getCase(coordEntree[0],coordEntree[1]);
         Case sortie = this.lab.getCase(coordSortie[0],coordSortie[1]);
+//        sortie.setMur(false);
 
+        depart.setEstVisitee(true);
         file.add(depart);
-        dejaVisitees.add(depart);
-        parent.put(depart, null);
 
         boolean trouve = false;
-        while(!file.isEmpty() && !trouve){
-            Case courante = file.poll();
+        while(!trouve && !file.isEmpty()){
+            Case courante = file.peek();
             if(courante.equals(sortie)){
                 trouve=true;
             }else{
                 List<Case> voisins = getVoisinsParcours(courante);
                 for(Case c : voisins){
-                    if(!c.estMur() && !dejaVisitees.contains(c)){
-                        dejaVisitees.add(c);
-                        parent.put(c, courante);
-                        file.add(c);
+                    if(!c.estMur() && !c.estVisitee()){
+                        c.setEstVisitee(true);
+                        c.setPredecesseur(courante);
+                        file.offer(c);
                     }
                 }
+
+                file.poll();
+                System.out.println("File :"+file);
             }
         }
 
-        if(!trouve) return new ArrayList<Case>();
-
         List<Case> parcours = new ArrayList<>();
-        Case caseGardee = sortie;
-        while(caseGardee != null){
-            parcours.add(caseGardee);
-            caseGardee=parent.get(caseGardee);
+
+        Case courante = sortie;
+
+        while(courante !=null){
+            parcours.add(courante);
+            courante = courante.getPredecesseur();
         }
-        Collections.reverse(parcours);
 
         return parcours;
     }
@@ -179,13 +174,15 @@ public class Parcours {
             int nx = x + d[1];
             int ny = y + d[0];
 
-            if ((nx >= 0 && nx < largeur) && (ny >= 0 && ny < hauteur)) {
+            if ((nx >= 0 && nx < largeur) && (ny >= 0 && ny <= hauteur)) {
                 Case voisine = this.lab.getCase(nx,ny);
                 if(!voisine.estMur())
                     voisins.add(voisine);
             }
         }
-
+        System.out.println("Voisins :"+voisins);
         return voisins;
     }
+
+
 }

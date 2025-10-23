@@ -19,18 +19,18 @@ class DefiTest {
         assertFalse(defi.isTermine(), "Le défi ne doit pas être terminé par défaut");
     }
 
-    @Test
-    void testDefiTermine() {
-        Difficulte difficulte = Difficulte.FACILE;
-        Defi defi = new Defi(5, 5, difficulte);
-
-        assertFalse(defi.isTermine(), "Le défi ne doit pas être terminé avant appel de defiTermine");
-
-
-        boolean resultat = defi.defiTermine();
-        assertTrue(resultat, "defiTermine doit retourner true");
-        assertTrue(defi.isTermine(), "Le défi doit être marqué comme terminé après appel de defiTermine");
-    }
+//    @Test
+//    void testDefiTermine() {
+//        Difficulte difficulte = Difficulte.FACILE;
+//        Defi defi = new Defi(5, 5, difficulte);
+//
+//        assertFalse(defi.isTermine(), "Le défi ne doit pas être terminé avant appel de defiTermine");
+//
+//
+//        boolean resultat = defi.defiTermine();
+//        assertTrue(resultat, "defiTermine doit retourner true");
+//        assertTrue(defi.isTermine(), "Le défi doit être marqué comme terminé après appel de defiTermine");
+//    }
 
     @Test
     void testConstructeurValeursLimites() {

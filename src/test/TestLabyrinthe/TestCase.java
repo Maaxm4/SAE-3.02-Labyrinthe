@@ -1,7 +1,7 @@
 package test.TestLabyrinthe;
 
 import modele.labyrinthe.Case;
-import org.junit.jupiter.api.Test;
+import org.junit.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TestCase {
