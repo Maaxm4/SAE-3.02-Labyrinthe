@@ -1,8 +1,7 @@
 package modele.partie;
 
-import modele.joueur.Joueur;
-import modele.joueur.Progression;
-import modele.joueur.Sauvegarde;
+import modele.joueur.*;
+import modele.labyrinthe.Difficulte;
 import modele.labyrinthe.Labyrinthe;
 
 public class PartieProgression extends Partie{
@@ -17,8 +16,20 @@ public class PartieProgression extends Partie{
 
     /*---Méthodes :---*/
 
-    public void terminerPartie(Progression prog) {
-        Sauvegarde.sauvegarderProfil(this.joueur,prog);
+    public boolean terminerPartie(Labyrinthe laby, Progression prog, Difficulte diff) {
+        int[] sortie = laby.getCoordSortie();
+        int[] joueur = laby.getCoordJoueur();
+
+        if(sortie[0] == joueur[0] && sortie[1] == joueur[1]) {
+            Defi defiActuel = prog.getEtapeActuelle().getDefi(diff);
+            defiActuel.defiTermine();
+            Sauvegarde.sauvegarderProfil(this.joueur, prog);
+            if(prog.getEtapeActuelle().isEtapeTerminee()){
+                prog.avancerEtape();
+            }
+            return true;
+        }
+        return false;
     }
 
     public Joueur getJoueur(){
