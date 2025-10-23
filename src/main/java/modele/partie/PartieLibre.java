@@ -1,6 +1,4 @@
 package modele.partie;
-
-import modele.joueur.Progression;
 import modele.labyrinthe.*;
 
 public class PartieLibre extends Partie{
@@ -10,8 +8,6 @@ public class PartieLibre extends Partie{
     }
 
     /*---Méthodes :*/
-
-
     public Labyrinthe getLabyrinthe() {
         return labyrinthe;
     }

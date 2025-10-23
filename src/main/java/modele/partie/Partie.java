@@ -1,10 +1,8 @@
 package modele.partie;
 
-import modele.joueur.Joueur;
-import modele.joueur.Progression;
 import modele.labyrinthe.Labyrinthe;
 
-public abstract class Partie {
+public class Partie {
     /*---Attributs :---*/
     protected Labyrinthe labyrinthe;
 
@@ -15,6 +13,11 @@ public abstract class Partie {
 
     /*---Méthodes à implémenter :---*/
     public boolean terminerPartie(Labyrinthe laby){
-        return laby.getCoordSortie() == laby.getCoordJoueur();
+        int[] sortie = laby.getCoordSortie();
+        int[] joueur = laby.getCoordJoueur();
+        if(sortie[0] == joueur[0] && sortie[1] == joueur[1]) {
+            return true;
+        }
+        return false;
     }
 }
