@@ -29,7 +29,9 @@ public class LabyrintheLibreView implements Observateur { //extends Application
     private int hauteur;
     private double pourcentageMurs;
     private Label Compteur;
-    private int cpt;
+    private Label CptMur;
+    private int cpt = 0;
+    private int cptMur=0;
     private Partie partie;
 
     public LabyrintheLibreView(int largeur, int hauteur, double pourcentageMurs) {
@@ -145,8 +147,9 @@ public class LabyrintheLibreView implements Observateur { //extends Application
 
         Label CheminMin = new Label("Labyrinthe possible en "+courtChemin.size()+ " mouvements.");
         Compteur = new Label("Nombre de coups : " + this.cpt);
+        CptMur = new Label(".");
 
-        VBox mouvement = new VBox(5,CheminMin,Compteur);
+        VBox mouvement = new VBox(5,CheminMin,Compteur, CptMur);
         mouvement.setPadding(new Insets(10));
         mouvement.setAlignment(Pos.BOTTOM_CENTER);
 
@@ -194,6 +197,10 @@ public class LabyrintheLibreView implements Observateur { //extends Application
                 int x = pos[0];
                 int y = pos[1];
 
+                if (x == this.ancienX && y == this.ancienY) {
+                    this.cptMur++;
+                }
+
                 Case ancienneCase = laby.getGrille()[this.ancienX][this.ancienY];
                 cell[this.ancienX][this.ancienY].setFill(Color.LIGHTPINK);
 
@@ -204,8 +211,24 @@ public class LabyrintheLibreView implements Observateur { //extends Application
                 this.ancienX = x;
                 this.ancienY = y;
                 this.cpt++;
-                Compteur.setText("Nombre de coups : " + this.cpt);
 
+                Compteur.setText("Nombre de coups : " + this.cpt);
+                if(cptMur >=100){
+                    CptMur.setText("Bon tu sais quoi? J'abandonne, débrouilles-toi");
+                } else if(cptMur >= 60){
+                    CptMur.setText("J'suis pas sûr, mais je crois c'est toujours un mur que tu tapes");
+                } else if (cptMur>=40) {
+                    CptMur.setText("Après tout... pourquoi pas hein?");
+                } else if(cptMur >=20){
+                    CptMur.setText("Noir = Mur, Blanc: Chemin, Vert: Entrée, Rouge: Sortie, Gold : toi, joueur");
+                } else if (cptMur >=10){
+                    CptMur.setText("Hum, les cases noires sont des murs au cas où");
+                } else if(cptMur >= 2){
+                    CptMur.setText("Aïe!");
+                } else {
+                    CptMur.setText("");
+                }
+                System.out.println(cptMur);
                 if(partie.terminerPartie(laby)){
                     new FinLabyrinthe().afficherFin(new Stage());
                 }

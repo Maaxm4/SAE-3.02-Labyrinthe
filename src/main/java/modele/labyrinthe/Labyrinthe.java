@@ -46,7 +46,6 @@ public class Labyrinthe extends Observable {
         this.coordJoueur[1]=y;
     }
 
-
     /*---Getters :---*/
     public int[] getCoordEntree(){return this.coordEntree;}
     public int[] getCoordSortie(){return this.coordSortie;}
@@ -68,8 +67,6 @@ public class Labyrinthe extends Observable {
        int ny= posJoueur[1];
        int[] entree = this.getCoordEntree();
        int[] sortie = this.getCoordSortie();
-
-
 
        switch(d){
            case HAUT:
@@ -107,7 +104,4 @@ public class Labyrinthe extends Observable {
         this.mouvementBloque = true;
     }
 
-    public void debloquerMouvement() {
-        this.mouvementBloque = false;
-    }
 }
