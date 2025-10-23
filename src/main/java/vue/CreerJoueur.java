@@ -10,21 +10,29 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import modele.joueur.Joueur;
+import modele.joueur.Sauvegarde;
 
 public class CreerJoueur extends Application {
     public void start(Stage stage) {
 
         Label chargeProfil = new Label("Creer votre profil");
         Label labelNom = new Label("Nom du joueur");
+        Label labelMdp = new Label("Mot de passe");
         TextField champNom = new TextField();
+        TextField chamMdp = new TextField();
         champNom.setPromptText("Entrez votre nom");
+        chamMdp.setPromptText("Entrez votre mot de passe");
+        chargeProfil.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-padding : 40");
 
         HBox ligneNom = new HBox(10, labelNom,champNom);
         ligneNom.setAlignment(Pos.CENTER);
         ligneNom.setStyle("-fx-padding: 10;");
 
-        VBox contenu = new VBox(20,chargeProfil,ligneNom);
+        HBox ligneMdp = new HBox(10,labelMdp,chamMdp);
+        ligneMdp.setAlignment(Pos.CENTER);
+        ligneMdp.setStyle("-fx-padding: 10;");
+
+        VBox contenu = new VBox(20,chargeProfil,ligneNom,ligneMdp);
         contenu.setAlignment(Pos.CENTER);
         contenu.setStyle("-fx-padding: 20;");
 
@@ -38,8 +46,8 @@ public class CreerJoueur extends Application {
 
         valider.setOnAction(e -> {
             String nom = champNom.getText();
-            String mdp = "a";
-            Joueur joueur = new Joueur(nom,mdp);
+            String mdp = chamMdp.getText();
+            Sauvegarde.creerEtSauvegarderJoueur(nom,mdp);
         });
 
         annuler.setOnAction(e ->{
