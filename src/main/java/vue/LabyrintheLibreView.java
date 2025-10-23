@@ -22,7 +22,6 @@ public class LabyrintheLibreView implements Observateur { //extends Application
 
     private Labyrinthe laby;
     private LabyrintheController controller;
-    private GridPane grid;
     private int ancienX, ancienY;
     private static final int TAILLE_CASE = 15;
     private Rectangle[][] cell;

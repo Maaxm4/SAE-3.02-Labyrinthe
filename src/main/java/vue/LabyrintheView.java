@@ -16,6 +16,7 @@ import modele.labyrinthe.*;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.application.Platform;
+import modele.partie.PartieProgression;
 
 import java.util.List;
 
@@ -24,16 +25,13 @@ public class LabyrintheView extends Application implements Observateur{
 
     private Labyrinthe laby;
     private LabyrintheController controller;
-
-    private GridPane grid;
-
     private int ancienX, ancienY;
     private static final int TAILLE_CASE = 10;
     private Rectangle[][] cell;
-
     private Joueur joueur;
     private int cpt = 0;
     private Label Compteur;
+    private PartieProgression partie;
 
 
     public LabyrintheView(Joueur joueur){
@@ -49,8 +47,8 @@ public class LabyrintheView extends Application implements Observateur{
         this.laby = GenererLabyrinthe.generer(largeur,hauteur,0.45);
         this.laby.ajouterObservateur(this);
         this.controller = new LabyrintheController(laby);
-
         this.cell = new Rectangle[largeur][hauteur];
+        this.partie = new PartieProgression(laby,joueur);
 
         int[] entree = laby.getCoordEntree();
         int ex = entree[0];
@@ -189,7 +187,10 @@ public class LabyrintheView extends Application implements Observateur{
             });
             this.cpt++;
             Compteur.setText("Nombre de coups par " + joueur.getNom() + " : " + this.cpt);
-    }
+            if(partie.terminerPartie(laby)){
+                Compteur.setText("TEst");
+            }
+        }
     }
     
 }
