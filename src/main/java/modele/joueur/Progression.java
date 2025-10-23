@@ -124,57 +124,59 @@ public class Progression implements Serializable {
     }
 
     public boolean[] recupererBooleens() {
-        try (BufferedReader reader = new BufferedReader(new FileReader(PATH_FILE_CSV))) {
-            String line = reader.readLine();
-            if (line == null) {
-                System.err.println("Fichier CSV vide.");
-                return new boolean[0]; // Retourne un tableau vide en cas de fichier vide
-            }
-
+    try (BufferedReader reader = new BufferedReader(new FileReader(PATH_FILE_CSV))) {
+        String line;
+        while ((line = reader.readLine()) != null) {
             // Séparer la ligne en parties (nom;motdepasse;score;etapes)
             String[] parts = line.split(";");
             if (parts.length < 4) {
                 System.err.println("Format de fichier CSV invalide : pas assez de champs.");
-                return new boolean[0];
+                continue;
             }
 
-            // Extraire la partie des étapes (après nom, mot de passe, score)
-            String[] etapeParts = parts[3].split(",");
-            boolean[] booleens = new boolean[etapeParts.length];
+            // Extraire la partie des étapes
+            String[] etapeGroups = parts[3].split(","); // Séparer les groupes d'étapes par ,
+            int totalBooleens = etapeGroups.length * 3; // Chaque groupe contient 3 booléens (facile, normal, difficile)
+            boolean[] booleens = new boolean[totalBooleens];
             int index = 0;
 
-            // Parcourir chaque champ d'étape
-            for (String etapePart : etapeParts) {
-                String[] keyValue = etapePart.split(":");
-                if (keyValue.length != 2) {
-                    System.err.println("Format invalide pour l'entrée : " + etapePart);
+            // Parcourir chaque groupe d'étapes
+            for (String etapeGroup : etapeGroups) {
+                String[] etapeParts = etapeGroup.split(";"); // Séparer les booléens dans un groupe par ;
+                if (etapeParts.length != 3) {
+                    System.err.println("Format invalide pour le groupe d'étapes : " + etapeGroup);
                     continue;
                 }
 
-                try {
-                    
-                    boolean value = Boolean.parseBoolean(keyValue[1].trim());
-                    booleens[index] = value;
-                    index++;
-                } catch (Exception e) {
-                    System.err.println("Erreur lors du parsing du booléen pour : " + etapePart);
+                // Extraire les booléens pour facile, normal, difficile
+                for (String etapePart : etapeParts) {
+                    String[] keyValue = etapePart.split(":");
+                    if (keyValue.length != 2) {
+                        System.err.println("Format invalide pour l'entrée : " + etapePart);
+                        continue;
+                    }
+
+                    try {
+                        boolean value = Boolean.parseBoolean(keyValue[1].trim());
+                        booleens[index] = value;
+                        index++;
+                    } catch (Exception e) {
+                        System.err.println("Erreur lors du parsing du booléen pour : " + etapePart);
+                    }
                 }
             }
 
-            // Vérifier si le tableau est complet
-            if (index != booleens.length) {
-                System.err.println("Nombre incorrect de booléens extraits.");
-                return new boolean[0];
-            }
-
             return booleens;
-        } catch (IOException ioe) {
-            System.err.println("Erreur lors de la lecture du fichier CSV : " + ioe.getMessage());
-            return new boolean[0];
         }
+        System.err.println("Aucune ligne valide trouvée dans le fichier CSV.");
+        return new boolean[0];
+    } catch (IOException ioe) {
+        System.err.println("Erreur lors de la lecture du fichier CSV : " + ioe.getMessage());
+        return new boolean[0];
     }
+}
 
-    public boolean[] recupererEtapeValider(boolean[] booleens) {
+   public boolean[] recupererEtapeValider(boolean[] booleens) {
         // Vérifier si le nombre de booléens est divisible par 3
         if (booleens.length == 0 || booleens.length % 3 != 0) {
             System.err.println("Le nombre de booléens n'est pas divisible par 3 ou le tableau est vide.");
