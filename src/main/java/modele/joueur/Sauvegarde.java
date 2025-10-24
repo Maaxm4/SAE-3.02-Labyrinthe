@@ -6,11 +6,24 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/**
+Classe Sauvegarde
+ */
 public class Sauvegarde {
+    /** Chemin du fichier CSV pour stocker les profils. */
     private static final String PATH_FILE_CSV = "profil_joueur.csv";
+    /** Dossier pour les fichiers sérialisés. */
     private static final String DATA_FOLDER = "data";
+    /** Nom du fichier sérialisé. */
     private static final String FILE_SER = "profil_joueur.ser";
 
+    /**
+     * Sauvegarde le profil d'un joueur et sa progression dans un fichier CSV.
+     * 
+     *
+     * @param joueur Le joueur à sauvegarder.
+     * @param progression La progression du joueur. CSV.
+     */
     public static void sauvegarderProfil(Joueur joueur, Progression progression) {
         File csvFile = new File(PATH_FILE_CSV);
         List<String> lines = new ArrayList<>();
@@ -51,7 +64,14 @@ public class Sauvegarde {
         }
     }
 
-    // Méthode utilitaire pour construire la ligne CSV
+    /**
+     * Construit une ligne CSV pour un joueur et sa progression.
+     *
+     * @param joueur Le joueur à sauvegarder.
+     * @param progression La progression du joueur
+     * @return La ligne CSV formatée.
+     * 
+     */
     private static String buildCsvLine(Joueur joueur, Progression progression) {
         StringBuilder sb = new StringBuilder();
         sb.append(joueur.getNom()).append(";")
@@ -74,7 +94,14 @@ public class Sauvegarde {
         return sb.toString();
     }
     
-    // charge un profil à partir d'un fichier .csv
+    /**
+     * Charge le profil d'un joueur à partir d'un fichier CSV en fonction de son nom et mot de passe.
+     *
+     * @param nom Nom du joueur.
+     * @param motDePasse Mot de passe du joueur.
+     * @return Un tableau contenant le joueur et sa progression, ou {null, null} si le chargement échoue.
+     * 
+     */
     public static Object[] chargerProfil(String nom, String motDePasse) {
         try (BufferedReader reader = new BufferedReader(new FileReader(PATH_FILE_CSV))) {
             String line;
@@ -149,19 +176,34 @@ public class Sauvegarde {
         return new Object[]{null, null};
     }
 
-    // Creer et sauvegarde un nouverau joueur dans le .csv
+    /**
+     * Crée un nouveau joueur et sauvegarde son profil dans le fichier CSV.
+     *
+     * @param nom Nom du nouveau joueur.
+     * @param motDePasse Mot de passe du nouveau joueur.
+     */
     public static void creerEtSauvegarderJoueur(String nom, String motDePasse) {
         Joueur joueur = new Joueur(nom, motDePasse);
         Progression progression = new Progression();
         sauvegarderProfil(joueur, progression);
     }
 
-    // Vérifie que le mot de passe est correcte 
+    /**
+     * Vérifie si le mot de passe fourni correspond au mot de passe enregistré.
+     *
+     * @param savedMotDePasse Mot de passe enregistré dans le fichier.
+     * @param motDePasse Mot de passe fourni pour la vérification.
+     * @return true si les mots de passe correspondent, false sinon.
+     */
     public static boolean verifierMotDePasse(String savedMotDePasse, String motDePasse) {
         return savedMotDePasse.equals(motDePasse);
     }
 
-    // Sauvegarde le profil dans un fichier .ser
+    /**
+     * Sauvegarde une liste de joueurs dans un fichier sérialisé .
+     *
+     * @param joueurs Liste des joueurs à sauvegarder 
+     */
     public static void sauvegardeSer(List<Joueur> joueurs) {
         File dossier = new File(DATA_FOLDER);
         if (!dossier.exists()) {
@@ -178,7 +220,12 @@ public class Sauvegarde {
         }
     }
 
-    // Charge un profil à partir d'un fichier .ser
+    /**
+     * Charge une liste de joueurs à partir d'un fichier sérialisé   
+     *
+     * @return La liste des joueurs chargés, ou une liste vide si le chargement échoue.
+
+     */
     public static List<Joueur> chargerSer() {
         File fichier = new File(DATA_FOLDER, FILE_SER);
         if (!fichier.exists()) {
@@ -195,14 +242,22 @@ public class Sauvegarde {
         }
     }
 
-    // Ajoute un profil dans un fichier .ser
+    /**
+     * Ajoute un joueur à la liste des joueurs dans un fichier sérialisé.
+     *
+     * @param joueur Joueur à ajouter.
+     */
     private static void ajouterJoueurSer(Joueur joueur) {
         List<Joueur> listeJoueurs = chargerSer();
         listeJoueurs.add(joueur);
         sauvegardeSer(listeJoueurs);
     }
 
-    // Met à jour un profil joueur dans un fichier .Ser
+    /**
+     * Met à jour un profil de joueur dans un fichier sérialisé
+     *
+     * @param joueur Joueur à mettre à jour.
+     */
     public static void majJoueurSer(Joueur joueur) {
         List<Joueur> listeJoueurs = chargerSer();
         listeJoueurs.remove(joueur);
@@ -210,6 +265,10 @@ public class Sauvegarde {
         sauvegardeSer(listeJoueurs);
     }
 
+    /**
+     * Méthode principale pour tester la sauvegarde et le chargement d'un joueur.
+     ** @param args Arguments de la ligne de commande
+     */
     public static void main(String[] args) {
         Joueur victor = new Joueur("Victor", "mdp123");
         victor.ajouterScore(500);
@@ -230,6 +289,11 @@ public class Sauvegarde {
         }
     }
 
+    /**
+     * Affiche la progression d'un joueur pour les besoins de test.
+     *
+     * @param joueur Joueur dont la progression doit être affichée.
+     */
     private static void afficherProgression(Joueur joueur) {
         Progression prog = joueur.getProgression();
         List<Etape> etapes = prog.getEtapes();
@@ -243,5 +307,4 @@ public class Sauvegarde {
             System.out.println();
         }
     }
-
 }
