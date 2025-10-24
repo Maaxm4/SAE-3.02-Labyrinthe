@@ -1,18 +1,20 @@
 package Controleur;
 
 import modele.joueur.Joueur;
-import modele.joueur.Progression;
 import modele.joueur.Sauvegarde;
-
+import java.util.List;
 public class ChargerProfilController {
 
-    public Object[] chargerProfil(String nom, String mdp) {
-        Object[] resultat = Sauvegarde.chargerProfil(nom, mdp);
-        Joueur joueur = (Joueur) resultat[0];
-        Progression progression = (Progression) resultat[1];
-        if (joueur != null && progression != null) {
-            return new Object[]{joueur, progression};
+    public Joueur chargerProfil(String nom, String motDePasse) {
+        List<Joueur> joueurs = Sauvegarde.chargerSer();
+
+        for (Joueur j : joueurs) {
+            if (j.getNom().equals(nom) && j.getMotDePasse().equals(motDePasse)) {
+                System.out.println("Profil chargé avec succès : " + nom);
+                return j;
+            }
         }
+        System.out.println("Nom ou mot de passe incorrect.");
         return null;
     }
 }

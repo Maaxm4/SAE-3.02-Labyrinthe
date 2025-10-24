@@ -1,6 +1,7 @@
 package vue;
 
 import Controleur.ChargerProfilController;
+import Controleur.ProgressionController;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -14,8 +15,7 @@ import javafx.scene.paint.CycleMethod;
 import javafx.scene.paint.LinearGradient;
 import javafx.scene.paint.Stop;
 import javafx.stage.Stage;
-import vue.CreerJoueur;
-import vue.HomeView;
+import modele.joueur.Joueur;
 
 public class ChargerProfil extends Application {
     public void start(Stage stage) {
@@ -61,17 +61,20 @@ public class ChargerProfil extends Application {
             new CreerJoueur().start(stage);
         });
 
-        ChargerProfilController controller = new ChargerProfilController();
 
         valider.setOnAction(e -> {
-            String nom = champNom.getText();
-            String mdp = chamMdp.getText();
-            Object[] resultat = controller.chargerProfil(nom, mdp);
-            if (resultat != null) {
-                System.out.println("Profil chargé avec succès !");
-//                new ProgressionView().affiherProg(stage);
+            String nom = champNom.getText().trim();
+            String mdp = chamMdp.getText().trim();
+
+            ChargerProfilController controller = new ChargerProfilController();
+            Joueur joueur = controller.chargerProfil(nom, mdp);
+
+            if (joueur != null) {
+                // La progression est déjà correcte, les booléens sont exacts
+                ProgressionController progController = new ProgressionController(joueur.getProgression());
+                new ProgressionView(progController).affiherProg(stage);
             } else {
-                System.out.println("Échec : nom ou mot de passe incorrect.");
+                System.out.println("Nom ou mot de passe incorrect.");
             }
         });
 

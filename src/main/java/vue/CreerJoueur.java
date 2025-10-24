@@ -1,5 +1,6 @@
 package vue;
 
+import Controleur.ProgressionController;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -13,6 +14,7 @@ import javafx.scene.paint.CycleMethod;
 import javafx.scene.paint.LinearGradient;
 import javafx.scene.paint.Stop;
 import javafx.stage.Stage;
+import modele.joueur.Joueur;
 import modele.joueur.Sauvegarde;
 
 public class CreerJoueur extends Application {
@@ -62,7 +64,10 @@ public class CreerJoueur extends Application {
         valider.setOnAction(e -> {
             String nom = champNom.getText();
             String mdp = chamMdp.getText();
-            Sauvegarde.creerEtSauvegarderJoueur(nom,mdp);
+            Joueur j = new Joueur(nom,mdp);
+            Sauvegarde.majJoueurSer(j);
+            ProgressionController progController = new ProgressionController(j.getProgression());
+            new ProgressionView(progController).affiherProg(stage);
         });
 
         annuler.setOnAction(e ->{
