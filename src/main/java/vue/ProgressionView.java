@@ -1,5 +1,6 @@
-package vue;
+/*package vue;
 
+import Controleur.ProgressionController;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -9,6 +10,8 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class ProgressionView {
+
+    private ProgressionController controller;
     public void affiherProg(Stage stage){
         Label prog = new Label("Votre progression");
         prog.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-padding : 40");
@@ -21,11 +24,20 @@ public class ProgressionView {
             Button b = boutons[i];
             b.setMinWidth(200);
             b.setMinHeight(60);
-            b.setStyle(
-                    "-fx-background-color: " + (etapesValidees[i] ? "green" : "red") + "; " + // vert si validé, rouge sinon
-                            "-fx-text-fill: white; " +
-                            "-fx-font-size: 18px;"
-            );
+
+            if(controller.valideEtape[i]){
+                b.setStyle(
+                        "-fx-background-color: " +  "green"  + "; " +
+                                "-fx-text-fill: white; " +
+                                "-fx-font-size: 18px;"
+                );
+            } else {
+                b.setStyle(
+                        "-fx-background-color: " +  "red"  + "; " +
+                                "-fx-text-fill: white; " +
+                                "-fx-font-size: 18px;"
+                );
+            }
         }
 
         VBox etapes = new VBox(10, prog, etape1, etape2, etape3);
@@ -43,3 +55,4 @@ public class ProgressionView {
         stage.show();
     }
 }
+*/
