@@ -74,6 +74,7 @@ public class Progression implements Serializable {
         return false;
     }
 
+    // Ajoute les boolean diff à une étape
     public void addEtape(Etape e) {
         this.etapes.add(e);
         Map<Difficulte, Boolean> diffValidation = new HashMap<>();
@@ -83,6 +84,7 @@ public class Progression implements Serializable {
         this.validation.put(etapes.size() - 1, diffValidation);
     }
 
+    // Valide un défi met un boolean d'un défi à true
     public void validerDefi(int numEtape, Difficulte difficulte) {
         if (validation.containsKey(numEtape)) {
             validation.get(numEtape).put(difficulte, true);
@@ -94,6 +96,7 @@ public class Progression implements Serializable {
         }
     }
 
+    // Affiche une étape
     public int afficherEtape() {
         Etape etape = getEtapeActuelle();
         if (etape == null) {
@@ -103,6 +106,7 @@ public class Progression implements Serializable {
         }
     }
 
+    // Affiche une difficulté
     public String afficherDifficulte() {
         Etape etape = getEtapeActuelle();
         if (etape == null) {
@@ -118,6 +122,7 @@ public class Progression implements Serializable {
         return "Aucune difficulté en cours";
     }
 
+    // Récupère tous les boolean de chaque étape
     public boolean[] recupererBooleens() {
         int totalBooleens = etapes.size() * 3;
         boolean[] booleens = new boolean[totalBooleens];
@@ -132,7 +137,7 @@ public class Progression implements Serializable {
 
         return booleens;
     }
-
+    // Récupère les boolean des étapes 
     public boolean[] recupererEtapeValider(boolean[] booleens) {
         if (booleens.length == 0 || booleens.length % 3 != 0) {
             System.err.println("Le nombre de booléens n'est pas divisible par 3 ou le tableau est vide.");

@@ -73,7 +73,8 @@ public class Sauvegarde {
         }
         return sb.toString();
     }
-
+    
+    // charge un profil à partir d'un fichier .csv
     public static Object[] chargerProfil(String nom, String motDePasse) {
         try (BufferedReader reader = new BufferedReader(new FileReader(PATH_FILE_CSV))) {
             String line;
@@ -148,16 +149,19 @@ public class Sauvegarde {
         return new Object[]{null, null};
     }
 
+    // Creer et sauvegarde un nouverau joueur dans le .csv
     public static void creerEtSauvegarderJoueur(String nom, String motDePasse) {
         Joueur joueur = new Joueur(nom, motDePasse);
         Progression progression = new Progression();
         sauvegarderProfil(joueur, progression);
     }
 
+    // Vérifie que le mot de passe est correcte 
     public static boolean verifierMotDePasse(String savedMotDePasse, String motDePasse) {
         return savedMotDePasse.equals(motDePasse);
     }
 
+    // Sauvegarde le profil dans un fichier .ser
     public static void sauvegardeSer(List<Joueur> joueurs) {
         File dossier = new File(DATA_FOLDER);
         if (!dossier.exists()) {
@@ -174,6 +178,7 @@ public class Sauvegarde {
         }
     }
 
+    // Charge un profil à partir d'un fichier .ser
     public static List<Joueur> chargerSer() {
         File fichier = new File(DATA_FOLDER, FILE_SER);
         if (!fichier.exists()) {
@@ -190,12 +195,14 @@ public class Sauvegarde {
         }
     }
 
+    // Ajoute un profil dans un fichier .ser
     private static void ajouterJoueurSer(Joueur joueur) {
         List<Joueur> listeJoueurs = chargerSer();
         listeJoueurs.add(joueur);
         sauvegardeSer(listeJoueurs);
     }
 
+    // Met à jour un profil joueur dans un fichier .Ser
     public static void majJoueurSer(Joueur joueur) {
         List<Joueur> listeJoueurs = chargerSer();
         listeJoueurs.remove(joueur);
