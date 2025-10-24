@@ -1,8 +1,10 @@
 package test.TestJoueur;
 
+import modele.joueur.Defi;
 import modele.joueur.Etape;
 import modele.joueur.Progression;
 import modele.labyrinthe.Difficulte;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -16,6 +18,7 @@ class ProgressionTest {
     private int etapeActuelle;
     private Etape etape;
 
+    @BeforeEach
     void setUp() {
         etape = new Etape(10,10);
         etapes = new ArrayList<>();
@@ -51,7 +54,7 @@ class ProgressionTest {
         assertEquals(etapes, progression.getEtapes(), "getEtapes() doit retourner la liste d'étapes correcte");
     }
 
-    @Test
+    @org.junit.Test
     void testAddEtape(){
         Progression progression = new Progression(etapes, etapeActuelle);
         assertEquals(etapes, progression.getEtapes());
@@ -72,14 +75,37 @@ class ProgressionTest {
         assertFalse(progression.avancerEtape());
         assertEquals(etapeAnterieure, progression.getEtapeActuelle());
 
+        for (Defi d : progression.getEtapeActuelle().getDefis()){
+            d.defiTermine();
+        }
+        assertTrue(progression.avancerEtape());
+        assertEquals(etapeAnterieure+1, progression.getIntEtapeActuelle());
     }
 
-//    @Test
-//    void testAddEtape() {
-//        Progression progression = new Progression();
-//        Etape nouvelleEtape = new Etape();
-//        progression.addEtape(nouvelleEtape);
-//        assertEquals(1, progression.getEtapes().size(), "La liste d'étapes doit contenir une étape");
-//        assertEquals(nouvelleEtape, progression.getEtapes().get(0), "L'étape ajoutée doit être correcte");
-//    }
+    @Test
+    void testAfficherEtape(){
+        Progression progression = new Progression();
+        assertEquals(progression.getIntEtapeActuelle(), progression.afficherEtape());
+    }
+
+    @Test
+    void testAfficherDifficulte(){
+        Progression progression = new Progression();
+        assertEquals(Difficulte.FACILE.toString(), progression.afficherDifficulte());
+
+        progression.validerDefi(progression.getIntEtapeActuelle(), Difficulte.FACILE);
+        assertEquals(Difficulte.NORMAL.toString(), progression.afficherDifficulte());
+
+        progression.validerDefi(progression.getIntEtapeActuelle(), Difficulte.FACILE);
+        progression.validerDefi(progression.getIntEtapeActuelle(), Difficulte.DIFFICILE);
+        assertEquals("Aucune difficulté en cours",progression.afficherDifficulte());
+    }
+
+    @Test
+    void testRecupererEtapeValider(){
+        Progression progression = new Progression();
+        boolean[] tab = {true, true, true, true, false, true, true, true, true};
+        boolean[] result = progression.recupererEtapeValider(tab);
+        assertArrayEquals(new boolean[]{true,false,true}, result);
+    }
 }

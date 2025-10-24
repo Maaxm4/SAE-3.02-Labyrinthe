@@ -20,11 +20,17 @@ public class Progression implements Serializable {
 
     /*---Constructeurs---*/
     public Progression(List<Etape> etapes, int etapeActuelle) {
-        this.etapes = etapes;
-        this.etapeActuelle = etapeActuelle;
+        if(etapes==null){
+            this.etapes= new ArrayList<>();
+            this.etapeActuelle = 0;
+        }else{
+            this.etapes = etapes;
+            this.etapeActuelle = etapeActuelle;
+        }
+
         this.validation = new HashMap<>();
         // Initialiser le tableau de validation pour chaque étape
-        for (int i = 0; i < etapes.size(); i++) {
+        for (int i = 0; i < this.etapes.size(); i++) {
             Map<Difficulte, Boolean> diffValidation = new HashMap<>();
             diffValidation.put(Difficulte.FACILE, false);
             diffValidation.put(Difficulte.NORMAL, false);
