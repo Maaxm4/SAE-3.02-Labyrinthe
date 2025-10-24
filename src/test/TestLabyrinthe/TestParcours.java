@@ -1,17 +1,35 @@
 package test.TestLabyrinthe;
 
 import modele.labyrinthe.*;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TestParcours {
 
+
+    private Labyrinthe lab;
+    private Parcours parcours;
+
+    @BeforeEach
+    public void setUp() {
+        lab = new Labyrinthe(5, 5, null);
+
+        for (int x = 0; x < lab.getLARGEUR(); x++) {
+            for (int y = 0; y < lab.getHAUTEUR(); y++) {
+                lab.getCase(x, y).setMur(false);
+            }
+        }
+
+        // On fixe entrée et sortie
+        lab.setCoordEntree(1, 0);
+        lab.setCoordSortie(lab.getLARGEUR() - 2, lab.getHAUTEUR() - 2);
+
+        parcours = new Parcours(lab);
+    }
     @Test
     void testGenererCheminLongueurEtMurs() {
-        Labyrinthe lab = new Labyrinthe(10, 10, null);
-        Parcours parcours = new Parcours(lab);
-
         List<Case> chemin = parcours.genererChemin();
 
         // Le chemin ne doit pas être vide

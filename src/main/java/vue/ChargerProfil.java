@@ -14,6 +14,8 @@ import javafx.scene.paint.CycleMethod;
 import javafx.scene.paint.LinearGradient;
 import javafx.scene.paint.Stop;
 import javafx.stage.Stage;
+import vue.CreerJoueur;
+import vue.HomeView;
 
 public class ChargerProfil extends Application {
     public void start(Stage stage) {
@@ -67,7 +69,7 @@ public class ChargerProfil extends Application {
             Object[] resultat = controller.chargerProfil(nom, mdp);
             if (resultat != null) {
                 System.out.println("Profil chargé avec succès !");
-                new ProgressionView().affiherProg(stage);
+//                new ProgressionView().affiherProg(stage);
             } else {
                 System.out.println("Échec : nom ou mot de passe incorrect.");
             }
