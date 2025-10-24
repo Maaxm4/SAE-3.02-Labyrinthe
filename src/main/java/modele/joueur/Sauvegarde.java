@@ -12,14 +12,52 @@ public class Sauvegarde {
     private static final String FILE_SER = "profil_joueur.ser";
 
     public static void sauvegarderProfil(Joueur joueur, Progression progression) {
-    try (PrintWriter writer = new PrintWriter(new FileWriter(PATH_FILE_CSV, true))) {
-        // Construire la chaîne au format demandé
+        File csvFile = new File(PATH_FILE_CSV);
+        List<String> lines = new ArrayList<>();
+        boolean updated = false;
+
+        // Lire les lignes existantes
+        if (csvFile.exists()) {
+            try (BufferedReader reader = new BufferedReader(new FileReader(csvFile))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    String[] parts = line.split(";");
+                    if (parts.length > 0 && parts[0].equals(joueur.getNom())) {
+                        // Remplacer la ligne pour ce joueur
+                        lines.add(buildCsvLine(joueur, progression));
+                        updated = true;
+                    } else {
+                        lines.add(line);
+                    }
+                }
+            } catch (IOException ioe) {
+                System.err.println("Erreur lors de la lecture du fichier CSV : " + ioe.getMessage());
+            }
+        }
+
+        // Si le joueur n'existait pas, ajouter une nouvelle ligne
+        if (!updated) {
+            lines.add(buildCsvLine(joueur, progression));
+        }
+
+        // Réécrire le fichier CSV
+        try (PrintWriter writer = new PrintWriter(new FileWriter(PATH_FILE_CSV))) {
+            for (String line : lines) {
+                writer.println(line);
+            }
+            System.out.println("Sauvegarde du profil et de l'avancement réussie dans " + PATH_FILE_CSV);
+        } catch (IOException ioe) {
+            System.err.println("Erreur lors de la sauvegarde du profil : " + ioe.getMessage());
+        }
+    }
+
+    // Méthode utilitaire pour construire la ligne CSV
+    private static String buildCsvLine(Joueur joueur, Progression progression) {
         StringBuilder sb = new StringBuilder();
         sb.append(joueur.getNom()).append(";")
           .append(joueur.getMotDePasse()).append(";")
           .append(joueur.getScore()).append(";");
 
-        // Écrire l'état de validation pour chaque étape et difficulté
         Map<Integer, Map<Difficulte, Boolean>> validation = progression.getValidation();
         for (int i = 0; i < progression.getEtapes().size(); i++) {
             Map<Difficulte, Boolean> diffValidation = validation.get(i);
@@ -33,19 +71,13 @@ public class Sauvegarde {
                 sb.append(",");
             }
         }
-
-        writer.println(sb.toString());
-        System.out.println("Sauvegarde du profil et de l'avancement réussie dans " + PATH_FILE_CSV);
-    } catch (IOException ioe) {
-        System.err.println("Erreur lors de la sauvegarde du profil : " + ioe.getMessage());
+        return sb.toString();
     }
-}
 
     public static Object[] chargerProfil(String nom, String motDePasse) {
         try (BufferedReader reader = new BufferedReader(new FileReader(PATH_FILE_CSV))) {
             String line;
             while ((line = reader.readLine()) != null) {
-                // Parser la ligne
                 String[] parts = line.split(";");
                 if (parts.length < 3) {
                     System.err.println("Format de fichier CSV invalide pour une ligne.");
@@ -62,13 +94,10 @@ public class Sauvegarde {
                     continue;
                 }
 
-                // Vérification du nom et du mot de passe
                 if (savedNom.equals(nom) && verifierMotDePasse(savedMotDePasse, motDePasse)) {
-                    // Créer une nouvelle progression
                     Progression progression = new Progression();
                     Map<Integer, Map<Difficulte, Boolean>> validation = progression.getValidation();
 
-                    // Les étapes et difficultés
                     if (parts.length > 3) {
                         String[] etapeParts = parts[3].split(",");
                         for (String etapePart : etapeParts) {
@@ -79,7 +108,6 @@ public class Sauvegarde {
                             String key = keyValue[0].trim();
                             boolean value = Boolean.parseBoolean(keyValue[1].trim());
 
-                            // Extraire numéro d'étape et difficulté
                             if (key.startsWith("etape ")) {
                                 String[] keyParts = key.split(" ");
                                 if (keyParts.length != 3) {
@@ -104,7 +132,6 @@ public class Sauvegarde {
                         }
                     }
 
-                    // Créer le joueur avec les données chargées
                     Joueur joueur = new Joueur(nom, progression, score, motDePasse);
                     System.out.println("Chargement du profil et de l'avancement réussi pour " + nom);
                     return new Object[]{joueur, progression};
@@ -122,10 +149,8 @@ public class Sauvegarde {
     }
 
     public static void creerEtSauvegarderJoueur(String nom, String motDePasse) {
-        // Création d'un nouveau joueur avec des valeurs par défaut
         Joueur joueur = new Joueur(nom, motDePasse);
         Progression progression = new Progression();
-        // Sauvegarde du joueur et de sa progression
         sauvegarderProfil(joueur, progression);
     }
 
@@ -133,57 +158,48 @@ public class Sauvegarde {
         return savedMotDePasse.equals(motDePasse);
     }
 
-    /* SERIALISATION */
-    public static void sauvegardeSer(List<Joueur> joueurs){
+    public static void sauvegardeSer(List<Joueur> joueurs) {
         File dossier = new File(DATA_FOLDER);
-        if(!dossier.exists()){
+        if (!dossier.exists()) {
             dossier.mkdirs();
         }
 
-        File fichier = new File(dossier,FILE_SER);
+        File fichier = new File(dossier, FILE_SER);
 
-        try(ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(fichier))){
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(fichier))) {
             oos.writeObject(joueurs);
             oos.flush();
-        }catch (IOException ioe){
+        } catch (IOException ioe) {
             System.err.println("Erreur lors de la sauvegarde : " + ioe);
         }
     }
 
-    public static List<Joueur> chargerSer(){
-        File fichier=new File(DATA_FOLDER,FILE_SER);
-        if(!fichier.exists()){
+    public static List<Joueur> chargerSer() {
+        File fichier = new File(DATA_FOLDER, FILE_SER);
+        if (!fichier.exists()) {
             System.err.println("Aucun fichier existant.");
             return new ArrayList<>();
         }
 
-        try(ObjectInputStream ois = new ObjectInputStream(new FileInputStream(fichier))){
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(fichier))) {
             List<Joueur> listeJoueurs = (List<Joueur>) ois.readObject();
             return listeJoueurs;
         } catch (IOException | ClassNotFoundException e) {
             System.err.println("Erreur lors du chargement : " + e);
             return new ArrayList<>();
         }
-
     }
 
-    private static void ajouterJoueurSer(Joueur joueur){
+    private static void ajouterJoueurSer(Joueur joueur) {
         List<Joueur> listeJoueurs = chargerSer();
         listeJoueurs.add(joueur);
         sauvegardeSer(listeJoueurs);
     }
 
-    public static void majJoueurSer(Joueur joueur){ // fonction à utiliser pour enregistrer un joueur (car contrôle si déjà existant ou non!)
-        List<Joueur> listeJoueurs= chargerSer();
-        boolean trouve = false;
-        int cpt=0;
-
-        listeJoueurs.remove(joueur); // on supprime l'ancien profil
-
-        listeJoueurs.add(joueur); // on rajoute celui actualisé
-
+    public static void majJoueurSer(Joueur joueur) {
+        List<Joueur> listeJoueurs = chargerSer();
+        listeJoueurs.remove(joueur);
+        listeJoueurs.add(joueur);
         sauvegardeSer(listeJoueurs);
     }
-
-
 }
