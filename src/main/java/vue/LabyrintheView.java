@@ -28,8 +28,11 @@ public class LabyrintheView extends Application implements Observateur{
     private Rectangle[][] cell;
     private Joueur joueur;
     private int cpt = 0;
+    GridPane miniGrid;
     private Label Compteur;
     private PartieProgression partie;
+    private final int VISION = 8;
+    private Rectangle[][] miniCell = new Rectangle[VISION][VISION];
     public LabyrintheView(Joueur joueur){
         this.joueur = joueur;
     }
@@ -58,6 +61,17 @@ public class LabyrintheView extends Application implements Observateur{
         this.ancienY = jy;
 
         GridPane grid = new GridPane();
+
+        miniGrid = new GridPane();
+        for (int i = 0; i < VISION; i++) {
+            for (int j = 0; j < VISION; j++) {
+                Rectangle r = new Rectangle(20, 20);
+                r.setStroke(Color.GRAY);
+                r.setFill(Color.DARKGRAY);
+                miniGrid.add(r, i, j);
+                miniCell[i][j] = r;
+            }
+        }
 
         Parcours parcours = new Parcours(this.laby);
         List<Case> courtChemin = parcours.plusCourtChemin();
@@ -127,6 +141,9 @@ public class LabyrintheView extends Application implements Observateur{
         panneauGauche.setPadding(new Insets(10));
         panneauGauche.setAlignment(Pos.CENTER);
 
+        HBox affichage = new HBox(30, grid, miniGrid);
+        affichage.setAlignment(Pos.CENTER);
+
         Label CheminMin = new Label("Labyrinthe possible en " + courtChemin.size() + " mouvement.");
         Compteur = new Label("Nombre de coups par " + joueur.getNom() + " : " + this.cpt);
 
@@ -146,7 +163,7 @@ public class LabyrintheView extends Application implements Observateur{
 
         BorderPane bp = new BorderPane();
         bp.setLeft(panneauGauche);
-        bp.setCenter(grid);
+        bp.setCenter(affichage);
         bp.setBottom(mouvement);
         bp.setBackground(Background.EMPTY);
 
@@ -172,6 +189,16 @@ public class LabyrintheView extends Application implements Observateur{
             }
         });
     }
+
+    private void majMiniCarte() {
+        Color[][] vision = controller.visionZoom();
+        for (int i = 0; i < VISION; i++) {
+            for (int j = 0; j < VISION; j++) {
+                miniCell[i][j].setFill(vision[i][j]);
+            }
+        }
+    }
+
     @Override
     public void mettreAJour(Observable o) {
         if (o instanceof Labyrinthe) {
@@ -192,6 +219,7 @@ public class LabyrintheView extends Application implements Observateur{
             });
             this.cpt++;
             Compteur.setText("Nombre de coups par " + joueur.getNom() + " : " + this.cpt);
+            majMiniCarte();
             if(partie.terminerPartie(laby)){
                 Compteur.setText("TEst");
             }
