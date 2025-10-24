@@ -2,15 +2,28 @@ package modele.labyrinthe;
 
 import java.util.*;
 
-
+/**
+Classe Parcours
+ */
 public class Parcours {
+    /** Labyrinthe associé au parcours. */
     private Labyrinthe lab;
 
+    /**
+     * Construit un objet Parcours associé à un labyrinthe.
+     *
+     * @param lab Le labyrinthe pour lequel générer les parcours.
+     */
     public Parcours(Labyrinthe lab){
         this.lab=lab;
     }
 
     /* Méthode permettant de garantir un labyrinthe avec une solution */
+    /**
+     * Génère un chemin garanti entre l'entrée et la sortie du labyrinthe.
+     *
+     * @return Une liste de cases formant le chemin généré.
+     */
     public List<Case> genererChemin(){
         List<Case> chemin = new ArrayList<>();
 
@@ -57,15 +70,21 @@ public class Parcours {
                 int[] coordFin = fin.getCoordonnees();
                 int sortieX=coordFin[0];
                 int sortieY=Math.min(coordFin[1]+1, hauteur-1);
-                this.lab.setCoordSortie(sortieX,sortieY);
+                this.lab.setCoordSortie(sortieX, sortieY);
             }
         }
 
         return chemin;
     }
 
-    /* Méthodes pour créer la garantie de parcours, recherchant les voisins déjà dans le chemin */
-    public List<Case> getVoisinsChemin(Case c, List<Case> chemin){
+    /**
+     * Retourne les voisins valides pour générer un chemin.
+     *
+     * @param c Case actuelle.
+     * @param chemin Chemin actuel.
+     * @return Liste des voisins valides pour continuer le chemin.
+     */
+    private List<Case> getVoisinsChemin(Case c, List<Case> chemin) {
         List<Case> voisins = new ArrayList<>();
 
         int x = c.getCoordonnees()[0];
@@ -73,48 +92,24 @@ public class Parcours {
         int largeur = this.lab.getLARGEUR();
         int hauteur = this.lab.getHAUTEUR();
 
-        int[][] directions = {{1,0},{0,1},{0,-1}}; //droite, gauche et bas
+        int[][] directions = {{1,0},{0,1},{0,-1},{-1,0}}; //Toutes les cases autour de c
 
         for(int[] d : directions) {
             int nx = x + d[1];
             int ny = y + d[0];
 
             if ((nx >= 0 && nx < largeur) && (ny >= 0 && ny < hauteur)) {
-                Case voisin = this.lab.getCase(nx, ny);
-
-                if (!chemin.contains(voisin) && voisinValideChemin(voisin, chemin)) {
-                    voisins.add(this.lab.getCase(nx, ny));
-                }
+                voisins.add(this.lab.getCase(nx,ny));
             }
         }
         return voisins;
     }
 
-    public boolean voisinValideChemin(Case c, List<Case> chemin){
-        int x = c.getCoordonnees()[0];
-        int y = c.getCoordonnees()[1];
-
-        for(int i=-1; i<=0; i++){
-            for(int j=-1; j<=0;j++){
-                int cx = x + i;
-                int cy = y + j;
-
-                if(cx >=0 && cy>=0 && cx+1< this.lab.getLARGEUR() && cy +1 < lab.getHAUTEUR()){
-                    int cpt=0;
-                    if(chemin.contains(this.lab.getCase(cx,cy))) cpt++;
-                    if(chemin.contains(this.lab.getCase(cx,cy+1))) cpt++;
-                    if(chemin.contains(this.lab.getCase(cx+1,cy))) cpt++;
-                    if(chemin.contains(this.lab.getCase(cx+1,cy+1))) cpt++;
-
-                    if(cpt>2) return false;
-                }
-            }
-        }
-        return true;
-    }
-
-
-    /* PARCOURS EN LARGEUR (pour trouver le plus court chemin */
+    /**
+     * Trouve le plus court chemin entre l'entrée et la sortie en utilisant un parcours en largeur.
+     *
+     * @return Une liste de cases formant le plus court chemin.
+     */
     public List<Case> plusCourtChemin(){
         Queue<Case> file = new LinkedList<>();
 
@@ -160,6 +155,12 @@ public class Parcours {
         return parcours;
     }
 
+    /**
+     * Retourne les voisins valides pour un parcours en largeur.
+     *
+     * @param c Case actuelle.
+     * @return Liste des voisins valides (non murs et non visités).
+     */
     public List<Case> getVoisinsParcours(Case c){
         List<Case> voisins = new ArrayList<>();
 
@@ -183,6 +184,4 @@ public class Parcours {
         System.out.println("Voisins :"+voisins);
         return voisins;
     }
-
-
 }
