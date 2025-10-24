@@ -15,7 +15,7 @@ import javafx.scene.paint.LinearGradient;
 import javafx.scene.paint.Stop;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
-import modele.joueur.Joueur;
+import modele.joueur.*;
 import modele.joueur.Progression;
 import modele.labyrinthe.*;
 import modele.partie.Partie;
@@ -357,7 +357,7 @@ public class LabyrintheView implements Observateur{
             joueur.getProgression().validerDefi(numEtape - 1, diff);
 
             // Tu peux sauvegarder la progression si nécessaire
-            // Sauvegarde.majJoueurSer(joueur);
+            Sauvegarde.majJoueurSer(joueur);
 
             compteur.setText("Défi terminé !");
             new FinLabyrinthe().afficherFin(new Stage());

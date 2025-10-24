@@ -43,6 +43,12 @@ public class Progression implements Serializable {
         }
     }
 
+    public Progression(List<Etape> etapes, int etapeActuelle, Map<Integer, Map<Difficulte, Boolean>> validation) {
+        this.etapes = etapes != null ? etapes : new ArrayList<>();
+        this.etapeActuelle = etapeActuelle;
+        this.validation = validation != null ? validation : new HashMap<>();
+    }
+
     /**
      * Construit une progression par défaut avec trois étapes prédéfinies.
      */
@@ -253,4 +259,9 @@ public class Progression implements Serializable {
 
         return toutValide;
     }
+
+    public void setValidation(Map<Integer, Map<Difficulte, Boolean>> validation) {
+        this.validation = validation;
+    }
+
 }
