@@ -42,22 +42,37 @@ Mot de passe : moebius
 - Représentation et déplacement du joueur
 - Méthode de fin de partie Libre et Progressif
 - Bloquage des mouvements du joueurs lorsqu'il atteint la sortie
+- Vision restreinte du labyrinthe
+- Ajout de fonctionnalités pour les vues
 
 ### Maxence
 - Fenêtre d'accueil du jeu
 - Affichage des pseudos/étapes/défis en plus du labyrinthe (IHM)
 - Finalisation de toutes les vues
+- Esthétisme du jeu
+- Gestion des joueurs via les vues
 
 ### Antoine
 - Restructuration des classes concernant la progression 
 - Sérialisation de ces nouvelles classes 
 - Sauvegarde et Chargement des joueurs
 - JavaDoc + commentaire 
+- Rapport UML
 
 ### Loïse 
 - Génération d'un pré-chemin dans le labyrinthe afin de garantir une solution possible lors de la génération de ce dernier
 - Calcul du plus court chemin (parcours en profondeur)
+- Complétion des classes Tests
+- Sérialisation des classes modifiées Joueur/Progression/Etape/Defi
+- Schéma UML 
+- Rapport UML 
 
+
+## UML
+
+![UML](./UML_SAE.png "UML SAE3.03-3.02")
+
+### Détails de l'UML :
 
 ---
 
@@ -213,3 +228,40 @@ Mot de passe : moebius
 - **Difficulte(int hauteur, int largeur, double pourcentage): Difficulte** : Initialise une difficulté avec dimensions et pourcentage, définissant le niveau.
 
 ---
+
+### Choix de l'UML
+
+* `modele.joueur` :  
+Le package `modele.joueur` regroupe tout ce qui concerne l'état et la progression du Joueur. 
+Nous avons choisi de les isoler afin de rendre la gestion des profils joueurs indépendante du reste du code, ce qui facilite ainsi les sauvegardes et les reprise/rechargement de parties(mode progression).
+
+* `modele.labyrinthe` :  
+Ce package contient la logigue de notre jeu de labyrinthe. 
+Il permet la génération et la réprésentation du labyrinthe sans impacter directement les joueurs.
+
+* `modele.partie` :  
+Le package `modele.partie` nous permet de faire le lien entre le joueur et le labyrinthe via la classe `Partie`.
+En effet, il sert d'intermédiaire pour gérer une session de partie complète sans mélanger les responsabilités des autres modèle (`modele.joueur` et `modele.labyrinthe`) vue précédemment. 
+
+* `controller` :  
+`controller` permet de centraliser les contrôleurs qui ont pour but de faire le lien des interactions entre les modèles et les vues.
+Cette séparation via les contrôleurs évite que la vue accède et/ou modifie directement les données des autres classes des modèles. 
+
+* `vue` :  
+Concernant `vue`, ce package permet simplement de regrouper toutes les vues servant à l'affichage utilisateur de notre jeu. 
+Grâce aux controlleurs, il reste indépendant des modèles, ce qui permet de remplacer l'interface graphique à tout moment, sans modifier le coeur et la logique du jeu.
+Les vues sont donc à long terme évolutives/modulaires.
+
+L'équipe a choisi cette organisation pour :   
+
+- éviter au mieux les dépendances entre les classes
+- permettre une répartition des tâches de travails (travail simultané en parrallèle sur différents packages)
+- garantir une évolutivité (jalon 2)
+
+Une organisation différente (par exemple : un seul packages ou plusieurs fonctionnalités pour une même classe) aurait rendu notre code plus difficile à maintenir et tester.
+Ainsi, ce type de structure nous offrait un équilibre entre travail, clarté et extensibilité.
+Néanmoins, les classes actuelles peuvent être remanier afin de gagner en clarté du code et en efficacité.  
+
+Pour conclure, cet UML nous a permis d'assurer à l'équipe une base de développement cohérente tout au long du projet.
+Chaque membre de l'équipe a pu travailler de manière efficace sur des tâches précises, et selon les compétences de chacuns.
+Même si elle doit être améliorée, cette approche facilitera sûrement les futures améliorations du jeu, notamment pour les attentes du prochain jalon.
