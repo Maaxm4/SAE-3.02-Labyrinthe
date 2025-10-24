@@ -1,11 +1,14 @@
 package Controleur;
 
 import modele.labyrinthe.*;
-
+import modele.joueur.*;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 
 public class LabyrintheController {
     private Labyrinthe laby;
+    private Progression prog;
     public final int VISION = 8;
 
     public LabyrintheController(Labyrinthe laby){
@@ -27,6 +30,26 @@ public class LabyrintheController {
     public void deplacerDroite() {
         laby.deplacerJoueur(Direction.DROITE);
     }
+
+
+    public GridPane creerMiniGrille(Rectangle[][] miniCell, int vision) {
+        if (prog.getIntEtapeActuelle() == 3) {
+            GridPane miniGrid = new GridPane();
+            for (int i = 0; i < vision; i++) {
+                for (int j = 0; j < vision; j++) {
+                    Rectangle r = new Rectangle(20, 20);
+                    r.setStroke(Color.GRAY);
+                    r.setFill(Color.DARKGRAY);
+                    miniGrid.add(r, i, j);
+                    miniCell[i][j] = r;
+                }
+            }
+            return miniGrid;
+        }
+        return null;
+    }
+
+
 
     public Color[][] visionZoom(){
         int[] pos = laby.getCoordJoueur();
