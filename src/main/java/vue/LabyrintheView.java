@@ -1,6 +1,7 @@
 package vue;
 
 import Controleur.LabyrintheController;
+import Controleur.ProgressionController;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -15,6 +16,7 @@ import javafx.scene.paint.Stop;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import modele.joueur.Joueur;
+import modele.joueur.Progression;
 import modele.labyrinthe.*;
 import modele.partie.Partie;
 import modele.partie.PartieProgression;
@@ -41,10 +43,11 @@ public class LabyrintheView implements Observateur{
 
     private Controleur.ProgressionController progController;
 
-    public LabyrintheView(Joueur joueur, int numEtape, Difficulte diff){
+    public LabyrintheView(Joueur joueur, int numEtape, Difficulte diff, ProgressionController progController){
         this.joueur = joueur;
         this.numEtape = numEtape;
         this.diff = diff;
+        this.progController = progController;
     }
     public void afficherLaby(Stage stage) {
         //Crée un labyrinthe
@@ -189,7 +192,7 @@ public class LabyrintheView implements Observateur{
         if (miniGrid == null) {
             miniGrid = new GridPane(); // grille vide
         }
-        HBox affichage = new HBox(90, grid, miniGrid);
+        HBox affichage = new HBox(30, grid, miniGrid);
         affichage.setAlignment(Pos.CENTER);
 
         int nbChemin = courtChemin.size() -2;

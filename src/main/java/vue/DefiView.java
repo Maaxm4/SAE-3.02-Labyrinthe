@@ -17,11 +17,11 @@ import modele.labyrinthe.Difficulte;
 
 public class DefiView {
 
-    private ProgressionController controller;
+    private ProgressionController progcontroller;
     private Joueur joueur;
 
     public DefiView(ProgressionController controller, Joueur joueur) {
-        this.controller = controller;
+        this.progcontroller = controller;
         this.joueur = joueur;
     }
 
@@ -37,7 +37,7 @@ public class DefiView {
                         "-fx-padding: 10 20 10 20;"
         );
         retour.setOnAction(e -> {
-            new ProgressionView(controller,joueur).affiherProg(stage);
+            new ProgressionView(progcontroller,joueur).affiherProg(stage);
         });
 
         VBox vb = new VBox(20);
@@ -49,7 +49,7 @@ public class DefiView {
 
         // Pour chaque difficulté, créer un bouton
         for (Difficulte diff : Difficulte.values()) {
-            boolean termine = controller.getValidationDefi(numEtape - 1, diff);
+            boolean termine = progcontroller.getValidationDefi(numEtape - 1, diff);
             Button btnDefi = new Button(diff.toString() + (termine ? " ✅" : ""));
             btnDefi.setStyle("-fx-font-size: 18px; -fx-min-width: 200px; -fx-min-height: 50px;");
             if (termine) btnDefi.setStyle(btnDefi.getStyle() + "-fx-background-color: green; -fx-text-fill: white;");
@@ -58,7 +58,7 @@ public class DefiView {
             // Action sur clic : lancer labyrinthe avec paramètres de l'étape et difficulté
             btnDefi.setOnAction(e -> {
                 System.out.println("Lancement du labyrinthe : étape " + numEtape + ", difficulté " + diff);
-                new LabyrintheView(joueur, numEtape, diff).afficherLaby(stage);
+                new LabyrintheView(joueur, numEtape, diff,progcontroller).afficherLaby(stage);
             });
 
             vb.getChildren().add(btnDefi);

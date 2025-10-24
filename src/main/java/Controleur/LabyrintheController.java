@@ -33,20 +33,18 @@ public class LabyrintheController {
 
 
     public GridPane creerMiniGrille(Rectangle[][] miniCell, int vision) {
-        if (prog.getIntEtapeActuelle() == 3) {
-            GridPane miniGrid = new GridPane();
-            for (int i = 0; i < vision; i++) {
-                for (int j = 0; j < vision; j++) {
-                    Rectangle r = new Rectangle(20, 20);
-                    r.setStroke(Color.GRAY);
-                    r.setFill(Color.DARKGRAY);
-                    miniGrid.add(r, i, j);
-                    miniCell[i][j] = r;
-                }
+        GridPane miniGrid = new GridPane();
+        for (int i = 0; i < vision; i++) {
+            for (int j = 0; j < vision; j++) {
+                Rectangle r = new Rectangle(20, 20);
+                r.setStroke(Color.GRAY);
+                r.setFill(Color.DARKGRAY);
+                miniGrid.add(r, i, j);
+                miniCell[i][j] = r;
+                miniGrid.add(r, i, j);
             }
-            return miniGrid;
         }
-        return null;
+        return miniGrid;
     }
 
 
