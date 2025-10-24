@@ -22,20 +22,36 @@ public class TestPartieProgression {
 
     @BeforeEach
     void setUp() {
-        // 🔹 Création d’un labyrinthe 5x5
         laby = new Labyrinthe(5, 5, null);
         laby.setCoordEntree(0, 0);
         laby.setCoordSortie(4, 4);
 
-        // 🔹 Création d’un joueur simple
-//        joueur = new Joueur("T");
+        joueur= new Joueur("TheSky59", "mdp");
 
-        // 🔹 Création d’une progression et difficulté factices
         progression = new Progression();
         difficulte = Difficulte.FACILE;
 
-        // 🔹 Création de la partie
         partie = new PartieProgression(laby, joueur);
+    }
+
+    @Test
+    void testConstructeurEtGetters() {
+        assertNotNull(partie.getLabyrinthe());
+        assertNotNull(partie.getJoueur());
+        assertEquals(joueur, partie.getJoueur());
+    }
+
+
+    @Test
+    void testTerminerPartieQuandJoueurALaSortie() {
+        // 🔹 Place le joueur sur la sortie
+        int[] sortie = laby.getCoordSortie();
+        laby.setCoordJoueur(sortie[0], sortie[1]);
+
+        boolean resultat = partie.terminerPartie(laby, progression, difficulte);
+
+        assertTrue(resultat);
+        assertTrue(laby.isMouvementBloque());
     }
 
 }

@@ -104,4 +104,7 @@ public class Labyrinthe extends Observable {
         this.mouvementBloque = true;
     }
 
+    public boolean isMouvementBloque() {
+        return this.mouvementBloque;
+    }
 }
