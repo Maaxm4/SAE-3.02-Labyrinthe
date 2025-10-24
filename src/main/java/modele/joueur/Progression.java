@@ -65,6 +65,15 @@ public class Progression implements Serializable {
         return this.etapes.get(this.etapeActuelle);
     }
 
+     /**
+     * Retourne le nombre total d'étapes.
+     *
+     * @return le nombre d'étapes.
+     */
+    public int getNombreEtapes() {
+        return etapes.size();
+    }
+
     /**
      * Retourne la liste des étapes du jeu.
      *
@@ -218,5 +227,30 @@ public class Progression implements Serializable {
         }
 
         return resultat;
+    }
+
+     /**
+     * Vérifie si une étape donnée est accessible au joueur.
+     * 
+     * Une étape est considérée accessible si :
+     *  - c'est la première étape
+     *                OU
+     *  - l'étape précédente est entièrement validée (FACILE + NORMAL + DIFFICILE).
+     *
+     * @param numeroEtape Numéro de l'étape (commence à 1).
+     * @return true si l'étape peut être jouée, false sinon.
+     */
+    public boolean estEtapeDisponible(int numeroEtape) {
+        if (numeroEtape <= 1) return true; // première étape toujours dispo
+
+        int prevIndex = numeroEtape - 2;
+        Map<Difficulte, Boolean> validationPrecedente = validation.get(prevIndex);
+        if (validationPrecedente == null) return false;
+
+        boolean toutValide = validationPrecedente.get(Difficulte.FACILE)
+                && validationPrecedente.get(Difficulte.NORMAL)
+                && validationPrecedente.get(Difficulte.DIFFICILE);
+
+        return toutValide;
     }
 }

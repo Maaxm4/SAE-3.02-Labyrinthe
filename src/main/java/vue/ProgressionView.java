@@ -56,7 +56,15 @@ public class ProgressionView {
             }
         }
 
-
+        
+    for (int i = 0; i < joueur.getProgression().getNombreEtapes(); i++) {
+        boolean dispo = joueur.getProgression().estEtapeDisponible(i + 1);
+        if (!dispo) {
+            boutons[i].setDisable(true); // bouton grisé
+            boutons[i].setOpacity(0.5);
+        }
+    }
+    
 
         etape1.setOnAction(e->{
             new DefiView(controller, joueur ).afficher(stage,1);

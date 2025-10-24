@@ -39,7 +39,6 @@ public class LabyrintheController {
                 Rectangle r = new Rectangle(20, 20);
                 r.setStroke(Color.GRAY);
                 r.setFill(Color.DARKGRAY);
-                miniGrid.add(r, i, j);
                 miniCell[i][j] = r;
                 miniGrid.add(r, i, j);
             }
