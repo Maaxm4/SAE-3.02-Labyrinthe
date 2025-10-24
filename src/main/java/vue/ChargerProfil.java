@@ -67,6 +67,7 @@ public class ChargerProfil extends Application {
             Object[] resultat = controller.chargerProfil(nom, mdp);
             if (resultat != null) {
                 System.out.println("Profil chargé avec succès !");
+                new ProgressionView().affiherProg(stage);
             } else {
                 System.out.println("Échec : nom ou mot de passe incorrect.");
             }

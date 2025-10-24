@@ -86,8 +86,6 @@ public class LabyrintheLibreView implements Observateur { //extends Application
                     rect.setFill(Color.GREEN); // entrée
                 } else if (marqSortie) {
                     rect.setFill(Color.RED);// sortie
-                }else if(marqChemin){
-                    rect.setFill(Color.LIGHTBLUE);
                 } else {
                     rect.setFill(c.estMur() ? Color.BLACK : Color.WHITE);
                 }
