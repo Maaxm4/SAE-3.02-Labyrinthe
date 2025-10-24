@@ -1,38 +1,43 @@
 package test.TestJoueur;
 import modele.joueur.Joueur;
 import modele.joueur.Progression;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class JoueurTest {
 
-    private String nom;
+    private Joueur joueur;
     private Progression progression;
 
-    public void setup(){
-        nom = "Antoine";
-        Progression progression = new Progression();
+    @BeforeEach
+    void setUp(){
+        progression=new Progression();
+        joueur = new Joueur("Maxou", progression, 100, "mdp");
     }
 
-//    @Test
-//    public void testConstructeurValeurValide(){
-//        Joueur joueur = new Joueur(nom);
-//        assertEquals(nom, joueur.getNom(), "Le nom doit correspondre à la valeur fournie");
-//        assertEquals(progression, joueur.getProgression(), "La progression doit correspondre à la valeur fournie");
-//    }
-//
-//    @Test
-//    void testGetNom() {
-//        Joueur joueur = new Joueur(nom);
-//        String nomResultat = joueur.getNom();
-//        assertEquals(nom, nomResultat, "getNom() doit retourner le nom correct");
-//    }
-//
-//    @Test
-//    void testGetProgression() {
-//        Joueur joueur = new Joueur(nom);
-//        Progression progressionResultat = joueur.getProgression();
-//        assertEquals(progression, progressionResultat, "getProgression() doit retourner la progression correcte");
-//    }
+    @Test
+    void testGetters(){
+        assertEquals("Maxou", joueur.getNom());
+        assertEquals(progression, joueur.getProgression());
+        assertEquals(100, joueur.getScore());
+        assertEquals("mdp", joueur.getMotDePasse());
+    }
+
+    @Test
+    void testAjouterScore(){
+        joueur.ajouterScore(50);
+        assertEquals(150, joueur.getScore());
+    }
+
+    @Test
+    void testEquals(){
+        Joueur j2 = new Joueur("Antoine", new Progression(), 0, "pwd");
+        assertFalse(joueur.equals(j2));
+        Joueur j3 = new Joueur("Maxou", new Progression(), 0, "123");
+        assertTrue(joueur.equals(j3));
+        assertFalse(joueur.equals(null));
+        assertFalse(joueur.equals("pasJoueur"));
+    }
 }

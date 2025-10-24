@@ -4,33 +4,30 @@ import modele.joueur.Defi;
 import modele.labyrinthe.Difficulte;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.BeforeEach;
+
 
 class DefiTest {
 
+    private Defi defi;
+    @BeforeEach
+    void setUp(){
+        defi = new Defi(10,15,Difficulte.FACILE);
+    }
     @Test
     void testConstructeurEtGetters() {
-
-        Difficulte difficulte = Difficulte.FACILE; 
-        Defi defi = new Defi(10, 15, difficulte);
-
-        assertEquals(10, defi.getLargeur(), "La largeur doit être 10");
-        assertEquals(15, defi.getHauteur(), "La hauteur doit être 15");
-        assertEquals(difficulte, defi.getDifficulte(), "La difficulté doit correspondre à celle passée au constructeur");
-        assertFalse(defi.isTermine(), "Le défi ne doit pas être terminé par défaut");
+        assertEquals(10, defi.getLargeur());
+        assertEquals(15, defi.getHauteur());
+        assertEquals(Difficulte.FACILE, defi.getDifficulte());
+        assertFalse(defi.isTermine());
     }
 
-//    @Test
-//    void testDefiTermine() {
-//        Difficulte difficulte = Difficulte.FACILE;
-//        Defi defi = new Defi(5, 5, difficulte);
-//
-//        assertFalse(defi.isTermine(), "Le défi ne doit pas être terminé avant appel de defiTermine");
-//
-//
-//        boolean resultat = defi.defiTermine();
-//        assertTrue(resultat, "defiTermine doit retourner true");
-//        assertTrue(defi.isTermine(), "Le défi doit être marqué comme terminé après appel de defiTermine");
-//    }
+    @Test
+    void testDefiTermine() {
+        assertFalse(defi.isTermine());
+        defi.defiTermine();
+        assertTrue(defi.isTermine());
+    }
 
     @Test
     void testConstructeurValeursLimites() {

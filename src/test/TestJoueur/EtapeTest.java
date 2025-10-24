@@ -3,51 +3,38 @@ package test.TestJoueur;
 import modele.joueur.Defi;
 import modele.joueur.Etape;
 import modele.labyrinthe.Difficulte;
+import org.apache.commons.lang3.builder.Diff;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class EtapeTest {
 
-//    private Defi[] defis;
+    private Etape etape;
 
-//    @BeforeEach
-//    void setUp() {
-//        defis = new Defi[] {
-//                new Defi(10, 10, Difficulte.FACILE),
-//                new Defi(15, 15, Difficulte.NORMAL),
-//                new Defi(20, 20, Difficulte.DIFFICILE)
-//        };
-//    }
+    @BeforeEach
+    void setUp() {
+        etape = new Etape(10,15);
+    }
 
-//    @Test
-//    void testConstructeurParametre() {
-//        Etape etape = new Etape(defis);
-//        Defi[] resultat = etape.getDefis();
-//
-//        assertNotNull(resultat, "Le tableau defis ne doit pas être null");
-//        assertEquals(defis.length, resultat.length, "La taille du tableau defis doit correspondre");
-//        assertArrayEquals(defis, resultat, "Le tableau defis doit contenir les mêmes éléments");
-//    }
-//
-//    @Test
-//    void testConstructeurParametreNull() {
-//        Etape etape = new Etape(null);
-//        Defi[] resultat = etape.getDefis();
-//
-//        assertNull(resultat, "Le tableau defis doit être null lorsque construit avec null");
-//    }
-//
-//    @Test
-//    void testConstructeurDefaut() {
-//
-//        Etape etape = new Etape();
-//        Defi[] resultat = etape.getDefis();
-//
-//        assertNotNull(resultat, "Le tableau defis ne doit pas être null");
-//        assertEquals(3, resultat.length, "Le tableau defis doit avoir une taille de 3");
-//        for (Defi defi : resultat) {
-//            assertNull(defi, "Chaque élément du tableau defis doit être null");
-//        }
-//    }
+    @Test
+    void testGetters(){
+        assertEquals(10, etape.getLargeur());
+        assertEquals(15, etape.getHauteur());
+
+        Defi[] defis = etape.getDefis();
+        assertNotNull(defis);
+        assertEquals(3, defis.length);
+        assertEquals(Difficulte.FACILE, defis[0].getDifficulte());
+        assertEquals(Difficulte.NORMAL, defis[1].getDifficulte());
+        assertEquals(Difficulte.DIFFICILE, defis[2].getDifficulte());
+    }
+
+    @Test
+    void testEtapeTerminee(){
+        assertFalse(etape.isEtapeTerminee());
+        etape.getDefi(Difficulte.NORMAL).defiTermine();
+        assertTrue(etape.isEtapeTerminee());
+    }
+
 }

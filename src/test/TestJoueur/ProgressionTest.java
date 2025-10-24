@@ -2,6 +2,7 @@ package test.TestJoueur;
 
 import modele.joueur.Etape;
 import modele.joueur.Progression;
+import modele.labyrinthe.Difficulte;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -16,7 +17,7 @@ class ProgressionTest {
     private Etape etape;
 
     void setUp() {
-//        etape = new Etape();
+        etape = new Etape(10,10);
         etapes = new ArrayList<>();
         etapes.add(etape);
         etapeActuelle = 0;
@@ -34,29 +35,43 @@ class ProgressionTest {
         Progression progression = new Progression();
         assertNotNull(progression.getEtapes(), "La liste d'étapes ne doit pas être null");
         assertTrue(progression.getEtapes().isEmpty(), "La liste d'étapes doit être vide");
-        assertEquals(0, progression.getEtapes().size(), "La taille de la liste d'étapes doit être 0");
+        assertEquals(3, progression.getEtapes().size(), "La taille de la liste d'étapes doit être 0");
+        assertEquals(1, progression.getIntEtapeActuelle());
     }
 
     @Test
     void testGetEtapeActuelle() {
         Progression progression = new Progression(etapes, etapeActuelle);
-        Etape resultat = progression.getEtapeActuelle();
-        assertEquals(etape, resultat, "getEtapeActuelle() doit retourner l'étape à l'index etapeActuelle");
+        assertEquals(etape, progression.getEtapeActuelle(), "getEtapeActuelle() doit retourner l'étape à l'index etapeActuelle");
     }
 
     @Test
     void testGetEtapes() {
         Progression progression = new Progression(etapes, etapeActuelle);
-        List<Etape> resultat = progression.getEtapes();
-        assertEquals(etapes, resultat, "getEtapes() doit retourner la liste d'étapes correcte");
+        assertEquals(etapes, progression.getEtapes(), "getEtapes() doit retourner la liste d'étapes correcte");
     }
 
     @Test
+    void testAddEtape(){
+        Progression progression = new Progression(etapes, etapeActuelle);
+        assertEquals(etapes, progression.getEtapes());
+    }
+
+    @Test
+    void testValiderDefi(){
+        Progression progression = new Progression();
+        int i=progression.getIntEtapeActuelle();
+        assertTrue(progression.getValidation().get(i).get(Difficulte.FACILE));
+        assertTrue(progression.getEtapeActuelle().getDefi(Difficulte.FACILE).isTermine());
+    }
+    @Test
     void testAvancerEtape() {
         Progression progression = new Progression(etapes, etapeActuelle);
-        progression.avancerEtape();
-        assertEquals(1, progression.getEtapes().size(), "La taille de la liste d'étapes ne doit pas changer");
-        assertEquals(etape, progression.getEtapeActuelle(), "L'étape actuelle doit correspondre à l'index incrémenté");
+        int etapeAnterieure = progression.getIntEtapeActuelle();
+
+        assertFalse(progression.avancerEtape());
+        assertEquals(etapeAnterieure, progression.getEtapeActuelle());
+
     }
 
 //    @Test
