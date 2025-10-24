@@ -60,7 +60,7 @@ public class HomeView extends Application {
         gradientRegion.prefHeightProperty().bind(stage.heightProperty());
 
         // Image devant le dégradé
-        Image image = new Image(getClass().getResourceAsStream("/images/Labyfelemwane.png"));
+        Image image = new Image(getClass().getResourceAsStream("/images/Labyfelemwane.PNG"));
         ImageView imageView = new ImageView(image);
         imageView.setPreserveRatio(true);
         imageView.fitWidthProperty().bind(stage.widthProperty());
