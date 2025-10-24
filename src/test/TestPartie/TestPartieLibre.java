@@ -1,21 +1,27 @@
 package test.TestPartie;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import modele.labyrinthe.GenererLabyrinthe;
 import modele.labyrinthe.Labyrinthe;
 import modele.partie.PartieLibre;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 public class TestPartieLibre {
+
+    private Labyrinthe laby;
+    private PartieLibre partie;
+
+    @BeforeEach
+    public void setUp(){
+        laby=new Labyrinthe(10,10, null);
+        partie=new PartieLibre(laby);
+    }
+
     @Test
     void testDemarrerPartie() {
-        Labyrinthe labyrinthe = new Labyrinthe(10, 10, null);
-        PartieLibre partie = new PartieLibre(labyrinthe);
-
         assertNotNull(partie.getLabyrinthe(), "Le labyrinthe ne doit pas être null après la construction");
 
         Labyrinthe nouveauLabyrinthe = GenererLabyrinthe.generer(20, 20, 0.3);
@@ -26,9 +32,8 @@ public class TestPartieLibre {
 
     @Test
     void testTerminerPartie() {
-        Labyrinthe labyrinthe = new Labyrinthe(10, 10, null);
-        PartieLibre partie = new PartieLibre(labyrinthe);
-//        assertDoesNotThrow(() -> partie.terminerPartie(), "terminerPartie ne doit pas lever d'exception");
-        assertEquals(labyrinthe, partie.getLabyrinthe(), "terminerPartie ne doit pas modifier le labyrinthe de l'instance");
+        assertDoesNotThrow(() -> partie.terminerPartie(laby), "terminerPartie ne doit pas lever d'exception");
+        assertEquals(laby, partie.getLabyrinthe(), "terminerPartie ne doit pas modifier le labyrinthe de l'instance");
     }
+
 }

@@ -1,55 +1,42 @@
 package test.TestPartie;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import javax.naming.PartialResultException;
-
-import org.junit.jupiter.api.Test;
-
-import modele.joueur.Joueur;
+import modele.labyrinthe.Difficulte;
 import modele.labyrinthe.Labyrinthe;
 import modele.partie.PartieProgression;
+import modele.joueur.Joueur;
+import modele.joueur.Progression;
+import modele.joueur.Etape;
+import modele.joueur.Defi;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class TestPartieProgression {
-//    @Test
-//    void testDemarrerPartie() {
-//        Labyrinthe labyrinthe = new Labyrinthe(10, 10, null);
-//        Joueur joueur = new Joueur("Antoine");
-//        PartieProgression partie = new PartieProgression(labyrinthe, joueur);
-//
-//        assertEquals(labyrinthe, partie.getLabyrinthe(), "Le labyrinthe doit correspondre à celui passé au constructeur");
-//        assertEquals(joueur, partie.getJoueur(), "Le joueur doit correspondre à celui passé au constructeur");
-////        assertDoesNotThrow(() -> partie.demarrerPartie(), "demarrerPartie ne doit pas lever d'exception");
-//        assertEquals(labyrinthe, partie.getLabyrinthe(), "demarrerPartie ne doit pas modifier le labyrinthe");
-//        assertEquals(joueur, partie.getJoueur(), "demarrerPartie ne doit pas modifier le joueur");
-//    }
+    private Labyrinthe laby;
+    private Joueur joueur;
+    private PartieProgression partie;
+    private Progression progression;
+    private Difficulte difficulte;
 
-//    @Test
-//    void testSauvegarderProgression() {
-//        Labyrinthe labyrinthe = new Labyrinthe(10, 10, null);
-//        Joueur joueur = new Joueur("Antoine");
-//        PartieProgression partie = new PartieProgression(labyrinthe, joueur);
-//
-//        assertEquals(labyrinthe, partie.getLabyrinthe(), "Le labyrinthe doit correspondre à celui passé au constructeur");
-//        assertEquals(joueur, partie.getJoueur(), "Le joueur doit correspondre à celui passé au constructeur");
-////        assertDoesNotThrow(() -> partie.sauvegarderProgression(), "sauvegarderProgression ne doit pas lever d'exception");
-//        assertEquals(labyrinthe, partie.getLabyrinthe(), "sauvegarderProgression ne doit pas modifier le labyrinthe");
-//        assertEquals(joueur, partie.getJoueur(), "sauvegarderProgression ne doit pas modifier le joueur");
-//    }
+    @BeforeEach
+    void setUp() {
+        // 🔹 Création d’un labyrinthe 5x5
+        laby = new Labyrinthe(5, 5, null);
+        laby.setCoordEntree(0, 0);
+        laby.setCoordSortie(4, 4);
 
-//    @Test
-//    void testTerminerPartie() {
-//        Labyrinthe labyrinthe = new Labyrinthe(10, 10, null);
-//        Joueur joueur = new Joueur("Antoine");
-//        PartieProgression partie = new PartieProgression(labyrinthe, joueur);
-//
-//        assertEquals(labyrinthe, partie.getLabyrinthe(), "Le labyrinthe doit correspondre à celui passé au constructeur");
-//        assertEquals(joueur, partie.getJoueur(), "Le joueur doit correspondre à celui passé au constructeur");
-//
-//        assertDoesNotThrow(() -> partie.terminerPartie(), "terminerPartie ne doit pas lever d'exception");
-//
-//        assertEquals(labyrinthe, partie.getLabyrinthe(), "terminerPartie ne doit pas modifier le labyrinthe");
-//        assertEquals(joueur, partie.getJoueur(), "terminerPartie ne doit pas modifier le joueur");
-//    }
+        // 🔹 Création d’un joueur simple
+//        joueur = new Joueur("T");
+
+        // 🔹 Création d’une progression et difficulté factices
+        progression = new Progression();
+        difficulte = Difficulte.FACILE;
+
+        // 🔹 Création de la partie
+        partie = new PartieProgression(laby, joueur);
+    }
+
 }
+

@@ -209,4 +209,39 @@ public class Sauvegarde {
         listeJoueurs.add(joueur);
         sauvegardeSer(listeJoueurs);
     }
+
+    public static void main(String[] args) {
+        Joueur victor = new Joueur("Victor", "mdp123");
+        victor.ajouterScore(500);
+
+        Progression progression = victor.getProgression();
+
+        for (Difficulte d : Difficulte.values()) {
+            progression.validerDefi(0, d);
+        }
+
+        Sauvegarde.majJoueurSer(victor);
+
+        List<Joueur> joueurs = Sauvegarde.chargerSer();
+        System.out.println("✅ Joueurs enregistrés :");
+        for (Joueur j : joueurs) {
+            System.out.println(" - " + j.getNom() + " (score: " + j.getScore() + ")");
+            afficherProgression(j);
+        }
+    }
+
+    private static void afficherProgression(Joueur joueur) {
+        Progression prog = joueur.getProgression();
+        List<Etape> etapes = prog.getEtapes();
+        for (int i = 0; i < etapes.size(); i++) {
+            Etape e = etapes.get(i);
+            System.out.print("   Étape " + (i + 1) + " : ");
+            for (Difficulte d : Difficulte.values()) {
+                Defi defi = e.getDefi(d);
+                System.out.print(d + "=" + (defi.isTermine() ? "✔" : "✖") + " ");
+            }
+            System.out.println();
+        }
+    }
+
 }
