@@ -72,7 +72,7 @@ public class ChargerProfil extends Application {
             if (joueur != null) {
                 // La progression est déjà correcte, les booléens sont exacts
                 ProgressionController progController = new ProgressionController(joueur.getProgression());
-                new ProgressionView(progController).affiherProg(stage);
+                new ProgressionView(progController,joueur).affiherProg(stage);
             } else {
                 System.out.println("Nom ou mot de passe incorrect.");
             }

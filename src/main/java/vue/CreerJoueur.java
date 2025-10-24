@@ -67,7 +67,7 @@ public class CreerJoueur extends Application {
             Joueur j = new Joueur(nom,mdp);
             Sauvegarde.majJoueurSer(j);
             ProgressionController progController = new ProgressionController(j.getProgression());
-            new ProgressionView(progController).affiherProg(stage);
+            new ProgressionView(progController,j).affiherProg(stage);
         });
 
         annuler.setOnAction(e ->{

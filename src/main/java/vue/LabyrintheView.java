@@ -1,10 +1,12 @@
 package vue;
 
 import Controleur.LabyrintheController;
-import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.CycleMethod;
@@ -14,13 +16,11 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import modele.joueur.Joueur;
 import modele.labyrinthe.*;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.application.Platform;
 import modele.partie.PartieProgression;
+
 import java.util.List;
 
-public class LabyrintheView extends Application implements Observateur{
+public class LabyrintheView implements Observateur{
     private Labyrinthe laby;
     private LabyrintheController controller;
     private int ancienX, ancienY;
@@ -33,19 +33,52 @@ public class LabyrintheView extends Application implements Observateur{
     private PartieProgression partie;
     private final int VISION = 8;
     private Rectangle[][] miniCell = new Rectangle[VISION][VISION];
-    public LabyrintheView(Joueur joueur){
+    private int numEtape;
+    private Difficulte diff;
+
+    private Controleur.ProgressionController progController;
+
+    public LabyrintheView(Joueur joueur, int numEtape, Difficulte diff){
         this.joueur = joueur;
+        this.numEtape = numEtape;
+        this.diff = diff;
     }
-    @Override
-    public void start(Stage stage) {
+    public void afficherLaby(Stage stage) {
         //Crée un labyrinthe
         int largeur = 30;
         int hauteur = 30;
         this.laby = GenererLabyrinthe.generer(largeur,hauteur,0.45);
+
+        if(numEtape==1){
+            this.laby = GenererLabyrinthe.generer(largeur,hauteur,diff.getPourcentage());
+        } else if(numEtape == 2) {
+            if (diff.getPourcentage() == 0.3) {
+                this.laby = GenererLabyrinthe.generer(40, 40, diff.getPourcentage());
+            } else if (diff.getPourcentage() == 0.4) {
+                this.laby = GenererLabyrinthe.generer(50, 50, diff.getPourcentage());
+            } else {
+                this.laby = GenererLabyrinthe.generer(60, 60, diff.getPourcentage());
+            }
+        }
+            else {
+                this.laby = GenererLabyrinthe.generer(10,10,diff.getPourcentage());
+                miniGrid = new GridPane();
+                for (int i = 0; i < VISION; i++) {
+                    for (int j = 0; j < VISION; j++) {
+                        Rectangle r = new Rectangle(20, 20);
+                        r.setStroke(Color.GRAY);
+                        r.setFill(Color.DARKGRAY);
+                        miniGrid.add(r, i, j);
+                        miniCell[i][j] = r;
+                    }
+                }
+            }
+
         this.laby.ajouterObservateur(this);
         this.controller = new LabyrintheController(laby);
         this.cell = new Rectangle[largeur][hauteur];
         this.partie = new PartieProgression(laby,joueur);
+
 
         int[] entree = laby.getCoordEntree();
         int ex = entree[0];
@@ -62,16 +95,6 @@ public class LabyrintheView extends Application implements Observateur{
 
         GridPane grid = new GridPane();
 
-        miniGrid = new GridPane();
-        for (int i = 0; i < VISION; i++) {
-            for (int j = 0; j < VISION; j++) {
-                Rectangle r = new Rectangle(20, 20);
-                r.setStroke(Color.GRAY);
-                r.setFill(Color.DARKGRAY);
-                miniGrid.add(r, i, j);
-                miniCell[i][j] = r;
-            }
-        }
 
         Parcours parcours = new Parcours(this.laby);
         List<Case> courtChemin = parcours.plusCourtChemin();
@@ -102,6 +125,21 @@ public class LabyrintheView extends Application implements Observateur{
                 cell[x][y] = rect;
             }
         }
+
+        // Bouton Retour
+        Button retour = new Button("Retour");
+        retour.setStyle(
+                "-fx-background-color: #3498db;" +
+                        "-fx-text-fill: white;" +
+                        "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-background-radius: 10;" +
+                        "-fx-padding: 10 20 10 20;"
+        );
+        retour.setOnAction(e -> {
+            new DefiView(progController,joueur).afficher(stage, numEtape);
+        });
+
 
         //Boutons directions
         Button haut = new Button("\u2191");
@@ -141,6 +179,11 @@ public class LabyrintheView extends Application implements Observateur{
         panneauGauche.setPadding(new Insets(10));
         panneauGauche.setAlignment(Pos.CENTER);
 
+        if (miniGrid == null) {
+            miniGrid = new GridPane(); // grille vide
+        }
+
+
         HBox affichage = new HBox(30, grid, miniGrid);
         affichage.setAlignment(Pos.CENTER);
 
@@ -165,6 +208,10 @@ public class LabyrintheView extends Application implements Observateur{
         bp.setLeft(panneauGauche);
         bp.setCenter(affichage);
         bp.setBottom(mouvement);
+        bp.setTop(retour);
+        BorderPane.setAlignment(retour, Pos.CENTER);
+        BorderPane.setMargin(retour, new Insets(10));
+
         bp.setBackground(Background.EMPTY);
 
         StackPane sp = new StackPane();
@@ -224,5 +271,16 @@ public class LabyrintheView extends Application implements Observateur{
                 Compteur.setText("TEst");
             }
         }
+
+        if (partie.terminerPartie(laby)) {
+            // Valider le défi dans la progression du joueur
+            joueur.getProgression().validerDefi(numEtape - 1, diff);
+
+            // Tu peux sauvegarder la progression si nécessaire
+            // Sauvegarde.majJoueurSer(joueur);
+
+            Compteur.setText("Défi terminé !");
+        }
+
     }
 }
