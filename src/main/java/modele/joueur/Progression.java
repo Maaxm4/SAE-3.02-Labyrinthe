@@ -57,6 +57,9 @@ public class Progression implements Serializable {
         this.addEtape(new Etape(10, 10));
         this.addEtape(new Etape(20, 20));
         this.addEtape(new Etape(40, 40));
+        this.addEtape(new Etape(9,12));
+        this.addEtape(new Etape(35, 35));
+        this.addEtape(new Etape(40, 40));
     }
 
     /**

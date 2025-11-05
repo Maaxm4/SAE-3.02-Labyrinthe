@@ -109,7 +109,7 @@ public class Sauvegarde {
             String line;
             while ((line = reader.readLine()) != null) {
                 String[] parts = line.split(";");
-                if (parts.length < 3) {
+                if (parts.length < 6) {
                     System.err.println("Format de fichier CSV invalide pour une ligne.");
                     continue;
                 }
@@ -142,8 +142,8 @@ public class Sauvegarde {
 
                     Progression progression = new Progression(etapes, 1, validation);   
 
-                    if (parts.length > 3) {
-                        String[] etapeParts = parts[3].split(",");
+                    if (parts.length > 6) {
+                        String[] etapeParts = parts[6].split(",");
                         for (String etapePart : etapeParts) {
                             String[] keyValue = etapePart.split(":");
                             if (keyValue.length != 2) {
@@ -154,7 +154,7 @@ public class Sauvegarde {
 
                             if (key.startsWith("etape ")) {
                                 String[] keyParts = key.split(" ");
-                                if (keyParts.length != 3) {
+                                if (keyParts.length != 6) {
                                     continue;
                                 }
                                 int etapeNum = Integer.parseInt(keyParts[1]) - 1;
