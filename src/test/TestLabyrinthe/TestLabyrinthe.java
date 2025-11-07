@@ -24,7 +24,7 @@ public class TestLabyrinthe {
         largeur = 5;
         hauteur = 5;
         pourcentageMurs = 0.5;
-        laby = GenererLabyrinthe.generer(largeur, hauteur, pourcentageMurs);
+        laby = GenererLabyrinthe.genererAlea(largeur, hauteur, pourcentageMurs);
     }
 
     @Test

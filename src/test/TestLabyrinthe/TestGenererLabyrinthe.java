@@ -19,7 +19,7 @@ public class TestGenererLabyrinthe {
         largeur=5;
         hauteur=5;
         pourcentage=0.5;
-        laby= GenererLabyrinthe.generer(largeur,hauteur,pourcentage);
+        laby= GenererLabyrinthe.genererAlea(largeur,hauteur,pourcentage);
     }
 
     @Test

@@ -24,7 +24,7 @@ public class TestPartieLibre {
     void testDemarrerPartie() {
         assertNotNull(partie.getLabyrinthe(), "Le labyrinthe ne doit pas être null après la construction");
 
-        Labyrinthe nouveauLabyrinthe = GenererLabyrinthe.generer(20, 20, 0.3);
+        Labyrinthe nouveauLabyrinthe = GenererLabyrinthe.genererAlea(20, 20, 0.3);
         assertNotNull(nouveauLabyrinthe, "Le labyrinthe généré par GenererLabyrinthe ne doit pas être null");
         assertEquals(20, nouveauLabyrinthe.getGrille().length, "La largeur du labyrinthe généré doit être 20");
         assertEquals(20, nouveauLabyrinthe.getGrille()[0].length, "La hauteur du labyrinthe généré doit être 20");
