@@ -67,11 +67,9 @@ public class GenererLabyrinthe {
         //Algo vu en tp (adapté)
         Set<Case> visite = new HashSet<>();
         Stack<Case> pile = new Stack<>();
-        List<Case> listeCaseVisitees = new ArrayList<>();
         Random rand = new Random();
 
         visite.add(entree);
-        listeCaseVisitees.add(entree);
         pile.push(entree);
 
         while(!pile.isEmpty()) {
@@ -92,31 +90,37 @@ public class GenererLabyrinthe {
 
             if (!voisinsNonVisites.isEmpty()) {
                 Case voisin = voisinsNonVisites.get(rand.nextInt(voisinsNonVisites.size()));
-                if (rand.nextDouble() > pourcentageMurs) {
+                int mx = (courant.getCoordonnees()[0] + voisin.getCoordonnees()[0])/2;
+                int my = (courant.getCoordonnees()[1] + voisin.getCoordonnees()[1])/2;
+
+                if (rand.nextDouble() < pourcentageMurs) {
+                    laby.getCase(mx, my).setMur(false);
                     voisin.setMur(false);
-                    visite.add(voisin);
-                    listeCaseVisitees.add(voisin);
-                    pile.push(voisin);
                 }
+                visite.add(voisin);
+                pile.push(voisin);
             } else {
                 pile.pop();
             }
         }
 
-            List<Case> bordures = new ArrayList<>(); // pour récup murs aux extremités
-            for(Case c : listeCaseVisitees){
-                int x = c.getCoordonnees()[0];
-                int y = c.getCoordonnees()[1];
-                if(x==0 || x == largeur-1 || y==hauteur-1){
-                    bordures.add(c);
-                }
+        List<Case> bordures = new ArrayList<>(); // pour récup murs aux extremités
+        for (int y = 1; y < hauteur; y++) {
+            if (y != laby.getCoordEntree()[1]) { //pr pas prendre l'entrée
+                bordures.add(laby.getCase(0, y)); // bord gauche
+                bordures.add(laby.getCase(largeur - 1, y)); // bord droit
             }
-            Case sortie=bordures.get(rand.nextInt(bordures.size()));
-            sortie.setMur(false);
+        }
+        for (int x = 1; x < largeur-1; x++) {
+            bordures.add(laby.getCase(x, hauteur - 1)); // en bas
+        }
 
-            int[] cooSortie = sortie.getCoordonnees();
-            laby.setCoordSortie(cooSortie[0], cooSortie[1]);
+        Case sortie=bordures.get(rand.nextInt(bordures.size()));
+        sortie.setMur(false);
 
-            return laby;
+        int[] cooSortie = sortie.getCoordonnees();
+        laby.setCoordSortie(cooSortie[0], cooSortie[1]);
+
+        return laby;
     }
 }

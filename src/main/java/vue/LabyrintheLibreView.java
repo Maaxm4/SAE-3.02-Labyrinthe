@@ -46,7 +46,7 @@ public class LabyrintheLibreView implements Observateur { //extends Application
     public void afficher(Stage stage) {
 
         //Crée un labyrinthe
-        this.laby = GenererLabyrinthe.generer(largeur, hauteur, pourcentageMurs);
+        this.laby = GenererLabyrinthe.genererParfait(largeur, hauteur, pourcentageMurs);
         this.laby.ajouterObservateur(this);
         this.controller = new LabyrintheController(laby);
         this.cell = new Rectangle[largeur][hauteur];

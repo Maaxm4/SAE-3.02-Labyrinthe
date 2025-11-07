@@ -51,17 +51,17 @@ public class LabyrintheView implements Observateur{
     public void afficherLaby(Stage stage) {
         //Crée un labyrinthe
         if(numEtape==1){
-            this.laby = GenererLabyrinthe.generer(30,30,diff.getPourcentage());
+            this.laby = GenererLabyrinthe.genererAlea(30,30,diff.getPourcentage());
             this.controller = new LabyrintheController(laby);
         } else {
             if (diff.getPourcentage() == 0.3) {
-                this.laby = GenererLabyrinthe.generer(40, 40, diff.getPourcentage());
+                this.laby = GenererLabyrinthe.genererAlea(40, 40, diff.getPourcentage());
                 this.controller = new LabyrintheController(laby);
             } else if (diff.getPourcentage() == 0.4) {
-                this.laby = GenererLabyrinthe.generer(50, 50, diff.getPourcentage());
+                this.laby = GenererLabyrinthe.genererAlea(50, 50, diff.getPourcentage());
                 this.controller = new LabyrintheController(laby);
             } else {
-                this.laby = GenererLabyrinthe.generer(55, 55, diff.getPourcentage());
+                this.laby = GenererLabyrinthe.genererAlea(55, 55, diff.getPourcentage());
                 this.controller = new LabyrintheController(laby);
             }
         }
