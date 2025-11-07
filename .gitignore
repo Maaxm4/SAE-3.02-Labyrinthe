@@ -89,6 +89,12 @@ nb-configuration.xml
 .DS_Store
 
 ##############################
+## Notre Labyrinthe
+##############################
+data/profil_joueur.ser
+profil_joueur.csv
+
+##############################
 ## Miscellaneous
 ##############################
 *.log
