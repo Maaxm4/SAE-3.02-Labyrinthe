@@ -4,9 +4,7 @@ import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.CycleMethod;
@@ -18,79 +16,96 @@ public class ChoixLibre extends Application {
 
     @Override
     public void start(Stage stage){
+
+        Label labelType = new Label("Type de labyrinthe");
+        labelType.getStyleClass().add("label-section");
+
+        RadioButton parfait = new RadioButton("Parfait");
+        RadioButton aleatoire = new RadioButton("Aléatoire");
+        parfait.getStyleClass().add("label-section");
+        aleatoire.getStyleClass().add("label-section");
+
+        ToggleGroup toggleGroup = new ToggleGroup();
+        parfait.setToggleGroup(toggleGroup);
+        aleatoire.setToggleGroup(toggleGroup);
+        parfait.setSelected(false);
+
+        HBox choixType = new HBox(20, parfait, aleatoire);
+        choixType.setAlignment(Pos.CENTER);
+
         Label labelPourcentageMurs = new Label("Pourcentage de Murs");
+        labelPourcentageMurs.getStyleClass().add("label-section");
+
         Label labelLargeur = new Label("Largeur du labyrinthe");
+        labelLargeur.getStyleClass().add("label-section");
+
         Label labelHauteur = new Label("Hauteur du labyrinthe");
+        labelHauteur.getStyleClass().add("label-section");
+
 
         TextField champPourcentage = new TextField();
+        champPourcentage.getStyleClass().add("text-field");
+
         TextField champLargeur = new TextField();
+        champLargeur.getStyleClass().add("text-field");
+
         TextField champHauteur = new TextField();
+        champHauteur.getStyleClass().add("text-field");
+
+
+        HBox lignePourcentage = new HBox(10, labelPourcentageMurs, champPourcentage);
+        lignePourcentage.setAlignment(Pos.CENTER);
+
+        HBox ligneLargeur = new HBox(10, labelLargeur, champLargeur);
+        ligneLargeur.setAlignment(Pos.CENTER);
+
+        HBox ligneHauteur = new HBox(10, labelHauteur, champHauteur);
+        ligneHauteur.setAlignment(Pos.CENTER);
+
+        VBox contenu = new VBox(20,choixType, ligneHauteur, ligneLargeur, lignePourcentage);
+        contenu.setAlignment(Pos.CENTER);
+
+
+        Button valider = new Button("Valider");
+        valider.getStyleClass().add("button-principal");
 
         Button annuler = new Button("Annuler");
-        annuler.setStyle(
-                "-fx-background-color: #3498db;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 20 10 20;"
-        );
-        Button valider = new Button("Valider");
-        valider.setStyle(
-                "-fx-background-color: #3498db;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 20 10 20;"
-        );
+        annuler.getStyleClass().add("button-principal");
 
-        HBox lignePourcentage = new HBox(10,labelPourcentageMurs,champPourcentage);
-        lignePourcentage.setAlignment(Pos.CENTER);
-        lignePourcentage.setStyle("-fx-padding: 10;");
+        HBox boutons = new HBox(10, valider, annuler);
+        boutons.setAlignment(Pos.CENTER_RIGHT);
+        boutons.setPadding(new Insets(20, 40, 40, 20));
 
-        HBox ligneLargeur = new HBox(10,labelLargeur,champLargeur);
-        ligneLargeur.setAlignment(Pos.CENTER);
-        ligneLargeur.setStyle("-fx-padding: 10;");
-
-        HBox ligneHauteur = new HBox(10,labelHauteur,champHauteur);
-        ligneHauteur.setAlignment(Pos.CENTER);
-        ligneHauteur.setStyle("-fx-padding: 10;");
-
-        VBox contenu = new VBox(ligneHauteur,ligneLargeur,lignePourcentage);
-        contenu.setAlignment(Pos.CENTER);
-        contenu.setStyle("-fx-padding: 20;");
-
-        VBox boutons = new VBox(10,valider,annuler);
-        boutons.setAlignment(Pos.BOTTOM_RIGHT);
-        boutons.setStyle("-fx-padding: 20;");
-
-        valider.setOnAction(e->{
+        valider.setOnAction(e -> {
             int largeur = Integer.parseInt(champLargeur.getText());
             int hauteur = Integer.parseInt(champHauteur.getText());
-            double pourcentage = (Integer.parseInt(champPourcentage.getText()))*0.01;
-            LabyrintheLibreView lbl = new LabyrintheLibreView(largeur,hauteur,pourcentage);
-//            lbl.start(stage);
+            double pourcentage = Integer.parseInt(champPourcentage.getText()) * 0.01;
+
+            boolean labyParfait = parfait.isSelected();
+
+            LabyrintheLibreView lbl = new LabyrintheLibreView(largeur, hauteur, pourcentage,labyParfait);
             lbl.afficher(stage);
         });
 
-        annuler.setOnAction(e ->{
-            new HomeView().start(stage);
-        });
+        annuler.setOnAction(e -> new HomeView().start(stage));
 
         Region region = new Region();
-        region.setBackground(new Background(new BackgroundFill(
-                new LinearGradient(0, 0, 1, 1, true, CycleMethod.NO_CYCLE,
-                        new Stop(0, Color.web("#3498db")),
-                        new Stop(1, Color.web("#f57c00"))),
-                CornerRadii.EMPTY, Insets.EMPTY
-        )));
+        region.setId("background-gradient");
         region.prefWidthProperty().bind(stage.widthProperty());
         region.prefHeightProperty().bind(stage.heightProperty());
 
         BorderPane bp = new BorderPane();
         bp.setCenter(contenu);
         bp.setBottom(boutons);
+        BorderPane.setAlignment(boutons, Pos.BOTTOM_RIGHT);
         bp.setBackground(Background.EMPTY);
 
         StackPane sp = new StackPane();
-        sp.getChildren().addAll(region,bp);
+        sp.getChildren().addAll(region, bp);
 
-        BorderPane.setAlignment(contenu,Pos.CENTER);
+        Scene scene = new Scene(sp, 600, 400);
 
-        Scene scene = new Scene(sp,400,400);
+        scene.getStylesheets().add(getClass().getResource("/vueCss/style.css").toExternalForm());
 
         stage.setScene(scene);
         stage.setTitle("Choix Libre");

@@ -25,23 +25,14 @@ public class ProgressionView {
     }
     public static void affiherProg(Stage stage){
         Label prog = new Label("Votre progression");
-        prog.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-padding : 40");
+        prog.getStyleClass().add("label-section");
+
         Button etape1 = new Button("Etape 1");
         Button etape2 = new Button("Etape 2");
         Button etape3 = new Button("Etape 3");
         Button etape4 = new Button("Etape 4");
         Button etape5 = new Button("Etape 5");
         Button etape6 = new Button("Etape 6");
-
-        Button accueil = new Button("Accueil");
-        accueil.setStyle(
-                "-fx-background-color: #3498db;" +
-                        "-fx-text-fill: white;" +
-                        "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" +
-                        "-fx-background-radius: 10;" +
-                        "-fx-padding: 10 20 10 20;"
-        );
 
         Button[] boutons = {etape1, etape2, etape3, etape4, etape5, etape6};
 
@@ -56,14 +47,13 @@ public class ProgressionView {
             boolean dispo = joueur.getProgression().estEtapeDisponible(i + 1);
 
             if (validee) {
-                b.setStyle("-fx-background-color: green; -fx-text-fill: white; -fx-font-size: 18px;");
-            } else if(!dispo){
-                // Étape non encore accessible → grisée et désactivée
-                b.setStyle("-fx-background-color: red; -fx-text-fill: white; -fx-font-size: 18px;");
+                b.getStyleClass().add("button-vert");
+            } else if (!dispo) {
+                b.getStyleClass().add("button-rouge");
                 b.setDisable(true);
                 b.setOpacity(0.5);
-            }else{
-                b.setStyle("-fx-background-color: red; -fx-text-fill: white; -fx-font-size: 18px;");
+            } else {
+                b.getStyleClass().add("button-rouge");
             }
         }
 
@@ -75,30 +65,16 @@ public class ProgressionView {
     //         boutons[i].setOpacity(0.5);
     //     }
     // }
-    
 
-        etape1.setOnAction(e->{
-            new DefiView(controller, joueur ).afficher(stage,1);
-        });
-        etape2.setOnAction(e->{
-            new DefiView(controller, joueur).afficher(stage,2);
-        });
-        etape3.setOnAction(e->{
-            new DefiView(controller, joueur).afficher(stage,3);
-        });
-        etape4.setOnAction(e->{
-            new DefiView(controller, joueur ).afficher(stage,4);
-        });
-        etape5.setOnAction(e->{
-            new DefiView(controller, joueur).afficher(stage,5);
-        });
-        etape6.setOnAction(e->{
-            new DefiView(controller, joueur).afficher(stage,6);
-        });
 
-        accueil.setOnAction(e->{
-            new HomeView().start(stage);
-        });
+        for (int i = 0; i < boutons.length; i++) {
+            int numEtape = i + 1;
+            boutons[i].setOnAction(e -> new DefiView(controller, joueur).afficher(stage, numEtape));
+        }
+
+        Button accueil = new Button("Accueil");
+        accueil.getStyleClass().add("button-principal");
+        accueil.setOnAction(e -> new HomeView().start(stage));
 
         VBox etapes = new VBox(10, prog, etape1, etape2, etape3, etape4, etape5, etape6);
         etapes.setAlignment(Pos.CENTER);
@@ -108,12 +84,7 @@ public class ProgressionView {
         vbAccueil.setPadding(new Insets(20));
 
         Region region = new Region();
-        region.setBackground(new Background(new BackgroundFill(
-                new LinearGradient(0, 0, 1, 1, true, CycleMethod.NO_CYCLE,
-                        new Stop(0, Color.web("#3498db")),
-                        new Stop(1, Color.web("#f57c00"))),
-                CornerRadii.EMPTY, Insets.EMPTY
-        )));
+        region.setId("background-gradient");
         region.prefWidthProperty().bind(stage.widthProperty());
         region.prefHeightProperty().bind(stage.heightProperty());
 
@@ -126,6 +97,9 @@ public class ProgressionView {
         sp.getChildren().addAll(region,bp);
 
         Scene scene = new Scene(sp,600,600);
+
+        scene.getStylesheets().add(ProgressionView.class.getResource("/vueCss/style.css").toExternalForm());
+
 
         stage.setScene(scene);
         stage.setTitle("Progression");

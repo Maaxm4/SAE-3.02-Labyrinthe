@@ -28,34 +28,26 @@ public class DefiView {
     public void afficher(Stage stage, int numEtape) {
 
         Button retour = new Button("Retour");
-        retour.setStyle(
-                "-fx-background-color: #3498db;" +
-                        "-fx-text-fill: white;" +
-                        "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" +
-                        "-fx-background-radius: 10;" +
-                        "-fx-padding: 10 20 10 20;"
-        );
-        retour.setOnAction(e -> {
-            new ProgressionView(progcontroller,joueur).affiherProg(stage);
-        });
+        retour.getStyleClass().add("button-principal");
+        retour.setOnAction(e -> new ProgressionView(progcontroller,joueur).affiherProg(stage));
 
         VBox vb = new VBox(20);
         vb.setAlignment(Pos.CENTER);
 
         Label titre = new Label("Défis de l'étape " + numEtape);
-        titre.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
+        titre.getStyleClass().add("label-section");
         vb.getChildren().add(titre);
 
         // Pour chaque difficulté, créer un bouton
         for (Difficulte diff : Difficulte.values()) {
             boolean termine = progcontroller.getValidationDefi(numEtape - 1, diff);
             Button btnDefi = new Button(diff.toString() + (termine ? " ✅" : ""));
-            btnDefi.setStyle("-fx-font-size: 18px; -fx-min-width: 200px; -fx-min-height: 50px;");
-            if (termine) btnDefi.setStyle(btnDefi.getStyle() + "-fx-background-color: green; -fx-text-fill: white;");
-            else btnDefi.setStyle(btnDefi.getStyle() + "-fx-background-color: red; -fx-text-fill: white;");
+            btnDefi.setMinWidth(200);
+            btnDefi.setMinHeight(50);
+            if (termine) btnDefi.getStyleClass().add("button-vert");
+            else btnDefi.getStyleClass().add("button-rouge");
 
-            // Action sur clic : lancer labyrinthe avec paramètres de l'étape et difficulté
+            // Action sur clic
             btnDefi.setOnAction(e -> {
                 System.out.println("Lancement du labyrinthe : étape " + numEtape + ", difficulté " + diff);
                 new LabyrintheView(joueur, numEtape, diff,progcontroller).afficherLaby(stage);
@@ -66,20 +58,14 @@ public class DefiView {
 
         VBox vbRetour = new VBox(retour);
         vbRetour.setAlignment(Pos.CENTER);
-        vbRetour.setPadding(new Insets(20));
+        vbRetour.setPadding(new Insets(20, 40, 40, 20));
 
         Region region = new Region();
-        region.setBackground(new Background(new BackgroundFill(
-                new LinearGradient(0, 0, 1, 1, true, CycleMethod.NO_CYCLE,
-                        new Stop(0, Color.web("#3498db")),
-                        new Stop(1, Color.web("#f57c00"))),
-                CornerRadii.EMPTY, Insets.EMPTY
-        )));
+        region.setId("background-gradient");
         region.prefWidthProperty().bind(stage.widthProperty());
         region.prefHeightProperty().bind(stage.heightProperty());
 
 
-        // BorderPane principal
         BorderPane bp = new BorderPane();
         bp.setCenter(vb);
         bp.setBottom(vbRetour);
@@ -89,6 +75,10 @@ public class DefiView {
         sp.getChildren().addAll(region,bp);
 
         Scene scene = new Scene(sp, 600, 400);
+
+        scene.getStylesheets().add(getClass().getResource("/vueCss/style.css").toExternalForm());
+
+
         stage.setScene(scene);
         stage.setTitle("Défis de l'étape " + numEtape);
         stage.setFullScreen(true);

@@ -1,0 +1,91 @@
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Fond dégradé */
+#background-gradient {
+    -fx-background-color: linear-gradient(to bottom right, #3498db, #f57c00);
+}
+
+/* Titre du jeu */
+.label-titre {
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+    -fx-padding: 40;
+    -fx-text-fill: white;
+}
+
+/* Label principal */
+.label-section {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+/* Champs texte */
+.text-field {
+    -fx-background-radius: 5;
+    -fx-padding: 5;
+}
+
+/* Boutons principaux (profil, partie libre) */
+.button-principal {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 10 20 10 20;
+
+    -fx-border-color: transparent;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+
+    -fx-background-insets: 0;
+
+    -fx-cursor: hand;
+    -fx-scale-x: 1;
+    -fx-scale-y: 1;
+    -fx-transition: all 0.2s ease-in-out;
+}
+
+.button-principal:hover {
+-fx-background-color: #2980b9;
+-fx-border-color: white;
+-fx-border-radius: 10;
+
+-fx-background-insets: 0;
+
+-fx-scale-x:1.1;
+-fx-scale-y:1.1;
+}
+
+.button-rouge {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 10 20 10 20;
+    -fx-cursor: hand;
+    -fx-transition: all 0.2s ease-in-out;
+}
+
+.button-rouge:hover {
+    -fx-background-color: #c0392b; /* rouge foncé */
+}
+
+.button-vert {
+    -fx-background-color: #27ae60;
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 10 20 10 20;
+    -fx-cursor: hand;
+    -fx-transition: all 0.2s ease-in-out;
+}
+
+.button-vert:hover {
+    -fx-background-color: #1e8449; /* vert foncé */
+}

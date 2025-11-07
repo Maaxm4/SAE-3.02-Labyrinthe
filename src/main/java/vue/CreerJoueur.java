@@ -21,82 +21,71 @@ public class CreerJoueur extends Application {
     public void start(Stage stage) {
 
         Label chargeProfil = new Label("Creer votre profil");
+        chargeProfil.getStyleClass().add("label-section");
+
         Label labelNom = new Label("Nom du joueur");
         Label labelMdp = new Label("Mot de passe");
+
         TextField champNom = new TextField();
-        TextField chamMdp = new TextField();
+        champNom.getStyleClass().add("text-field");
         champNom.setPromptText("Entrez votre nom");
-        chamMdp.setPromptText("Entrez votre mot de passe");
-        chargeProfil.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-padding : 40");
 
-        HBox ligneNom = new HBox(10, labelNom,champNom);
+        TextField champMdp = new TextField();
+        champMdp.getStyleClass().add("text-field");
+        champMdp.setPromptText("Entrez votre mot de passe");
+
+        HBox ligneNom = new HBox(10, labelNom, champNom);
         ligneNom.setAlignment(Pos.CENTER);
-        ligneNom.setStyle("-fx-padding: 10;");
 
-        HBox ligneMdp = new HBox(10,labelMdp,chamMdp);
+        HBox ligneMdp = new HBox(10, labelMdp, champMdp);
         ligneMdp.setAlignment(Pos.CENTER);
-        ligneMdp.setStyle("-fx-padding: 10;");
 
-        VBox contenu = new VBox(20,chargeProfil,ligneNom,ligneMdp);
+        VBox contenu = new VBox(20, chargeProfil, ligneNom, ligneMdp);
         contenu.setAlignment(Pos.CENTER);
-        contenu.setStyle("-fx-padding: 20;");
 
         Button annuler = new Button("Annuler");
-        annuler.setStyle(
-                "-fx-background-color: #3498db;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                    "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 20 10 20;"
-        );
-        Button valider = new Button("Valider");
-        valider.setStyle(
-                "-fx-background-color: #3498db;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 20 10 20;"
-        );
-        Button chargerProfil = new Button("Charger Profil");
-        chargerProfil.setStyle(
-                "-fx-background-color: #3498db;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 20 10 20;"
-        );
+        annuler.getStyleClass().add("button-principal");
 
-        chargerProfil.setOnAction(e -> {
-            new ChargerProfil().start(stage);
-        });
+        Button valider = new Button("Valider");
+        valider.getStyleClass().add("button-principal");
+
+        Button chargerProfil = new Button("Charger Profil");
+        chargerProfil.getStyleClass().add("button-principal");
+
+        chargerProfil.setOnAction(e ->new ChargerProfil().start(stage));
 
         valider.setOnAction(e -> {
             String nom = champNom.getText();
-            String mdp = chamMdp.getText();
+            String mdp = champMdp.getText();
             Joueur j = new Joueur(nom,mdp);
             Sauvegarde.majJoueurSer(j);
             ProgressionController progController = new ProgressionController(j.getProgression());
             new ProgressionView(progController,j).affiherProg(stage);
         });
 
-        annuler.setOnAction(e ->{
-            new HomeView().start(stage);
-        });
+        annuler.setOnAction(e ->new HomeView().start(stage));
 
         HBox boutons = new HBox(10,chargerProfil, valider, annuler);
         boutons.setAlignment(Pos.BOTTOM_RIGHT);
-        boutons.setStyle("-fx-padding: 20;");
+        boutons.setPadding(new Insets(20, 40, 40, 20));
 
         Region region = new Region();
-        region.setBackground(new Background(new BackgroundFill(
-                new LinearGradient(0, 0, 1, 1, true, CycleMethod.NO_CYCLE,
-                        new Stop(0, Color.web("#3498db")),
-                        new Stop(1, Color.web("#f57c00"))),
-                CornerRadii.EMPTY, Insets.EMPTY
-        )));
+        region.setId("background-gradient");
         region.prefWidthProperty().bind(stage.widthProperty());
         region.prefHeightProperty().bind(stage.heightProperty());
 
         BorderPane bp = new BorderPane();
         bp.setCenter(contenu);
         bp.setBottom(boutons);
+        BorderPane.setAlignment(boutons, Pos.BOTTOM_RIGHT);
         bp.setBackground(Background.EMPTY);
 
         StackPane sp = new StackPane();
         sp.getChildren().addAll(region,bp);
 
-        Scene scene = new Scene(sp, 400, 300);
+        Scene scene = new Scene(sp, 600, 400);
+        scene.getStylesheets().add(getClass().getResource("/vueCss/style.css").toExternalForm());
+
 
         stage.setScene(scene);
         stage.setTitle("Creer Joueur");

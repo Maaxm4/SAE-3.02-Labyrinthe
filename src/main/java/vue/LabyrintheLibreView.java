@@ -35,7 +35,7 @@ public class LabyrintheLibreView implements Observateur { //extends Application
     private int cptMur=0;
     private Partie partie;
 
-    public LabyrintheLibreView(int largeur, int hauteur, double pourcentageMurs) {
+    public LabyrintheLibreView(int largeur, int hauteur, double pourcentageMurs, boolean labyParfait) {
         this.largeur = largeur;
         this.hauteur = hauteur;
         this.pourcentageMurs = pourcentageMurs;
