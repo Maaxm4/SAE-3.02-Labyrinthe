@@ -256,11 +256,11 @@ public class Progression implements Serializable {
         Map<Difficulte, Boolean> validationPrecedente = validation.get(prevIndex);
         if (validationPrecedente == null) return false;
 
-        boolean toutValide = validationPrecedente.get(Difficulte.FACILE)
-                && validationPrecedente.get(Difficulte.NORMAL)
-                && validationPrecedente.get(Difficulte.DIFFICILE);
+        boolean unValide = validationPrecedente.get(Difficulte.FACILE)
+                || validationPrecedente.get(Difficulte.NORMAL)
+                || validationPrecedente.get(Difficulte.DIFFICILE);
 
-        return toutValide;
+        return unValide;
     }
 
     public void setValidation(Map<Integer, Map<Difficulte, Boolean>> validation) {
