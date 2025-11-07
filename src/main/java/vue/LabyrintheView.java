@@ -16,7 +16,6 @@ import javafx.scene.paint.Stop;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import modele.joueur.*;
-import modele.joueur.Progression;
 import modele.labyrinthe.*;
 import modele.partie.Partie;
 import modele.partie.PartieProgression;
@@ -34,6 +33,7 @@ public class LabyrintheView implements Observateur{
     private Label compteur;
     private PartieProgression partie;
     private final int VISION = 8;
+    private int vision5;
     private Rectangle[][] miniCell = new Rectangle[VISION][VISION];
     private int numEtape;
     private Difficulte diff;
@@ -53,19 +53,7 @@ public class LabyrintheView implements Observateur{
         if(numEtape==1){
             this.laby = GenererLabyrinthe.generer(30,30,diff.getPourcentage());
             this.controller = new LabyrintheController(laby);
-        } else if(numEtape == 2) {
-            if (diff.getPourcentage() == 0.3) {
-                this.laby = GenererLabyrinthe.generer(40, 40, diff.getPourcentage());
-                this.controller = new LabyrintheController(laby);
-            } else if (diff.getPourcentage() == 0.4) {
-                this.laby = GenererLabyrinthe.generer(50, 50, diff.getPourcentage());
-                this.controller = new LabyrintheController(laby);
-            } else {
-                this.laby = GenererLabyrinthe.generer(55, 55, diff.getPourcentage());
-                this.controller = new LabyrintheController(laby);
-            }
-        }
-        else {
+        } else {
             if (diff.getPourcentage() == 0.3) {
                 this.laby = GenererLabyrinthe.generer(40, 40, diff.getPourcentage());
                 this.controller = new LabyrintheController(laby);
@@ -267,6 +255,10 @@ public class LabyrintheView implements Observateur{
         stage.centerOnScreen();
         bp.requestFocus();
 
+        if (numEtape == 5) {
+            vueRestrainte();
+        }
+
         bp.setOnKeyPressed(event -> {
             switch (event.getCode()) {
                 case UP -> controller.deplacerHaut();
@@ -287,16 +279,44 @@ public class LabyrintheView implements Observateur{
         }
     }
 
+     public void vueRestrainte(){
+        int[] pos = laby.getCoordJoueur();
+        int jx = pos[0];
+        int jy = pos[1];
+
+        switch (diff) {
+        case FACILE -> vision5 = 8;       
+        case NORMAL -> vision5 = 6;         
+        case DIFFICILE -> vision5 = 3;     
+        default -> vision5 = 5;
+    }
+        int rayon = vision5 / 2;
+
+        for (int x = 0; x < cell.length; x++) {
+            for (int y = 0; y < cell[0].length; y++) {
+                Rectangle rect = cell[x][y];
+                if (Math.abs(x - jx) <= rayon && Math.abs(y - jy) <= rayon) {
+                    rect.setOpacity(1.0);
+                } else {
+                    rect.setOpacity(0.015);
+                }
+            }
+        }
+    }
+
     @Override
     public void mettreAJour(Observable o) {
         if (o instanceof Labyrinthe) {
             int[] pos = laby.getCoordJoueur();
             int x = pos[0];
             int y = pos[1];
-            if(numEtape == 1 || numEtape == 2) {
+            if(numEtape == 3) {
+                majMiniCarte();
+            }else{
                 Platform.runLater(() -> {
-
-                    Case ancienneCase = laby.getGrille()[this.ancienX][this.ancienY];
+                    if(numEtape == 5){
+                        vueRestrainte();
+                    }
                     cell[this.ancienX][this.ancienY].setFill(Color.LIGHTPINK);
 
                     // update la place du joueur
@@ -305,20 +325,7 @@ public class LabyrintheView implements Observateur{
                     // mémorise la nouvelle position
                     this.ancienX = x;
                     this.ancienY = y;
-                    if (partie.terminerPartie(laby, joueur.getProgression(), diff)) {
-                        laby.bloquerMouvement();
-                        joueur.getProgression().validerDefi(numEtape - 1, diff);
-
-                        // Tu peux sauvegarder la progression si nécessaire
-                        // Sauvegarde.majJoueurSer(joueur);
-
-                        compteur.setText("Défi terminé !");
-                        new FinLabyrinthe().afficherFin(new Stage());
-                    }
-
                 });
-            }else{
-                majMiniCarte();
             }
 
             boolean aFrappeMur = (x == this.ancienX && y == this.ancienY);
