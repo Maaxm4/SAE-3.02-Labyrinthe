@@ -9,6 +9,7 @@ import javafx.scene.shape.Rectangle;
 public class LabyrintheController {
     private Labyrinthe laby;
     private Progression prog;
+    private Rectangle[][] cell;
     public final int VISION = 8;
 
     public LabyrintheController(Labyrinthe laby){
@@ -88,5 +89,22 @@ public class LabyrintheController {
         return vision;
     }
 
+    public void vueRestrainte(){
+        int[] pos = laby.getCoordJoueur();
+        int jx = pos[0];
+        int jy = pos[1];
+        int rayon = VISION / 2;
+
+        for (int x = 0; x < cell.length; x++) {
+            for (int y = 0; y < cell[0].length; y++) {
+                Rectangle rect = cell[x][y];
+                if (Math.abs(x - jx) <= rayon && Math.abs(y - jy) <= rayon) {
+                    rect.setOpacity(1.0);
+                } else {
+                    rect.setOpacity(0.015);
+                }
+            }
+        }
+    }
 
 }
