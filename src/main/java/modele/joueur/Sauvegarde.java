@@ -5,6 +5,8 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.HashMap;
+import modele.joueur.*;
 
 /**
 Classe Sauvegarde
@@ -107,7 +109,7 @@ public class Sauvegarde {
             String line;
             while ((line = reader.readLine()) != null) {
                 String[] parts = line.split(";");
-                if (parts.length < 3) {
+                if (parts.length < 6) {
                     System.err.println("Format de fichier CSV invalide pour une ligne.");
                     continue;
                 }
@@ -123,11 +125,25 @@ public class Sauvegarde {
                 }
 
                 if (savedNom.equals(nom) && verifierMotDePasse(savedMotDePasse, motDePasse)) {
-                    Progression progression = new Progression();
-                    Map<Integer, Map<Difficulte, Boolean>> validation = progression.getValidation();
+                    // Préparation des structures vides
+                    List<Etape> etapes = new ArrayList<>();
+                    etapes.add(new Etape(10, 10));
+                    etapes.add(new Etape(20, 20));
+                    etapes.add(new Etape(40, 40));
 
-                    if (parts.length > 3) {
-                        String[] etapeParts = parts[3].split(",");
+                    Map<Integer, Map<Difficulte, Boolean>> validation = new HashMap<>();
+                    for (int i = 0; i < etapes.size(); i++) {
+                        Map<Difficulte, Boolean> diffValidation = new HashMap<>();
+                        diffValidation.put(Difficulte.FACILE, false);
+                        diffValidation.put(Difficulte.NORMAL, false);
+                        diffValidation.put(Difficulte.DIFFICILE, false);
+                        validation.put(i, diffValidation);
+                    }
+
+                    Progression progression = new Progression(etapes, 1, validation);   
+
+                    if (parts.length > 6) {
+                        String[] etapeParts = parts[6].split(",");
                         for (String etapePart : etapeParts) {
                             String[] keyValue = etapePart.split(":");
                             if (keyValue.length != 2) {
@@ -138,7 +154,7 @@ public class Sauvegarde {
 
                             if (key.startsWith("etape ")) {
                                 String[] keyParts = key.split(" ");
-                                if (keyParts.length != 3) {
+                                if (keyParts.length != 6) {
                                     continue;
                                 }
                                 int etapeNum = Integer.parseInt(keyParts[1]) - 1;
@@ -150,11 +166,8 @@ public class Sauvegarde {
                                     continue;
                                 }
 
-                                if (validation.containsKey(etapeNum)) {
-                                    validation.get(etapeNum).put(diff, value);
-                                    if (value) {
-                                        progression.validerDefi(etapeNum, diff);
-                                    }
+                                if (value) {
+                                    progression.validerDefi(etapeNum, diff);
                                 }
                             }
                         }
@@ -172,6 +185,7 @@ public class Sauvegarde {
         } catch (IOException ioe) {
             System.err.println("Erreur lors du chargement du profil : " + ioe.getMessage());
         }
+       
 
         return new Object[]{null, null};
     }

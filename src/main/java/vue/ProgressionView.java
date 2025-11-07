@@ -29,6 +29,9 @@ public class ProgressionView {
         Button etape1 = new Button("Etape 1");
         Button etape2 = new Button("Etape 2");
         Button etape3 = new Button("Etape 3");
+        Button etape4 = new Button("Etape 4");
+        Button etape5 = new Button("Etape 5");
+        Button etape6 = new Button("Etape 6");
 
         Button accueil = new Button("Accueil");
         accueil.setStyle(
@@ -40,7 +43,7 @@ public class ProgressionView {
                         "-fx-padding: 10 20 10 20;"
         );
 
-        Button[] boutons = {etape1, etape2, etape3};
+        Button[] boutons = {etape1, etape2, etape3, etape4, etape5, etape6};
 
         boolean[] etapesValidees = controller.getEtapesValidees();
 
@@ -49,14 +52,30 @@ public class ProgressionView {
             b.setMinWidth(200);
             b.setMinHeight(60);
 
-            if (i < etapesValidees.length && etapesValidees[i]) {
+            boolean validee = i < etapesValidees.length && etapesValidees[i];
+            boolean dispo = joueur.getProgression().estEtapeDisponible(i + 1);
+
+            if (validee) {
                 b.setStyle("-fx-background-color: green; -fx-text-fill: white; -fx-font-size: 18px;");
-            } else {
+            } else if(!dispo){
+                // Étape non encore accessible → grisée et désactivée
+                b.setStyle("-fx-background-color: red; -fx-text-fill: white; -fx-font-size: 18px;");
+                b.setDisable(true);
+                b.setOpacity(0.5);
+            }else{
                 b.setStyle("-fx-background-color: red; -fx-text-fill: white; -fx-font-size: 18px;");
             }
         }
 
-
+        
+    // for (int i = 0; i < joueur.getProgression().getNombreEtapes(); i++) {
+    //     boolean dispo = joueur.getProgression().estEtapeDisponible(i + 1);
+    //     if (!dispo) {
+    //         boutons[i].setDisable(true); // bouton grisé
+    //         boutons[i].setOpacity(0.5);
+    //     }
+    // }
+    
 
         etape1.setOnAction(e->{
             new DefiView(controller, joueur ).afficher(stage,1);
@@ -67,12 +86,21 @@ public class ProgressionView {
         etape3.setOnAction(e->{
             new DefiView(controller, joueur).afficher(stage,3);
         });
+        etape4.setOnAction(e->{
+            new DefiView(controller, joueur ).afficher(stage,4);
+        });
+        etape5.setOnAction(e->{
+            new DefiView(controller, joueur).afficher(stage,5);
+        });
+        etape6.setOnAction(e->{
+            new DefiView(controller, joueur).afficher(stage,6);
+        });
 
         accueil.setOnAction(e->{
             new HomeView().start(stage);
         });
 
-        VBox etapes = new VBox(10, prog, etape1, etape2, etape3);
+        VBox etapes = new VBox(10, prog, etape1, etape2, etape3, etape4, etape5, etape6);
         etapes.setAlignment(Pos.CENTER);
 
         VBox vbAccueil = new VBox(accueil);

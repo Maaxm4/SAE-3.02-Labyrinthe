@@ -15,7 +15,7 @@ import javafx.scene.paint.LinearGradient;
 import javafx.scene.paint.Stop;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
-import modele.joueur.Joueur;
+import modele.joueur.*;
 import modele.joueur.Progression;
 import modele.labyrinthe.*;
 import modele.partie.Partie;
@@ -27,7 +27,6 @@ public class LabyrintheView implements Observateur{
     private Labyrinthe laby;
     private LabyrintheController controller;
     private int ancienX, ancienY;
-    private static final int TAILLE_CASE = 15;
     private Rectangle[][] cell;
     private Joueur joueur;
     private int cpt = 0;
@@ -52,8 +51,8 @@ public class LabyrintheView implements Observateur{
     public void afficherLaby(Stage stage) {
         //Crée un labyrinthe
         if(numEtape==1){
-            this.controller = new LabyrintheController(laby);
             this.laby = GenererLabyrinthe.generer(30,30,diff.getPourcentage());
+            this.controller = new LabyrintheController(laby);
         } else if(numEtape == 2) {
             if (diff.getPourcentage() == 0.3) {
                 this.laby = GenererLabyrinthe.generer(40, 40, diff.getPourcentage());
@@ -62,7 +61,7 @@ public class LabyrintheView implements Observateur{
                 this.laby = GenererLabyrinthe.generer(50, 50, diff.getPourcentage());
                 this.controller = new LabyrintheController(laby);
             } else {
-                this.laby = GenererLabyrinthe.generer(60, 60, diff.getPourcentage());
+                this.laby = GenererLabyrinthe.generer(55, 55, diff.getPourcentage());
                 this.controller = new LabyrintheController(laby);
             }
         }
@@ -70,22 +69,22 @@ public class LabyrintheView implements Observateur{
             if (diff.getPourcentage() == 0.3) {
                 this.laby = GenererLabyrinthe.generer(40, 40, diff.getPourcentage());
                 this.controller = new LabyrintheController(laby);
-                this.miniGrid = controller.creerMiniGrille(miniCell, VISION);
             } else if (diff.getPourcentage() == 0.4) {
                 this.laby = GenererLabyrinthe.generer(50, 50, diff.getPourcentage());
                 this.controller = new LabyrintheController(laby);
-                this.miniGrid = controller.creerMiniGrille(miniCell, VISION);
             } else {
-                this.laby = GenererLabyrinthe.generer(60, 60, diff.getPourcentage());
+                this.laby = GenererLabyrinthe.generer(55, 55, diff.getPourcentage());
                 this.controller = new LabyrintheController(laby);
-                this.miniGrid = controller.creerMiniGrille(miniCell, VISION);
             }
+        }
+
+        if(numEtape == 3){
+            this.miniGrid = controller.creerMiniGrille(miniCell,VISION);
         }
 
         int largeur = laby.getLARGEUR();
         int hauteur = laby.getHAUTEUR();
         this.cell = new Rectangle[largeur][hauteur];
-        this.controller = new LabyrintheController(laby);
         this.partie = new PartieProgression(laby,joueur);
         this.laby.ajouterObservateur(this);
 
@@ -111,6 +110,12 @@ public class LabyrintheView implements Observateur{
 
         for (int x = 0; x < largeur; x++) {
             for (int y = 0; y < hauteur; y++) {
+                double screenWidth = javafx.stage.Screen.getPrimary().getBounds().getWidth();
+                double screenHeight = javafx.stage.Screen.getPrimary().getBounds().getHeight();
+                double maxGridWidth = screenWidth * 0.7;
+                double maxGridHeight = screenHeight * 0.8;
+                final int TAILLE_CASE = (int) Math.min(maxGridWidth / largeur, maxGridHeight / hauteur);
+
                 Rectangle rect = new Rectangle(TAILLE_CASE, TAILLE_CASE);
                 Case c = laby.getGrille()[x][y];
                 boolean marqJoueur = x == jx && y == jy;
@@ -124,8 +129,6 @@ public class LabyrintheView implements Observateur{
                     rect.setFill(Color.GREEN); // entrée
                 } else if (marqSortie) {
                     rect.setFill(Color.RED); // sortie
-                }else if(marqChemin){
-                    rect.setFill(Color.LIGHTBLUE);
                 } else {
                     rect.setFill(c.estMur() ? Color.BLACK : Color.WHITE);
                 }
@@ -152,10 +155,32 @@ public class LabyrintheView implements Observateur{
 
 
         //Boutons directions
-        Button haut = new Button("\u2191");
+         Button haut = new Button("\u2191");
+        haut.setStyle(
+                "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;"
+        );
         Button bas = new Button("\u2193");
+        bas.setStyle(
+                "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;"
+        );
         Button gauche = new Button("\u2190");
+        gauche.setStyle(
+                "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;"
+        );
         Button droite = new Button("\u2192");
+        droite.setStyle(
+                "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;"
+        );
+
+        haut.setFocusTraversable(false);
+        bas.setFocusTraversable(false);
+        gauche.setFocusTraversable(false);
+        droite.setFocusTraversable(false);
+
 
         haut.setMinSize(40, 40);
         bas.setMinSize(40, 40);
@@ -192,15 +217,18 @@ public class LabyrintheView implements Observateur{
         if (miniGrid == null) {
             miniGrid = new GridPane(); // grille vide
         }
+
         HBox affichage = new HBox(30, grid, miniGrid);
         affichage.setAlignment(Pos.CENTER);
+        grid.setAlignment(Pos.CENTER);
+        miniGrid.setAlignment(Pos.CENTER);
 
         int nbChemin = courtChemin.size() -2;
         Label CheminMin = new Label("Labyrinthe possible en " + nbChemin + " mouvement.");
         compteur = new Label("Nombre de coups par " + joueur.getNom() + " : " + this.cpt);
         labelCptMur = new Label(".");
 
-        VBox mouvement = new VBox(5,CheminMin,compteur);
+        VBox mouvement = new VBox(5,CheminMin,compteur,labelCptMur);
         mouvement.setPadding(new Insets(10));
         mouvement.setAlignment(Pos.BOTTOM_CENTER);
 
@@ -216,7 +244,10 @@ public class LabyrintheView implements Observateur{
 
         BorderPane bp = new BorderPane();
         bp.setLeft(panneauGauche);
-        bp.setCenter(affichage);
+        bp.setCenter(grid);
+        if(miniGrid != null){
+            bp.setRight(miniGrid);
+        }
         bp.setBottom(mouvement);
         bp.setTop(retour);
         BorderPane.setAlignment(retour, Pos.CENTER);
@@ -274,6 +305,17 @@ public class LabyrintheView implements Observateur{
                     // mémorise la nouvelle position
                     this.ancienX = x;
                     this.ancienY = y;
+                    if (partie.terminerPartie(laby, joueur.getProgression(), diff)) {
+                        laby.bloquerMouvement();
+                        joueur.getProgression().validerDefi(numEtape - 1, diff);
+
+                        // Tu peux sauvegarder la progression si nécessaire
+                        // Sauvegarde.majJoueurSer(joueur);
+
+                        compteur.setText("Défi terminé !");
+                        new FinLabyrinthe().afficherFin(new Stage());
+                    }
+
                 });
             }else{
                 majMiniCarte();
@@ -284,7 +326,7 @@ public class LabyrintheView implements Observateur{
                 cptMur++;
             } else {
                 // mettre à jour la case précédente seulement si le joueur a bougé
-                cell[this.ancienX][this.ancienY].setFill(Color.LIGHTPINK);
+                if(numEtape ==1 || numEtape == 2){cell[this.ancienX][this.ancienY].setFill(Color.LIGHTPINK);}
                 this.cpt++;
             }
 
@@ -307,20 +349,20 @@ public class LabyrintheView implements Observateur{
                 labelCptMur.setText("");
             }
             System.out.println(cptMur);
-            majMiniCarte();
-            if(partie.terminerPartie(laby)){
-                compteur.setText("TEst");
-            }
         }
 
-        if (partie.terminerPartie(laby)) {
+        Difficulte diff = this.diff;
+
+        if (partie.terminerPartie(laby, joueur.getProgression(), diff)) {
             // Valider le défi dans la progression du joueur
+            laby.bloquerMouvement();
             joueur.getProgression().validerDefi(numEtape - 1, diff);
 
             // Tu peux sauvegarder la progression si nécessaire
-            // Sauvegarde.majJoueurSer(joueur);
+            Sauvegarde.majJoueurSer(joueur);
 
             compteur.setText("Défi terminé !");
+            new FinLabyrinthe().afficherFin(new Stage());
         }
 
     }
