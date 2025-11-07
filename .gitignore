@@ -91,7 +91,7 @@ nb-configuration.xml
 ##############################
 ## Notre Labyrinthe
 ##############################
-data/profil_joueur.ser
+/data/profil_joueur.ser
 profil_joueur.csv
 
 ##############################
