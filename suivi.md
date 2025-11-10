@@ -67,6 +67,23 @@ Mot de passe : moebius
 - Schéma UML 
 - Rapport UML 
 
+## Semaine 4 (du 3/11 au 9/11)
+
+## Eva
+- Ajout des étapes supplémentaires
+- Implémentation de la vue limitée
+- Ajustement du labyrinthe pour qu'il ne dépasse pas l'écran
+
+## Maxence
+- Création d'un nouveau CSS
+- Amélioration des boutons de l'interface
+
+## Antoine
+-
+
+## Loïse
+- Commencement de la génération du labyrinthe parfait
+
 
 ## UML
 
