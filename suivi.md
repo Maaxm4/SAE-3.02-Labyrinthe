@@ -69,20 +69,30 @@ Mot de passe : moebius
 
 ## Semaine 4 (du 3/11 au 9/11)
 
-## Eva
+### Eva
 - Ajout des étapes supplémentaires
 - Implémentation de la vue limitée
 - Ajustement du labyrinthe pour qu'il ne dépasse pas l'écran
 
-## Maxence
+### Maxence
 - Création d'un nouveau CSS
 - Amélioration des boutons de l'interface
 
-## Antoine
+### Antoine
 -
 
-## Loïse
+### Loïse
 - Commencement de la génération du labyrinthe parfait
+
+## Semaine 5 (du 10/11 au 16/11)
+
+### Eva
+
+### Antoine
+
+### Maxence
+
+### Loïse
 
 
 ## UML
