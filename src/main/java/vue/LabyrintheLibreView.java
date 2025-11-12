@@ -24,6 +24,7 @@ public class LabyrintheLibreView implements Observateur { //extends Application
     private Labyrinthe laby;
     private LabyrintheController controller;
     private int ancienX, ancienY;
+    private int distes;
     private static final int TAILLE_CASE = 15;
     private Rectangle[][] cell;
     private int largeur;
@@ -41,12 +42,18 @@ public class LabyrintheLibreView implements Observateur { //extends Application
         this.pourcentageMurs = pourcentageMurs;
     }
 
+    public LabyrintheLibreView(int largeur, int hauteur, int distes, boolean labyParfait) {
+        this.largeur = largeur;
+        this.hauteur = hauteur;
+        this.distes = distes;
+    }
+
     //@Override
     //public void start(Stage stage)
     public void afficher(Stage stage) {
 
         //Crée un labyrinthe
-        this.laby = GenererLabyrinthe.genererParfait(largeur, hauteur, pourcentageMurs);
+        this.laby = GenererLabyrinthe.genererParfait(largeur, hauteur, distes);
         this.laby.ajouterObservateur(this);
         this.controller = new LabyrintheController(laby);
         this.cell = new Rectangle[largeur][hauteur];

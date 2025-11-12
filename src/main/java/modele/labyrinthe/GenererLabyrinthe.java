@@ -47,8 +47,9 @@ public class GenererLabyrinthe {
         return laby;
     }
 
-    public static Labyrinthe genererParfait(int largeur, int hauteur, double pourcentageMurs){
+    public static Labyrinthe genererParfait(int largeur, int hauteur, int distes){
         Labyrinthe laby = new Labyrinthe(largeur, hauteur, null);
+        Case voisin = null;
 
         //Tout en murs :
         for(int x = 0; x<largeur;x++){
@@ -71,53 +72,50 @@ public class GenererLabyrinthe {
 
         visite.add(entree);
         pile.push(entree);
+        int[][] direction = new int[][]{{2, 0}, {0, 2}, {-2, 0}, {0, -2}};
+        
 
         while(!pile.isEmpty()) {
             Case courant = pile.peek();
-            List<Case> voisinsNonVisites = new ArrayList<>();
-            int[][] direction = new int[][]{{1, 0}, {0, 1}, {-1, 0}, {0, -1}};
+            int x = courant.getCoordonnees()[0];
+            int y = courant.getCoordonnees()[1];
+            List<int[]> voisinsNonVisites = new ArrayList<>();
 
             for (int[] d : direction) {
                 int nx = courant.getCoordonnees()[0] + d[0];
                 int ny = courant.getCoordonnees()[1] + d[1];
                 if (nx > 0 && nx < largeur - 1 && ny > 0 && ny < hauteur - 1) {
-                    Case voisin = laby.getCase(nx, ny);
+                    voisin = laby.getCase(nx, ny);
                     if (!visite.contains(voisin)) {
-                        voisinsNonVisites.add(voisin);
+                        voisinsNonVisites.add(d);
                     }
                 }
             }
 
             if (!voisinsNonVisites.isEmpty()) {
-                Case voisin = voisinsNonVisites.get(rand.nextInt(voisinsNonVisites.size()));
-                int mx = (courant.getCoordonnees()[0] + voisin.getCoordonnees()[0])/2;
-                int my = (courant.getCoordonnees()[1] + voisin.getCoordonnees()[1])/2;
+                int[] dir = voisinsNonVisites.get(rand.nextInt(voisinsNonVisites.size()));
+                int nx = x + dir[0];
+                int ny = y + dir[1];
+                voisin = laby.getCase(nx, ny);
 
-                if (rand.nextDouble() < pourcentageMurs) {
-                    laby.getCase(mx, my).setMur(false);
-                    voisin.setMur(false);
-                }
+                int mx = x + dir[0] / 2;
+                int my = y + dir[1] / 2;
+                laby.getCase(mx, my).setMur(false);
+                voisin.setMur(false);
                 visite.add(voisin);
                 pile.push(voisin);
             } else {
                 pile.pop();
             }
+
         }
 
-        List<Case> bordures = new ArrayList<>(); // pour récup murs aux extremités
-        for (int y = 1; y < hauteur; y++) {
-            if (y != laby.getCoordEntree()[1]) { //pr pas prendre l'entrée
-                bordures.add(laby.getCase(0, y)); // bord gauche
-                bordures.add(laby.getCase(largeur - 1, y)); // bord droit
-            }
+        List<Case> bords = new ArrayList<>();
+        for (int x = 0; x < largeur; x++) {
+            bords.add(laby.getCase(x, hauteur - 1));
         }
-        for (int x = 1; x < largeur-1; x++) {
-            bordures.add(laby.getCase(x, hauteur - 1)); // en bas
-        }
-
-        Case sortie=bordures.get(rand.nextInt(bordures.size()));
+        Case sortie = bords.get(rand.nextInt(bords.size()));
         sortie.setMur(false);
-
         int[] cooSortie = sortie.getCoordonnees();
         laby.setCoordSortie(cooSortie[0], cooSortie[1]);
 
