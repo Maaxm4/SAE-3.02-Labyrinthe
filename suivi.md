@@ -87,10 +87,14 @@ Mot de passe : moebius
 ## Semaine 5 (du 10/11 au 16/11)
 
 ### Eva
+- Génération laby parfait pas complète
+- 
 
 ### Antoine
 
 ### Maxence
+- Amélioration affichage
+
 
 ### Loïse
 

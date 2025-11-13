@@ -26,6 +26,7 @@ public class LabyrintheView implements Observateur{
     private Labyrinthe laby;
     private LabyrintheController controller;
     private int ancienX, ancienY;
+    private boolean[][] decouvert;
     private Rectangle[][] cell;
     private Joueur joueur;
     private int cpt = 0;
@@ -53,7 +54,17 @@ public class LabyrintheView implements Observateur{
         if(numEtape==1){
             this.laby = GenererLabyrinthe.genererAlea(30,30,diff.getPourcentage());
             this.controller = new LabyrintheController(laby);
-        } else {
+        } else if(numEtape == 4){
+            this.laby = GenererLabyrinthe.genererParfait(8, 6, VISION);
+            this.controller = new LabyrintheController(laby);
+        }else if(numEtape == 5){
+            this.laby = GenererLabyrinthe.genererParfait(25, 25, VISION);
+            this.controller = new LabyrintheController(laby);
+        }else if(numEtape == 6){
+            this.laby = GenererLabyrinthe.genererParfait(25, 25, VISION);
+            this.controller = new LabyrintheController(laby);
+        }
+        else{
             if (diff.getPourcentage() == 0.3) {
                 this.laby = GenererLabyrinthe.genererAlea(40, 40, diff.getPourcentage());
                 this.controller = new LabyrintheController(laby);
@@ -66,7 +77,9 @@ public class LabyrintheView implements Observateur{
             }
         }
 
-        if(numEtape == 3){
+        this.decouvert = new boolean[laby.getLARGEUR()][laby.getHAUTEUR()];
+
+        if(numEtape == 3 || numEtape == 6){
             this.miniGrid = controller.creerMiniGrille(miniCell,VISION);
         }
 
@@ -127,6 +140,10 @@ public class LabyrintheView implements Observateur{
             }
         }
 
+        if( numEtape == 5 ){
+            vueRestrainte();
+        }
+
         // Bouton Retour
         Button retour = new Button("Retour");
         retour.setStyle(
@@ -141,28 +158,18 @@ public class LabyrintheView implements Observateur{
             new DefiView(progController,joueur).afficher(stage, numEtape);
         });
 
+        String bouton = "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;";
 
         //Boutons directions
          Button haut = new Button("\u2191");
-        haut.setStyle(
-                "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;"
-        );
+        haut.setStyle(bouton);
         Button bas = new Button("\u2193");
-        bas.setStyle(
-                "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;"
-        );
+        bas.setStyle(bouton);
         Button gauche = new Button("\u2190");
-        gauche.setStyle(
-                "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;"
-        );
+        gauche.setStyle(bouton);
         Button droite = new Button("\u2192");
-        droite.setStyle(
-                "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;"
-        );
+        droite.setStyle(bouton);
 
         haut.setFocusTraversable(false);
         bas.setFocusTraversable(false);
@@ -255,10 +262,6 @@ public class LabyrintheView implements Observateur{
         stage.centerOnScreen();
         bp.requestFocus();
 
-        if (numEtape == 5) {
-            vueRestrainte();
-        }
-
         bp.setOnKeyPressed(event -> {
             switch (event.getCode()) {
                 case UP -> controller.deplacerHaut();
@@ -279,17 +282,17 @@ public class LabyrintheView implements Observateur{
         }
     }
 
-     public void vueRestrainte(){
+    public void vueRestrainte(){
         int[] pos = laby.getCoordJoueur();
         int jx = pos[0];
         int jy = pos[1];
 
         switch (diff) {
-        case FACILE -> vision5 = 8;       
-        case NORMAL -> vision5 = 6;         
-        case DIFFICILE -> vision5 = 3;     
-        default -> vision5 = 5;
-    }
+        case FACILE -> this.vision5 = 8;       
+        case NORMAL -> this.vision5 = 6;         
+        case DIFFICILE -> this.vision5 = 3;     
+        default -> this.vision5 = 5;
+        }
         int rayon = vision5 / 2;
 
         for (int x = 0; x < cell.length; x++) {
@@ -304,14 +307,24 @@ public class LabyrintheView implements Observateur{
         }
     }
 
+    private void majVueGlobal(){
+        int[] pos = laby.getCoordJoueur();
+        int jx = pos[0];
+        int jy = pos[1];  
+        
+    }
+
     @Override
     public void mettreAJour(Observable o) {
         if (o instanceof Labyrinthe) {
             int[] pos = laby.getCoordJoueur();
             int x = pos[0];
             int y = pos[1];
-            if(numEtape == 3) {
+            if(numEtape == 3 || numEtape == 6){
                 majMiniCarte();
+                if(numEtape == 6){
+                    majVueGlobal();
+                }
             }else{
                 Platform.runLater(() -> {
                     if(numEtape == 5){
