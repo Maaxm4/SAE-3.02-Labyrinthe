@@ -19,10 +19,13 @@ public class ChargerProfil extends Application {
     public void start(Stage stage) {
 
         Label chargeProfil = new Label("Charger votre profil");
-        chargeProfil.getStyleClass().add("label-section");
+        chargeProfil.getStyleClass().add("titre-section");
 
         Label labelNom = new Label("Nom du joueur");
+        labelNom.getStyleClass().add("label-section");
+
         Label labelMdp = new Label("Mot de passe");
+        labelMdp.getStyleClass().add("label-section");
 
         TextField champNom = new TextField();
         champNom.getStyleClass().add("text-field");

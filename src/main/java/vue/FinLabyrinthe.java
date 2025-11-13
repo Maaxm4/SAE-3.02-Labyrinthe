@@ -4,44 +4,35 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 public class FinLabyrinthe {
 
     public void afficherFin(Stage stage) {
 
         Label finJeu = new Label("Bravo !");
-        finJeu.setStyle("-fx-font-size: 36px; -fx-text-fill: green;");
-        finJeu.setAlignment(Pos.CENTER);
+        finJeu.getStyleClass().add("label-fin");
 
         Button passer = new Button("Passer");
-        passer.setStyle(
-                "-fx-background-color: #3498db;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 20 10 20;"
-        );
+        passer.getStyleClass().add("button-principal");
 
-        passer.setMinWidth(80);
-        passer.setMinHeight(40);
-        passer.setOnAction(e -> {
-            stage.close();
-        });
+        passer.setOnAction(e -> stage.close());
 
-        VBox pass = new VBox(20,passer);
-        pass.setAlignment(Pos.BOTTOM_RIGHT);
-        pass.setStyle("-fx-padding: 5;");
+        VBox contenu = new VBox(40,finJeu,passer);
+        contenu.setAlignment(Pos.CENTER);
 
+        StackPane sp = new StackPane(contenu);
+        sp.setId("overlay");
 
-        VBox fin = new VBox(20,finJeu);
+        Scene scene = new Scene(sp,500,300, Color.TRANSPARENT);
 
-        BorderPane bp = new BorderPane();
-        bp.setCenter(fin);
-        bp.setBottom(pass);
+        scene.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
 
-        Scene scene = new Scene(bp,500,300);
-
-
+        stage.initStyle(StageStyle.TRANSPARENT);
         stage.setScene(scene);
         stage.setTitle("");
         stage.show();

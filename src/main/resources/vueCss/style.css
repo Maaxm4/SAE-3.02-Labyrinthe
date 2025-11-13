@@ -21,6 +21,13 @@
     -fx-font-weight: bold;
     -fx-text-fill: white;
 }
+/*Titre principal */
+.titre-section {
+    -fx-font-size: 48px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-padding: 50;
+}
 
 /* Champs texte */
 .text-field {
@@ -88,4 +95,15 @@
 
 .button-vert:hover {
     -fx-background-color: #1e8449; /* vert foncé */
+}
+
+#overlay {
+    -fx-background-color: rgba(0,0,0,0.7);
+}
+
+.label-fin{
+    -fx-font-size: 48px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-alignment: center;
 }
