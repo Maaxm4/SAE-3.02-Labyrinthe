@@ -25,7 +25,6 @@ public class LabyrintheLibreView implements Observateur { //extends Application
     private LabyrintheController controller;
     private int ancienX, ancienY;
     private int distes;
-    private static final int TAILLE_CASE = 15;
     private Rectangle[][] cell;
     private int largeur;
     private int hauteur;
@@ -80,6 +79,12 @@ public class LabyrintheLibreView implements Observateur { //extends Application
 
         for (int x = 0; x < largeur; x++) {
             for (int y = 0; y < hauteur; y++) {
+                double screenWidth = javafx.stage.Screen.getPrimary().getBounds().getWidth();
+                double screenHeight = javafx.stage.Screen.getPrimary().getBounds().getHeight();
+                double maxGridWidth = screenWidth * 0.7;
+                double maxGridHeight = screenHeight * 0.8;
+                final int TAILLE_CASE = (int) Math.min(maxGridWidth / largeur, maxGridHeight / hauteur);
+
                 Rectangle rect = new Rectangle(TAILLE_CASE, TAILLE_CASE);
                 Case c = laby.getGrille()[x][y];
                 boolean marqJoueur = x == jx && y == jy;
@@ -105,25 +110,13 @@ public class LabyrintheLibreView implements Observateur { //extends Application
 
         //Boutons directions
         Button haut = new Button("\u2191");
-        haut.setStyle(
-                "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;"
-        );
+        haut.getStyleClass().add("button-direction");
         Button bas = new Button("\u2193");
-        bas.setStyle(
-                "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;"
-        );
+        bas.getStyleClass().add("button-direction");
         Button gauche = new Button("\u2190");
-        gauche.setStyle(
-                "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;"
-        );
+        gauche.getStyleClass().add("button-direction");
         Button droite = new Button("\u2192");
-        droite.setStyle(
-                "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;"
-        );
+        droite.getStyleClass().add("button-direction");
 
         haut.setFocusTraversable(false);
         bas.setFocusTraversable(false);
