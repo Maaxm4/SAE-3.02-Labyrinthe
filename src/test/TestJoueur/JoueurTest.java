@@ -1,4 +1,4 @@
-package test.TestJoueur;
+package TestJoueur;
 import modele.joueur.Joueur;
 import modele.joueur.Progression;
 import org.junit.jupiter.api.BeforeEach;

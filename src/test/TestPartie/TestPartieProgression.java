@@ -1,4 +1,4 @@
-package test.TestPartie;
+package TestPartie;
 
 import modele.labyrinthe.Difficulte;
 import modele.labyrinthe.Labyrinthe;

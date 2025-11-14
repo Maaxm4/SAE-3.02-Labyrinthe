@@ -1,4 +1,4 @@
-package test.TestJoueur;
+package TestJoueur;
 
 import modele.joueur.Defi;
 import modele.joueur.Etape;
@@ -12,7 +12,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class ProgressionTest {
+public class ProgressionTest {
 
     private List<Etape> etapes;
     private int etapeActuelle;
@@ -54,7 +54,7 @@ class ProgressionTest {
         assertEquals(etapes, progression.getEtapes(), "getEtapes() doit retourner la liste d'étapes correcte");
     }
 
-    @org.junit.Test
+    @Test
     void testAddEtape(){
         Progression progression = new Progression(etapes, etapeActuelle);
         assertEquals(etapes, progression.getEtapes());

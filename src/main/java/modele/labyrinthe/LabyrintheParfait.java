@@ -35,6 +35,8 @@ public class LabyrintheParfait {
         this.coordSortie = new int[]{rand.nextInt(this.LARGEUR-2)+1, this.HAUTEUR-1};
     }
 
-    public void enleverMurEntre(int x)
+    public void enleverMurEntre(int x){
+
+    }
 
 }

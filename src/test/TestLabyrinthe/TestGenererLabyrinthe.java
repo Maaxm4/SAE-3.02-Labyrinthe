@@ -1,4 +1,4 @@
-package test.TestLabyrinthe;
+package TestLabyrinthe;
 
 import modele.labyrinthe.GenererLabyrinthe;
 import modele.labyrinthe.Labyrinthe;

@@ -1,4 +1,4 @@
-package test.TestJoueur;
+package TestJoueur;
 
 import modele.joueur.Defi;
 import modele.joueur.Etape;

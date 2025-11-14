@@ -1,4 +1,4 @@
-package test.TestLabyrinthe;
+package TestLabyrinthe;
 
 import modele.labyrinthe.*;
 import org.junit.jupiter.api.BeforeEach;

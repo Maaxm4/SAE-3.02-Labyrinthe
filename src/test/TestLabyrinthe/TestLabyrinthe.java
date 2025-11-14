@@ -1,4 +1,4 @@
-package test.TestLabyrinthe;
+package TestLabyrinthe;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;

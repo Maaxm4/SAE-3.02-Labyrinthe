@@ -1,4 +1,4 @@
-package test.TestJoueur;
+package TestJoueur;
 
 import modele.joueur.Joueur;
 import modele.joueur.Progression;
@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static junit.framework.TestCase.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class SauvegardeTest {
     private static Joueur joueur;
