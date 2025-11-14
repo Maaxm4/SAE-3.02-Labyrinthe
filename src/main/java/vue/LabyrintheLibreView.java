@@ -81,8 +81,8 @@ public class LabyrintheLibreView implements Observateur { //extends Application
             for (int y = 0; y < hauteur; y++) {
                 double screenWidth = javafx.stage.Screen.getPrimary().getBounds().getWidth();
                 double screenHeight = javafx.stage.Screen.getPrimary().getBounds().getHeight();
-                double maxGridWidth = screenWidth * 0.7;
-                double maxGridHeight = screenHeight * 0.8;
+                double maxGridWidth = screenWidth * 0.6;
+                double maxGridHeight = screenHeight * 0.7;
                 final int TAILLE_CASE = (int) Math.min(maxGridWidth / largeur, maxGridHeight / hauteur);
 
                 Rectangle rect = new Rectangle(TAILLE_CASE, TAILLE_CASE);

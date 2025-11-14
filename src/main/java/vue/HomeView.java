@@ -20,7 +20,7 @@ public class HomeView extends Application {
         nomJeu.getStyleClass().add("label-titre");
 
         // Boutons
-        Button chargerProfil = new Button("Charger un profil");
+        Button chargerProfil = new Button("Lancer une partie Progression");
         Button partieLibre = new Button("Lancer une partie libre");
 
         chargerProfil.getStyleClass().add("button-principal");
@@ -28,7 +28,7 @@ public class HomeView extends Application {
 
         // Actions
         partieLibre.setOnAction(e -> new ChoixLibre().start(stage));
-        chargerProfil.setOnAction(e -> new ChargerProfil().start(stage));
+        chargerProfil.setOnAction(e -> new ChoixProfil().start(stage));
 
         VBox boutons = new VBox(20, chargerProfil, partieLibre);
         boutons.setAlignment(Pos.CENTER);

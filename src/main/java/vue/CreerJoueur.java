@@ -48,11 +48,6 @@ public class CreerJoueur extends Application {
         Button valider = new Button("Valider");
         valider.getStyleClass().add("button-principal");
 
-        Button chargerProfil = new Button("Charger Profil");
-        chargerProfil.getStyleClass().add("button-principal");
-
-        chargerProfil.setOnAction(e ->new ChargerProfil().start(stage));
-
         valider.setOnAction(e -> {
             String nom = champNom.getText();
             String mdp = champMdp.getText();
@@ -64,9 +59,9 @@ public class CreerJoueur extends Application {
 
         annuler.setOnAction(e ->new HomeView().start(stage));
 
-        HBox boutons = new HBox(10,chargerProfil, valider, annuler);
+        HBox boutons = new HBox(10, valider, annuler);
         boutons.setAlignment(Pos.BOTTOM_RIGHT);
-        boutons.setPadding(new Insets(20, 40, 40, 20));
+        boutons.setPadding(new Insets(20));
 
         Region region = new Region();
         region.setId("background-gradient");
