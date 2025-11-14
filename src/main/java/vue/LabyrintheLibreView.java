@@ -25,7 +25,6 @@ public class LabyrintheLibreView implements Observateur { //extends Application
     private LabyrintheController controller;
     private int ancienX, ancienY;
     private int distes;
-    private static final int TAILLE_CASE = 15;
     private Rectangle[][] cell;
     private int largeur;
     private int hauteur;
@@ -35,6 +34,7 @@ public class LabyrintheLibreView implements Observateur { //extends Application
     private int cpt = 0;
     private int cptMur=0;
     private Partie partie;
+    private Stage stage;
 
     public LabyrintheLibreView(int largeur, int hauteur, double pourcentageMurs, boolean labyParfait) {
         this.largeur = largeur;
@@ -48,9 +48,8 @@ public class LabyrintheLibreView implements Observateur { //extends Application
         this.distes = distes;
     }
 
-    //@Override
-    //public void start(Stage stage)
     public void afficher(Stage stage) {
+        this.stage = stage;
 
         //Crée un labyrinthe
         this.laby = GenererLabyrinthe.genererAlea(largeur, hauteur, pourcentageMurs);
@@ -80,6 +79,12 @@ public class LabyrintheLibreView implements Observateur { //extends Application
 
         for (int x = 0; x < largeur; x++) {
             for (int y = 0; y < hauteur; y++) {
+                double screenWidth = javafx.stage.Screen.getPrimary().getBounds().getWidth();
+                double screenHeight = javafx.stage.Screen.getPrimary().getBounds().getHeight();
+                double maxGridWidth = screenWidth * 0.6;
+                double maxGridHeight = screenHeight * 0.7;
+                final int TAILLE_CASE = (int) Math.min(maxGridWidth / largeur, maxGridHeight / hauteur);
+
                 Rectangle rect = new Rectangle(TAILLE_CASE, TAILLE_CASE);
                 Case c = laby.getGrille()[x][y];
                 boolean marqJoueur = x == jx && y == jy;
@@ -105,25 +110,13 @@ public class LabyrintheLibreView implements Observateur { //extends Application
 
         //Boutons directions
         Button haut = new Button("\u2191");
-        haut.setStyle(
-                "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;"
-        );
+        haut.getStyleClass().add("button-direction");
         Button bas = new Button("\u2193");
-        bas.setStyle(
-                "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;"
-        );
+        bas.getStyleClass().add("button-direction");
         Button gauche = new Button("\u2190");
-        gauche.setStyle(
-                "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;"
-        );
+        gauche.getStyleClass().add("button-direction");
         Button droite = new Button("\u2192");
-        droite.setStyle(
-                "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;"
-        );
+        droite.getStyleClass().add("button-direction");
 
         haut.setFocusTraversable(false);
         bas.setFocusTraversable(false);
@@ -150,19 +143,13 @@ public class LabyrintheLibreView implements Observateur { //extends Application
         droite.setOnAction(e ->controller.deplacerDroite());
 
         Button reset = new Button("Reset");
-        reset.setStyle(
-                "-fx-background-color: #3498db;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 20 10 20;"
-        );
+        reset.getStyleClass().add("button-principal");
 
         reset.setOnAction(e ->{ resetLabyrinthe(stage);
         });
 
         Button accueil = new Button("Accueil");
-        accueil.setStyle(
-                "-fx-background-color: #3498db;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 20 10 20;"
-        );
+        accueil.getStyleClass().add("button-principal");
 
         accueil.setOnAction(e -> new HomeView().start(stage));
 
@@ -208,6 +195,9 @@ public class LabyrintheLibreView implements Observateur { //extends Application
 
 
         Scene scene = new Scene(sp);
+
+        scene.getStylesheets().add(getClass().getResource("/vueCss/style.css").toExternalForm());
+
         stage.setScene(scene);
         stage.setTitle("Labyrinthe Libre");
 
@@ -283,7 +273,7 @@ public class LabyrintheLibreView implements Observateur { //extends Application
                 }
                 System.out.println(cptMur);
                 if(partie.terminerPartie(laby)){
-                    new FinLabyrinthe().afficherFin(new Stage());
+                    new FinLabyrinthe().afficherFinLibre(new Stage(),stage);
                 }
             });
         }

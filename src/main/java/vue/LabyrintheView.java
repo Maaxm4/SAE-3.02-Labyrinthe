@@ -15,9 +15,9 @@ import javafx.scene.paint.LinearGradient;
 import javafx.scene.paint.Stop;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
-import modele.joueur.*;
+import modele.joueur.Joueur;
+import modele.joueur.Sauvegarde;
 import modele.labyrinthe.*;
-import modele.partie.Partie;
 import modele.partie.PartieProgression;
 
 import java.util.List;
@@ -40,8 +40,8 @@ public class LabyrintheView implements Observateur{
     private Difficulte diff;
     private int cptMur=0;
     private Label labelCptMur;
-
     private Controleur.ProgressionController progController;
+    private Stage stage;
 
     public LabyrintheView(Joueur joueur, int numEtape, Difficulte diff, ProgressionController progController){
         this.joueur = joueur;
@@ -50,6 +50,8 @@ public class LabyrintheView implements Observateur{
         this.progController = progController;
     }
     public void afficherLaby(Stage stage) {
+        this.stage = stage;
+
         //Crée un labyrinthe
         if(numEtape==1){
             this.laby = GenererLabyrinthe.genererAlea(30,30,diff.getPourcentage());
@@ -154,14 +156,7 @@ public class LabyrintheView implements Observateur{
 
         // Bouton Retour
         Button retour = new Button("Retour");
-        retour.setStyle(
-                "-fx-background-color: #3498db;" +
-                        "-fx-text-fill: white;" +
-                        "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" +
-                        "-fx-background-radius: 10;" +
-                        "-fx-padding: 10 20 10 20;"
-        );
+        retour.getStyleClass().add("button-principal");
         retour.setOnAction(e -> {
             new DefiView(progController,joueur).afficher(stage, numEtape);
         });
@@ -170,7 +165,7 @@ public class LabyrintheView implements Observateur{
                         "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;";
 
         //Boutons directions
-         Button haut = new Button("\u2191");
+        Button haut = new Button("\u2191");
         haut.setStyle(bouton);
         Button bas = new Button("\u2193");
         bas.setStyle(bouton);
@@ -262,6 +257,9 @@ public class LabyrintheView implements Observateur{
         sp.getChildren().addAll(region,bp);
 
         Scene scene = new Scene(sp);
+
+        scene.getStylesheets().add(getClass().getResource("/vueCss/style.css").toExternalForm());
+
         stage.setScene(scene);
         stage.setTitle("Labyrinthe Progression");
         stage.setFullScreen(true);
@@ -409,7 +407,9 @@ public class LabyrintheView implements Observateur{
             joueur.getProgression().validerDefi(numEtape - 1, diff);
             Sauvegarde.majJoueurSer(joueur);
             compteur.setText("Défi terminé !");
-            new FinLabyrinthe().afficherFin(new Stage());
+            if(partie.terminerPartie(laby)){
+                new FinLabyrinthe().afficherFin(new Stage(),stage,progController,joueur,numEtape);
+            }
         }
 
     }

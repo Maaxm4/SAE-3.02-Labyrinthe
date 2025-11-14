@@ -67,6 +67,15 @@
 -fx-scale-y:1.1;
 }
 
+.button-direction {
+-fx-background-color: #6050dc;
+-fx-text-fill: white;
+-fx-font-size: 16px;
+-fx-font-weight: bold;
+-fx-background-radius: 10;
+-fx-padding: 10 10 10 10;
+}
+
 .button-rouge {
     -fx-background-color: #e74c3c;
     -fx-text-fill: white;
