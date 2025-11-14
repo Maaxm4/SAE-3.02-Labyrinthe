@@ -58,7 +58,7 @@ public class LabyrintheView implements Observateur{
             this.laby = GenererLabyrinthe.genererParfait(8, 6, VISION);
             this.controller = new LabyrintheController(laby);
         }else if(numEtape == 5){
-            this.laby = GenererLabyrinthe.genererParfait(25, 25, VISION);
+            this.laby = GenererLabyrinthe.genererAlea(25, 25, VISION);
             this.controller = new LabyrintheController(laby);
         }else if(numEtape == 6){
             this.laby = GenererLabyrinthe.genererParfait(25, 25, VISION);
@@ -322,7 +322,7 @@ public class LabyrintheView implements Observateur{
         int rayon;
         switch (diff) {
         case FACILE -> rayon= 7;       
-        case NORMAL -> rayon = 5;         
+        case NORMAL -> rayon = 4;
         case DIFFICILE -> rayon = 3;     
         default -> rayon = 5;
         }
@@ -332,24 +332,13 @@ public class LabyrintheView implements Observateur{
                 decouvert[x][y] = true;
             }
         }
-
         for (int x = 0; x < laby.getLARGEUR(); x++) {
             for (int y = 0; y < laby.getHAUTEUR(); y++) {
                 if (!decouvert[x][y]) {
-                    miniCell[x % VISION][y % VISION].setFill(Color.DARKGRAY); // non exploré
-                } else {
-                    Case c = laby.getGrille()[x][y];
-                    if (x == jx && y == jy) {
-                        miniCell[x % VISION][y % VISION].setFill(Color.GOLD);
-                    } else if (c.estMur()) {
-                        miniCell[x % VISION][y % VISION].setFill(Color.BLACK);
-                    } else if (x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1]) {
-                        // Ne pas afficher la sortie tant qu’elle n’est pas découverte
+                    cell[x % VISION][y % VISION].setFill(Color.DARKGRAY);
+                } else if (x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1]) {
                         if (decouvert[x][y])
-                            miniCell[x % VISION][y % VISION].setFill(Color.RED);
-                    } else {
-                        miniCell[x % VISION][y % VISION].setFill(Color.WHITE);
-                    }
+                            cell[x % VISION][y % VISION].setFill(Color.RED);
                 }
             }
         }
@@ -363,7 +352,7 @@ public class LabyrintheView implements Observateur{
             int y = pos[1];
             if (numEtape == 6) {
                     majMiniCarte();  // vue locale
-                    majVueGlobal(); // carte globale mise à jour
+                    majVueGlobal(); // vue globale mise à jour
             }
             if(numEtape == 3 || numEtape == 6){
                 majMiniCarte();
@@ -416,13 +405,9 @@ public class LabyrintheView implements Observateur{
         Difficulte diff = this.diff;
 
         if (partie.terminerPartie(laby, joueur.getProgression(), diff)) {
-            // Valider le défi dans la progression du joueur
             laby.bloquerMouvement();
             joueur.getProgression().validerDefi(numEtape - 1, diff);
-
-            // Tu peux sauvegarder la progression si nécessaire
             Sauvegarde.majJoueurSer(joueur);
-
             compteur.setText("Défi terminé !");
             new FinLabyrinthe().afficherFin(new Stage());
         }
