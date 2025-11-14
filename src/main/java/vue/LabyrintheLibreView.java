@@ -35,6 +35,7 @@ public class LabyrintheLibreView implements Observateur { //extends Application
     private int cpt = 0;
     private int cptMur=0;
     private Partie partie;
+    private Stage stage;
 
     public LabyrintheLibreView(int largeur, int hauteur, double pourcentageMurs, boolean labyParfait) {
         this.largeur = largeur;
@@ -48,9 +49,8 @@ public class LabyrintheLibreView implements Observateur { //extends Application
         this.distes = distes;
     }
 
-    //@Override
-    //public void start(Stage stage)
     public void afficher(Stage stage) {
+        this.stage = stage;
 
         //Crée un labyrinthe
         this.laby = GenererLabyrinthe.genererAlea(largeur, hauteur, pourcentageMurs);
@@ -150,19 +150,13 @@ public class LabyrintheLibreView implements Observateur { //extends Application
         droite.setOnAction(e ->controller.deplacerDroite());
 
         Button reset = new Button("Reset");
-        reset.setStyle(
-                "-fx-background-color: #3498db;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 20 10 20;"
-        );
+        reset.getStyleClass().add("button-principal");
 
         reset.setOnAction(e ->{ resetLabyrinthe(stage);
         });
 
         Button accueil = new Button("Accueil");
-        accueil.setStyle(
-                "-fx-background-color: #3498db;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 20 10 20;"
-        );
+        accueil.getStyleClass().add("button-principal");
 
         accueil.setOnAction(e -> new HomeView().start(stage));
 
@@ -208,6 +202,9 @@ public class LabyrintheLibreView implements Observateur { //extends Application
 
 
         Scene scene = new Scene(sp);
+
+        scene.getStylesheets().add(getClass().getResource("/vueCss/style.css").toExternalForm());
+
         stage.setScene(scene);
         stage.setTitle("Labyrinthe Libre");
 
@@ -283,7 +280,7 @@ public class LabyrintheLibreView implements Observateur { //extends Application
                 }
                 System.out.println(cptMur);
                 if(partie.terminerPartie(laby)){
-                    new FinLabyrinthe().afficherFin(new Stage());
+                    new FinLabyrinthe().afficherFinLibre(new Stage(),stage);
                 }
             });
         }
