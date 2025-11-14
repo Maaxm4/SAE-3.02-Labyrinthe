@@ -14,6 +14,8 @@ import javafx.scene.paint.Stop;
 import javafx.stage.Stage;
 import modele.joueur.Joueur;
 
+import utils.ThemeManager;
+
 public class ProgressionView {
 
     private static ProgressionController controller;
@@ -84,7 +86,7 @@ public class ProgressionView {
         vbAccueil.setPadding(new Insets(20));
 
         Region region = new Region();
-        region.setId("background-gradient");
+        region.setId(ThemeManager.getCurrentBackground());
         region.prefWidthProperty().bind(stage.widthProperty());
         region.prefHeightProperty().bind(stage.heightProperty());
 

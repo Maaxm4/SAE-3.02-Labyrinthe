@@ -13,6 +13,8 @@ import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import modele.joueur.Joueur;
 
+import utils.ThemeManager;
+
 public class ChargerProfil extends Application {
 
     @Override
@@ -75,7 +77,7 @@ public class ChargerProfil extends Application {
         boutons.setPadding(new Insets(20));
 
         Region region = new Region();
-        region.setId("background-gradient");
+        region.setId(ThemeManager.getCurrentBackground());
         region.prefWidthProperty().bind(stage.widthProperty());
         region.prefHeightProperty().bind(stage.heightProperty());
 

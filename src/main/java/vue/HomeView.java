@@ -11,6 +11,9 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
+import utils.ThemeManager;
+
+
 public class HomeView extends Application {
 
     @Override
@@ -22,23 +25,26 @@ public class HomeView extends Application {
         // Boutons
         Button chargerProfil = new Button("Lancer une partie Progression");
         Button partieLibre = new Button("Lancer une partie libre");
+        Button parametre = new Button("Paramètre");
 
         chargerProfil.getStyleClass().add("button-principal");
         partieLibre.getStyleClass().add("button-principal");
+        parametre.getStyleClass().add("button-principal");
 
         // Actions
         partieLibre.setOnAction(e -> new ChoixLibre().start(stage));
         chargerProfil.setOnAction(e -> new ChoixProfil().start(stage));
+        parametre.setOnAction(e -> new Parametre().afficher(stage));
 
-        VBox boutons = new VBox(20, chargerProfil, partieLibre);
+        VBox boutons = new VBox(20, chargerProfil, partieLibre, parametre);
         boutons.setAlignment(Pos.CENTER);
         boutons.setPadding(new Insets(50));
 
         // Dégradé en fond
-        Region gradientRegion = new Region();
-        gradientRegion.setId("background-gradient");
-        gradientRegion.prefWidthProperty().bind(stage.widthProperty());
-        gradientRegion.prefHeightProperty().bind(stage.heightProperty());
+        Region region = new Region();
+        region.setId(ThemeManager.getCurrentBackground());
+        region.prefWidthProperty().bind(stage.widthProperty());
+        region.prefHeightProperty().bind(stage.heightProperty());
 
         // Image
         Image image = new Image(getClass().getResourceAsStream("/images/Labyfelemwane.PNG"));
@@ -56,7 +62,7 @@ public class HomeView extends Application {
 
         // StackPane principal
         StackPane sp = new StackPane();
-        sp.getChildren().addAll(gradientRegion, imageView, bp);
+        sp.getChildren().addAll(region, imageView, bp);
 
         // Scène
         Scene scene = new Scene(sp, 800, 600);

@@ -14,6 +14,7 @@ import javafx.scene.paint.Stop;
 import javafx.stage.Stage;
 import modele.joueur.Joueur;
 import modele.labyrinthe.Difficulte;
+import utils.ThemeManager;
 
 public class DefiView {
 
@@ -61,7 +62,7 @@ public class DefiView {
         vbRetour.setPadding(new Insets(20, 40, 40, 20));
 
         Region region = new Region();
-        region.setId("background-gradient");
+        region.setId(ThemeManager.getCurrentBackground());
         region.prefWidthProperty().bind(stage.widthProperty());
         region.prefHeightProperty().bind(stage.heightProperty());
 

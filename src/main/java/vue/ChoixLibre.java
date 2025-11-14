@@ -11,6 +11,7 @@ import javafx.scene.paint.CycleMethod;
 import javafx.scene.paint.LinearGradient;
 import javafx.scene.paint.Stop;
 import javafx.stage.Stage;
+import utils.ThemeManager;
 
 public class ChoixLibre extends Application {
 
@@ -90,7 +91,7 @@ public class ChoixLibre extends Application {
         annuler.setOnAction(e -> new HomeView().start(stage));
 
         Region region = new Region();
-        region.setId("background-gradient");
+        region.setId(ThemeManager.getCurrentBackground());
         region.prefWidthProperty().bind(stage.widthProperty());
         region.prefHeightProperty().bind(stage.heightProperty());
 

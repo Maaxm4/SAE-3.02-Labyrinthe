@@ -19,6 +19,7 @@ import modele.joueur.Joueur;
 import modele.joueur.Sauvegarde;
 import modele.labyrinthe.*;
 import modele.partie.PartieProgression;
+import utils.ThemeManager;
 
 import java.util.List;
 
@@ -57,13 +58,13 @@ public class LabyrintheView implements Observateur{
             this.laby = GenererLabyrinthe.genererAlea(30,30,diff.getPourcentage());
             this.controller = new LabyrintheController(laby);
         } else if(numEtape == 4){
-            this.laby = GenererLabyrinthe.genererParfait(8, 6, VISION);
+            this.laby = GenererLabyrinthe.genererAlea(8, 6, VISION);
             this.controller = new LabyrintheController(laby);
         }else if(numEtape == 5){
             this.laby = GenererLabyrinthe.genererAlea(25, 25, VISION);
             this.controller = new LabyrintheController(laby);
         }else if(numEtape == 6){
-            this.laby = GenererLabyrinthe.genererParfait(25, 25, VISION);
+            this.laby = GenererLabyrinthe.genererAlea(25, 25, VISION);
             this.controller = new LabyrintheController(laby);
         }
         else{
@@ -231,12 +232,7 @@ public class LabyrintheView implements Observateur{
         mouvement.setAlignment(Pos.BOTTOM_CENTER);
 
         Region region = new Region();
-        region.setBackground(new Background(new BackgroundFill(
-                new LinearGradient(0, 0, 1, 1, true, CycleMethod.NO_CYCLE,
-                        new Stop(0, Color.web("#3498db")),
-                        new Stop(1, Color.web("#f57c00"))),
-                CornerRadii.EMPTY, Insets.EMPTY
-        )));
+        region.setId(ThemeManager.getCurrentBackground());
         region.prefWidthProperty().bind(stage.widthProperty());
         region.prefHeightProperty().bind(stage.heightProperty());
 

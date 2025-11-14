@@ -18,6 +18,7 @@ import javafx.scene.control.Label;
 import javafx.application.Platform;
 
 import java.util.List;
+import utils.ThemeManager;
 
 public class LabyrintheLibreView implements Observateur { //extends Application
 
@@ -174,12 +175,7 @@ public class LabyrintheLibreView implements Observateur { //extends Application
         mouvement.setAlignment(Pos.BOTTOM_CENTER);
 
         Region region = new Region();
-        region.setBackground(new Background(new BackgroundFill(
-                new LinearGradient(0, 0, 1, 1, true, CycleMethod.NO_CYCLE,
-                        new Stop(0, Color.web("#3498db")),
-                        new Stop(1, Color.web("#f57c00"))),
-                CornerRadii.EMPTY, Insets.EMPTY
-        )));
+        region.setId(ThemeManager.getCurrentBackground());
         region.prefWidthProperty().bind(stage.widthProperty());
         region.prefHeightProperty().bind(stage.heightProperty());
 

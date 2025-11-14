@@ -7,6 +7,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
+import utils.ThemeManager;
 
 public class ChoixProfil extends Application {
 
@@ -38,7 +39,7 @@ public class ChoixProfil extends Application {
         aBoutons.setPadding(new Insets(20));
 
         Region region = new Region();
-        region.setId("background-gradient");
+        region.setId(ThemeManager.getCurrentBackground());
         region.prefWidthProperty().bind(stage.widthProperty());
         region.prefHeightProperty().bind(stage.heightProperty());
 

@@ -3,9 +3,54 @@
 }
 
 /* Fond dégradé */
-#background-gradient {
+#background-sunrise {
     -fx-background-color: linear-gradient(to bottom right, #3498db, #f57c00);
 }
+
+#background-gamer {
+    -fx-background-color: linear-gradient(to bottom right, #8E2DE2, #EF629F);
+}
+
+#background-nature {
+    -fx-background-color: linear-gradient(to bottom right, #11998e, #38ef7d);
+}
+
+#background-chaude {
+    -fx-background-color: linear-gradient(to bottom right, #e52d27, #ff512f);
+}
+
+#background-cyberpunk {
+    -fx-background-color: linear-gradient(to bottom right, #000428, #004e92);
+}
+
+#background-glass {
+    -fx-background-color: linear-gradient(to bottom, #ffffff, #bdc3c7, #2c3e50);
+}
+
+#background-rouge {
+    -fx-background-color: #E74C3C;
+}
+
+#background-vert {
+    -fx-background-color: #2ECC71;
+}
+
+#background-bleu {
+    -fx-background-color: #4A90E2;
+}
+
+#background-violet {
+    -fx-background-color: #9B59B6;
+}
+
+#background-noir {
+    -fx-background-color: #2C3E50;
+}
+
+#background-blanc {
+    -fx-background-color: #F7F9FA;
+}
+
 
 /* Titre du jeu */
 .label-titre {
@@ -104,6 +149,18 @@
 
 .button-vert:hover {
     -fx-background-color: #1e8449; /* vert foncé */
+}
+
+.combo-theme {
+    -fx-background-color: rgba(255, 255, 255, 0.7);
+    -fx-border-color: #333;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 6px 10px;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #222;
 }
 
 #overlay {
