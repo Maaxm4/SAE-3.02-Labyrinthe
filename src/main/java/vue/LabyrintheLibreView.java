@@ -176,7 +176,9 @@ public class LabyrintheLibreView implements Observateur { //extends Application
 
         grid.setAlignment(Pos.CENTER);
 
-        Label CheminMin = new Label("Labyrinthe possible en "+courtChemin.size()+ " mouvements.");
+        int nbDeplacements = courtChemin.size()-2;
+
+        Label CheminMin = new Label("Labyrinthe possible en "+nbDeplacements+ " mouvements.");
         compteur = new Label("Nombre de coups : " + this.cpt);
         labelCptMur = new Label(".");
 

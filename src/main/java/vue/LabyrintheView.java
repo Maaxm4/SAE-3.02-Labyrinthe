@@ -226,8 +226,8 @@ public class LabyrintheView implements Observateur{
         grid.setAlignment(Pos.CENTER);
         miniGrid.setAlignment(Pos.CENTER);
 
-        int nbChemin = courtChemin.size() -2;
-        Label CheminMin = new Label("Labyrinthe possible en " + nbChemin + " mouvement.");
+        int nbDeplacements = courtChemin.size()-2;
+        Label CheminMin = new Label("Labyrinthe possible en " + nbDeplacements + " mouvement.");
         compteur = new Label("Nombre de coups par " + joueur.getNom() + " : " + this.cpt);
         labelCptMur = new Label(".");
 
