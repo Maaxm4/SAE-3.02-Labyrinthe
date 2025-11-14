@@ -22,7 +22,7 @@ public class Labyrinthe extends Observable {
             }
         }
         Random rand = new Random();
-        int colEntree = rand.nextInt(LARGEUR-2)+2;
+        int colEntree = rand.nextInt(LARGEUR-2)+1;
         this.coordEntree = new int[]{colEntree, 0};
     }
 
