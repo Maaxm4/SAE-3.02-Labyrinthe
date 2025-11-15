@@ -43,6 +43,8 @@ public class ChoixLibre extends Application {
         Label labelHauteur = new Label("Hauteur du labyrinthe");
         labelHauteur.getStyleClass().add("label-section");
 
+        Label labelTaille = new Label("");
+
 
         TextField champPourcentage = new TextField();
         champPourcentage.getStyleClass().add("text-field");
@@ -63,7 +65,10 @@ public class ChoixLibre extends Application {
         HBox ligneHauteur = new HBox(10, labelHauteur, champHauteur);
         ligneHauteur.setAlignment(Pos.CENTER);
 
-        VBox contenu = new VBox(20,choixType, ligneHauteur, ligneLargeur, lignePourcentage);
+        HBox ligneTaille = new HBox(10, labelTaille);
+        ligneHauteur.setAlignment(Pos.CENTER);
+
+        VBox contenu = new VBox(20,choixType, ligneHauteur, ligneLargeur, lignePourcentage, ligneTaille);
         contenu.setAlignment(Pos.CENTER);
 
 
@@ -79,7 +84,16 @@ public class ChoixLibre extends Application {
 
         valider.setOnAction(e -> {
             int largeur = Integer.parseInt(champLargeur.getText());
+            while(largeur > 101){
+                labelTaille.setText("Mais t'as cru c'était open bar la taille du labyrinthe? Y'as des limites chef");
+                return;
+            }
+            
             int hauteur = Integer.parseInt(champHauteur.getText());
+            while(hauteur > 101){
+                labelTaille.setText("Mais t'as cru c'était open bar la taille du labyrinthe? Y'as des limites chef");
+                return;
+            }
             double pourcentage = Integer.parseInt(champPourcentage.getText()) * 0.01;
 
             boolean labyParfait = parfait.isSelected();
