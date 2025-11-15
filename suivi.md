@@ -79,7 +79,7 @@ Mot de passe : moebius
 - Amélioration des boutons de l'interface
 
 ### Antoine
--
+- Test
 
 ### Loïse
 - Commencement de la génération du labyrinthe parfait
@@ -91,6 +91,7 @@ Mot de passe : moebius
 - 
 
 ### Antoine
+- Nouvelle saisie du chemin le plus court
 
 ### Maxence
 - Amélioration affichage
