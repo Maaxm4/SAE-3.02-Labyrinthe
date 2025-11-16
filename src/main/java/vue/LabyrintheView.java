@@ -8,6 +8,8 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.CycleMethod;
@@ -43,6 +45,11 @@ public class LabyrintheView implements Observateur{
     private Label labelCptMur;
     private Controleur.ProgressionController progController;
     private Stage stage;
+    private Image imgJoueur;
+    private Image imgMur;
+    private Image imgChemin;
+    private ImageView joueurView;
+    private StackPane[][] casesPane;
 
     public LabyrintheView(Joueur joueur, int numEtape, Difficulte diff, ProgressionController progController){
         this.joueur = joueur;
@@ -52,6 +59,11 @@ public class LabyrintheView implements Observateur{
     }
     public void afficherLaby(Stage stage) {
         this.stage = stage;
+
+        // Chargement des images
+        imgJoueur = new Image(getClass().getResourceAsStream("/images/joueur.jpg"));
+        imgMur = new Image(getClass().getResourceAsStream("/images/mur.jpg"));
+        imgChemin = new Image(getClass().getResourceAsStream("/images/chemin.png"));
 
         //Crée un labyrinthe
         if(numEtape==1){
@@ -89,6 +101,7 @@ public class LabyrintheView implements Observateur{
         int largeur = laby.getLARGEUR();
         int hauteur = laby.getHAUTEUR();
         this.cell = new Rectangle[largeur][hauteur];
+        this.casesPane = new StackPane[largeur][hauteur];
         this.partie = new PartieProgression(laby,joueur);
         this.laby.ajouterObservateur(this);
 
@@ -106,42 +119,58 @@ public class LabyrintheView implements Observateur{
         this.ancienX = jx;
         this.ancienY = jy;
 
+        // Taille des cases calculée une seule fois
+        double screenWidth = javafx.stage.Screen.getPrimary().getBounds().getWidth();
+        double screenHeight = javafx.stage.Screen.getPrimary().getBounds().getHeight();
+        final int TAILLE_CASE = (int) Math.min(screenWidth * 0.6 / largeur, screenHeight * 0.7 / hauteur);
+
         GridPane grid = new GridPane();
+        Parcours parcours = new Parcours(laby);
+        List<Case> courtChemin = parcours.plusCourtChemin();
 
-
-        Parcours parcours = new Parcours(this.laby);
-        List<Case> courtChemin = parcours.plusCourtChemin() ;
-
+        // Création des cases
         for (int x = 0; x < largeur; x++) {
             for (int y = 0; y < hauteur; y++) {
-                double screenWidth = javafx.stage.Screen.getPrimary().getBounds().getWidth();
-                double screenHeight = javafx.stage.Screen.getPrimary().getBounds().getHeight();
-                double maxGridWidth = screenWidth * 0.7;
-                double maxGridHeight = screenHeight * 0.8;
-                final int TAILLE_CASE = (int) Math.min(maxGridWidth / largeur, maxGridHeight / hauteur);
-
-                Rectangle rect = new Rectangle(TAILLE_CASE, TAILLE_CASE);
                 Case c = laby.getGrille()[x][y];
-                boolean marqJoueur = x == jx && y == jy;
-                boolean marqEntree = x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1];
-                boolean marqSortie = x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1];
-                boolean marqChemin = courtChemin.contains(c);
+                Rectangle rect = new Rectangle(TAILLE_CASE, TAILLE_CASE);
+                StackPane spCase = new StackPane();
 
-                if (marqJoueur) {
-                    rect.setFill(Color.GOLD); //Joueur en GOLD
-                } else if (marqEntree) {
-                    rect.setFill(Color.GREEN); // entrée
-                } else if (marqSortie) {
-                    rect.setFill(Color.RED); // sortie
+                if (c.estMur()) {
+                    ImageView murView = new ImageView(imgMur);
+                    murView.setFitWidth(TAILLE_CASE);
+                    murView.setFitHeight(TAILLE_CASE);
+                    spCase.getChildren().add(murView);
                 } else {
-                    rect.setFill(c.estMur() ? Color.BLACK : Color.WHITE);
+                    ImageView cheminView = new ImageView(imgChemin);
+                    cheminView.setFitWidth(TAILLE_CASE);
+                    cheminView.setFitHeight(TAILLE_CASE);
+                    spCase.getChildren().add(cheminView);
+
+                    rect.setStroke(Color.GRAY);
+                    rect.setFill(Color.TRANSPARENT);
+                    spCase.getChildren().add(rect);
+                    cell[x][y] = rect;
                 }
 
-                rect.setStroke(Color.GRAY);
-                grid.add(rect, x, y);
-                cell[x][y] = rect;
+                if (x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1]) {
+                    rect.setFill(Color.GREEN);
+                    cell[x][y] = rect;
+                }
+                if (x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1]) {
+                    rect.setFill(Color.RED);
+                    cell[x][y] = rect;
+                }
+
+                casesPane[x][y] = spCase;
+                grid.add(spCase, x, y);
             }
         }
+
+        // Ajout du joueur
+        joueurView = new ImageView(imgJoueur);
+        joueurView.setFitWidth(TAILLE_CASE);
+        joueurView.setFitHeight(TAILLE_CASE);
+        casesPane[ancienX][ancienY].getChildren().add(joueurView);
 
         if( numEtape == 5 ){
             vueRestrainte();
@@ -158,22 +187,17 @@ public class LabyrintheView implements Observateur{
         // Bouton Retour
         Button retour = new Button("Retour");
         retour.getStyleClass().add("button-principal");
-        retour.setOnAction(e -> {
-            new DefiView(progController,joueur).afficher(stage, numEtape);
-        });
+        retour.setOnAction(e ->new DefiView(progController,joueur).afficher(stage, numEtape));
 
-        String bouton = "-fx-background-color: #6050dc;" + "-fx-text-fill: white;" + "-fx-font-size: 16px;" +
-                        "-fx-font-weight: bold;" + "-fx-background-radius: 10;" + "-fx-padding: 10 10 10 10;";
-
-        //Boutons directions
         Button haut = new Button("\u2191");
-        haut.setStyle(bouton);
         Button bas = new Button("\u2193");
-        bas.setStyle(bouton);
         Button gauche = new Button("\u2190");
-        gauche.setStyle(bouton);
         Button droite = new Button("\u2192");
-        droite.setStyle(bouton);
+        for (Button b : new Button[]{haut, bas, gauche, droite}) {
+            b.setFocusTraversable(false);
+            b.setMinSize(40, 40);
+            b.getStyleClass().add("button-direction");
+        }
 
         haut.setFocusTraversable(false);
         bas.setFocusTraversable(false);
@@ -290,9 +314,9 @@ public class LabyrintheView implements Observateur{
         int jy = pos[1];
 
         switch (diff) {
-        case FACILE -> this.vision5 = 8;       
-        case NORMAL -> this.vision5 = 6;         
-        case DIFFICILE -> this.vision5 = 3;     
+        case FACILE -> this.vision5 = 8;
+        case NORMAL -> this.vision5 = 6;
+        case DIFFICILE -> this.vision5 = 3;
         default -> this.vision5 = 5;
         }
         int rayon = vision5 / 2;
@@ -315,9 +339,9 @@ public class LabyrintheView implements Observateur{
         int jy = pos[1];
         int rayon;
         switch (diff) {
-        case FACILE -> rayon= 7;       
+        case FACILE -> rayon= 7;
         case NORMAL -> rayon = 4;
-        case DIFFICILE -> rayon = 3;     
+        case DIFFICILE -> rayon = 3;
         default -> rayon = 5;
         }
 
@@ -340,73 +364,65 @@ public class LabyrintheView implements Observateur{
 
     @Override
     public void mettreAJour(Observable o) {
-        if (o instanceof Labyrinthe) {
-            int[] pos = laby.getCoordJoueur();
-            int x = pos[0];
-            int y = pos[1];
-            if (numEtape == 6) {
-                    majMiniCarte();  // vue locale
-                    majVueGlobal(); // vue globale mise à jour
+        if (!(o instanceof Labyrinthe)) return;
+
+        int[] pos = laby.getCoordJoueur();
+        int x = pos[0];
+        int y = pos[1];
+
+        Platform.runLater(() -> {
+            // --- Étape 5 : vue restreinte ---
+            if (numEtape == 5) {
+                vueRestrainte();   // met l'opacité selon vision
+                majMiniCarte();    // met à jour la mini-carte avec le joueur
             }
-            if(numEtape == 3 || numEtape == 6){
+            // --- Étapes 3 et 6 : mini-carte uniquement ---
+            else if (numEtape == 3 || numEtape == 6) {
                 majMiniCarte();
-            }else{
-                Platform.runLater(() -> {
-                    if(numEtape == 5){
-                        vueRestrainte();
-                    }
-                    cell[this.ancienX][this.ancienY].setFill(Color.LIGHTPINK);
-
-                    // update la place du joueur
-                    cell[x][y].setFill(Color.GOLD);
-
-                    // mémorise la nouvelle position
-                    this.ancienX = x;
-                    this.ancienY = y;
-                });
+                if (numEtape == 6) majVueGlobal();
             }
+            // --- Autres étapes : vue normale avec joueur qui bouge ---
+            else {
+                boolean aFrappeMur = (x == ancienX && y == ancienY);
+                if (!aFrappeMur) {
+                    Rectangle rect = cell[ancienX][ancienY];
+                    if (rect != null) rect.setFill(Color.LIGHTPINK);
+                    cpt++;
+                } else {
+                    cptMur++;
+                }
 
-            boolean aFrappeMur = (x == this.ancienX && y == this.ancienY);
-            if (aFrappeMur) {
-                cptMur++;
-            } else {
-                // mettre à jour la case précédente seulement si le joueur a bougé
-                if(numEtape ==1 || numEtape == 2){cell[this.ancienX][this.ancienY].setFill(Color.LIGHTPINK);}
-                this.cpt++;
+                // Déplacement joueur uniquement si étape normale
+                casesPane[ancienX][ancienY].getChildren().remove(joueurView);
+                casesPane[x][y].getChildren().add(joueurView);
+                ancienX = x;
+                ancienY = y;
+
+                compteur.setText("Nombre de coups : " + cpt);
+                labelCptMur.setText(texteCptMur(cptMur));
             }
+        });
 
-            compteur.setText("Nombre de coups : " + this.cpt);
-            if(cptMur >= 1005){
-                labelCptMur.setText("T'es un détraqué toi, t'es quand même resté un total de 33,60 secondes à foncer sans un mur");
-            }else if(cptMur >=100){
-                labelCptMur.setText("Bon tu sais quoi? J'abandonne, débrouilles-toi");
-            } else if(cptMur >= 60){
-                labelCptMur.setText("J'suis pas sûr, mais je crois c'est toujours un mur que tu tapes");
-            } else if (cptMur>=40) {
-                labelCptMur.setText("Après tout... pourquoi pas hein?");
-            } else if(cptMur >=20){
-                labelCptMur.setText("Noir = Mur, Blanc: Cheminx, Vert: Entrée, Rouge: Sortie, Gold : toi, joueur");
-            } else if (cptMur >=10){
-                labelCptMur.setText("Hum, les cases noires sont des murs au cas où");
-            } else if(cptMur >= 2){
-                labelCptMur.setText("Aïe!");
-            } else {
-                labelCptMur.setText("");
-            }
-            System.out.println(cptMur);
-        }
-
-        Difficulte diff = this.diff;
-
+        // Fin de partie
         if (partie.terminerPartie(laby, joueur.getProgression(), diff)) {
             laby.bloquerMouvement();
             joueur.getProgression().validerDefi(numEtape - 1, diff);
             Sauvegarde.majJoueurSer(joueur);
             compteur.setText("Défi terminé !");
-            if(partie.terminerPartie(laby)){
-                new FinLabyrinthe().afficherFin(new Stage(),stage,progController,joueur,numEtape);
+            if (partie.terminerPartie(laby)) {
+                new FinLabyrinthe().afficherFin(new Stage(), stage, progController, joueur, numEtape);
             }
         }
+    }
 
+    private String texteCptMur(int cptMur) {
+        if (cptMur >= 1005) return "T'es un détraqué toi, t'es quand même resté un total de 33,60 secondes à foncer sans un mur";
+        if (cptMur >= 100) return "Bon tu sais quoi? J'abandonne, débrouilles-toi";
+        if (cptMur >= 60) return "J'suis pas sûr, mais je crois c'est toujours un mur que tu tapes";
+        if (cptMur >= 40) return "Après tout... pourquoi pas hein?";
+        if (cptMur >= 20) return "Noir = Mur, Blanc = Chemin, Vert = Entrée, Rouge = Sortie, Gold = toi, joueur";
+        if (cptMur >= 10) return "Hum, les cases noires sont des murs au cas où";
+        if (cptMur >= 2) return "Aïe!";
+        return "";
     }
 }
