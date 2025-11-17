@@ -92,6 +92,7 @@ Mot de passe : moebius
 
 ### Antoine
 - Nouvelle saisie du chemin le plus court
+- Rapport
 
 ### Maxence
 - Amélioration affichage
@@ -260,6 +261,12 @@ Mot de passe : moebius
 - **Difficulte(int hauteur, int largeur, double pourcentage): Difficulte** : Initialise une difficulté avec dimensions et pourcentage, définissant le niveau.
 
 ---
+
+#### 20. **CheminMinimum **
+- **getVoisinsInternesValides(Case c, Labyrinthe laby, Set<Case> chemin) List<Case>** : Retourne la liste des cases voisines internes qui ne sont ni des murs ni déjà dans le chemin principal, permettant d’étendre le chemin sans collision
+- **connecterAuBord(Case depart, Case arrivee, Labyrinthe laby, Set<Case> chemin) void** : Crée un chemin direct entre la dernière case du chemin principal et la case de sortie choisie sur le bord.
+- **sontAdjacents(Case a, Case b) boolean** : Retourne vrai si les deux cases sont directement adjacentes horizontalement ou verticalement.
+- **genererAvecCheminMinimum(int largeur, int hauteur, int longueurCheminMin, Difficulte difficulte) Labyrinthe** : Génère un labyrinthe avec un chemin solution garanti d’au moins longueurCheminMin cases.
 
 ### Choix de l'UML
 
