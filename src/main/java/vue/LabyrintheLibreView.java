@@ -22,6 +22,8 @@ import java.util.List;
 public class LabyrintheLibreView implements Observateur {
 
     private Labyrinthe laby;
+    private boolean deplacementEnCours = false;
+
     private LabyrintheController controller;
     private int ancienX, ancienY;
     private Rectangle[][] cell;
@@ -198,11 +200,14 @@ public class LabyrintheLibreView implements Observateur {
 
         // Gestion clavier
         bp.setOnKeyPressed(event -> {
+            if (deplacementEnCours) return;
+            deplacementEnCours = true;
             switch (event.getCode()) {
                 case UP -> controller.deplacerHaut();
                 case DOWN -> controller.deplacerBas();
                 case LEFT -> controller.deplacerGauche();
                 case RIGHT -> controller.deplacerDroite();
+                default -> {}
             }
         });
     }
@@ -218,6 +223,7 @@ public class LabyrintheLibreView implements Observateur {
         if (!(o instanceof Labyrinthe)) return;
 
         Platform.runLater(() -> {
+            deplacementEnCours = false;
             int[] pos = laby.getCoordJoueur();
             int x = pos[0];
             int y = pos[1];
