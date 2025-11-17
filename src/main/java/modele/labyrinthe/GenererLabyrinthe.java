@@ -49,8 +49,8 @@ public class GenererLabyrinthe {
 
 
     // Basé sur le TP :
-    public static LabyrintheParfait genererParfait(int largeur, int hauteur){
-        LabyrintheParfait laby = new LabyrintheParfait(largeur, hauteur);
+    public static LabyrintheParfait genererParfait(int largeur, int hauteur, double distance ){
+        LabyrintheParfait laby = new LabyrintheParfait(largeur, hauteur, distance);
 
         boolean[][] visite = new boolean[largeur][hauteur];
         Stack<int[]> pile = new Stack<>();

@@ -1,19 +1,22 @@
 package modele.labyrinthe;
 
-import java.util.Random;
+import java.util.*;
 
 public class LabyrintheParfait {
     private final int LARGEUR, HAUTEUR;
+    private final double CHEMINMIN;
     private boolean[][] mursVerticaux, murHorizontaux;
 
     private int[] coordEntree;
+
     private int[] coordSortie;
     private int[] coordJoueur;
 
     /* Constructeur */
-    public LabyrintheParfait(int largeur, int hauteur){
+    public LabyrintheParfait(int largeur, int hauteur, double cheminMin){
         this.HAUTEUR=hauteur;
         this.LARGEUR=largeur;
+        this.CHEMINMIN = cheminMin;
 
         this.mursVerticaux = new boolean[this.LARGEUR-1][this.HAUTEUR];
         this.murHorizontaux= new boolean[this.HAUTEUR-1][this.LARGEUR];
@@ -114,4 +117,71 @@ public class LabyrintheParfait {
         for (int x = 0; x < LARGEUR; x++) System.out.print("+---");
         System.out.println("+");
     }
+
+    private int distanceDepuisEntree(int sx, int sy) {
+        Queue<int[]> queue = new LinkedList<>();
+        boolean[][] visited = new boolean[LARGEUR][HAUTEUR];
+
+        queue.add(coordEntree);
+        visited[coordEntree[0]][coordEntree[1]] = true;
+
+        Map<String, Integer> dist = new HashMap<>();
+        dist.put(coordEntree[0] + "," + coordEntree[1], 0);
+
+        int[][] dirs = {{1,0},{-1,0},{0,1},{0,-1}};
+
+        while(!queue.isEmpty()){
+            int[] c = queue.poll();
+            int x = c[0], y = c[1];
+            int d = dist.get(x + "," + y);
+
+            if(x == sx && y == sy) return d;
+
+            for(int[] dir : dirs){
+                int nx = x + dir[0];
+                int ny = y + dir[1];
+
+                if(nx >= 0 && nx < LARGEUR && ny >= 0 && ny < HAUTEUR
+                        && !visited[nx][ny]
+                        && !murEntreCases(x,y,nx,ny)) {
+
+                    visited[nx][ny] = true;
+                    queue.add(new int[]{nx, ny});
+                    dist.put(nx + "," + ny, d + 1);
+                }
+            }
+        }
+
+        return Integer.MAX_VALUE;
+    }
+
+    private boolean murEntreCases(int x1, int y1, int x2, int y2){
+        if(x1 == x2){ // déplacement vertical
+            int minY = Math.min(y1, y2);
+            return murHorizontaux[minY][x1];
+        } else { // déplacement horizontal
+            int minX = Math.min(x1, x2);
+            return mursVerticaux[minX][y1];
+        }
+    }
+
+    private void placerSortieAvecDistanceMin() {
+        List<int[]> candidats = new ArrayList<>();
+
+        // cases du bas seulement (y = HAUTEUR - 1)
+        for(int x = 1; x < LARGEUR - 1; x++){
+            int d = distanceDepuisEntree(x, HAUTEUR - 1);
+            if(d >= CHEMINMIN){
+                candidats.add(new int[]{x, HAUTEUR - 1});
+            }
+        }
+
+        if(candidats.isEmpty()){
+            throw new IllegalStateException("Impossible de placer une sortie à distance >= " + CHEMINMIN);
+        }
+
+        Random r = new Random();
+        this.coordSortie = candidats.get(r.nextInt(candidats.size()));
+    }
+
 }

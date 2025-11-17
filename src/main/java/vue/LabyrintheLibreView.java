@@ -22,6 +22,7 @@ import java.util.List;
 public class LabyrintheLibreView implements Observateur {
 
     private Labyrinthe laby;
+    private boolean labyParfait;
     private boolean deplacementEnCours = false;
 
     private LabyrintheController controller;
@@ -46,8 +47,8 @@ public class LabyrintheLibreView implements Observateur {
         this.largeur = largeur;
         this.hauteur = hauteur;
         this.pourcentageMurs = pourcentageMurs;
+        this.labyParfait = labyParfait;
     }
-
     public void afficher(Stage stage) {
         this.stage = stage;
 
@@ -57,6 +58,7 @@ public class LabyrintheLibreView implements Observateur {
         imgChemin = new Image(getClass().getResourceAsStream("/images/chemin.png"));
 
         // Crée le labyrinthe
+        if(labyParfait){laby = GenererLabyrinthe.genererParfait(largeur,hauteur,pourcentageMurs,labyParfait)};
         laby = GenererLabyrinthe.genererAlea(largeur, hauteur, pourcentageMurs);
         laby.ajouterObservateur(this);
         controller = new LabyrintheController(laby);

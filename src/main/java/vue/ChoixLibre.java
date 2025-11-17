@@ -14,9 +14,10 @@ import javafx.stage.Stage;
 import utils.ThemeManager;
 
 public class ChoixLibre extends Application {
-
+    LabyrintheLibreView lbl;
     @Override
     public void start(Stage stage){
+
 
         Label labelType = new Label("Type de labyrinthe");
         labelType.getStyleClass().add("label-section");
@@ -83,6 +84,7 @@ public class ChoixLibre extends Application {
         boutons.setPadding(new Insets(20, 40, 40, 20));
 
         valider.setOnAction(e -> {
+            boolean labyParfait = parfait.isSelected();
             int largeur = Integer.parseInt(champLargeur.getText());
             while(largeur > 101){
                 labelTaille.setText("Mais t'as cru c'était open bar la taille du labyrinthe? Y'as des limites chef");
@@ -94,11 +96,15 @@ public class ChoixLibre extends Application {
                 labelTaille.setText("Mais t'as cru c'était open bar la taille du labyrinthe? Y'as des limites chef");
                 return;
             }
-            double pourcentage = Integer.parseInt(champPourcentage.getText()) * 0.01;
+            double distance , porcentage;
+            if(labyParfait) {
+                distance = Integer.parseInt(champPourcentage.getText());
+                lbl = new LabyrintheLibreView(largeur, hauteur, distance,labyParfait);
+            }else{
+                porcentage = Integer.parseInt(champPourcentage.getText()) * 0.01;
+                lbl = new LabyrintheLibreView(largeur, hauteur, porcentage,labyParfait);
+            }
 
-            boolean labyParfait = parfait.isSelected();
-
-            LabyrintheLibreView lbl = new LabyrintheLibreView(largeur, hauteur, pourcentage,labyParfait);
             lbl.afficher(stage);
         });
 
