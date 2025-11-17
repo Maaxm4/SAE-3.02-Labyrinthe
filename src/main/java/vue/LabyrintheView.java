@@ -323,44 +323,58 @@ public class LabyrintheView implements Observateur{
 
         for (int x = 0; x < cell.length; x++) {
             for (int y = 0; y < cell[0].length; y++) {
-                Rectangle rect = cell[x][y];
-                if (Math.abs(x - jx) <= rayon && Math.abs(y - jy) <= rayon) {
-                    rect.setOpacity(1.0);
+                StackPane pane = casesPane[x][y];
+                boolean dansVision = Math.abs(x - jx) <= rayon && Math.abs(y - jy) <= rayon;
+                if (dansVision) {
+                    pane.setOpacity(1.0);
                 } else {
-                    rect.setOpacity(0.015);
+                    pane.setOpacity(0.15);  // beaucoup plus visible
                 }
+
             }
         }
     }
 
-    private void majVueGlobal(){
+    private void majVueGlobal() {
         int[] pos = laby.getCoordJoueur();
         int jx = pos[0];
         int jy = pos[1];
+
         int rayon;
         switch (diff) {
-        case FACILE -> rayon= 7;
-        case NORMAL -> rayon = 4;
-        case DIFFICILE -> rayon = 3;
-        default -> rayon = 5;
+            case FACILE -> rayon = 7;
+            case NORMAL -> rayon = 4;
+            case DIFFICILE -> rayon = 3;
+            default -> rayon = 5;
         }
 
+        // Marquer la zone visible autour du joueur
         for (int x = Math.max(0, jx - rayon); x <= Math.min(laby.getLARGEUR() - 1, jx + rayon); x++) {
             for (int y = Math.max(0, jy - rayon); y <= Math.min(laby.getHAUTEUR() - 1, jy + rayon); y++) {
                 decouvert[x][y] = true;
             }
         }
+
+        // Mettre à jour l'affichage sur la grande grille
         for (int x = 0; x < laby.getLARGEUR(); x++) {
             for (int y = 0; y < laby.getHAUTEUR(); y++) {
+                StackPane pane = casesPane[x][y];
+                if (pane == null) continue; // murs ou images ignorées
                 if (!decouvert[x][y]) {
-                    cell[x % VISION][y % VISION].setFill(Color.DARKGRAY);
-                } else if (x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1]) {
-                        if (decouvert[x][y])
-                            cell[x % VISION][y % VISION].setFill(Color.RED);
+                    pane.setOpacity(0.03);                  // presque invisible
+                } else {
+                    pane.setOpacity(1.0);                   // visible
+                    // Réaffiche sortie correctement
+                    if (x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1]) {
+                    }
+                    // Réaffiche entrée
+                    if (x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1]) {
+                    }
                 }
             }
         }
     }
+
 
     @Override
     public void mettreAJour(Observable o) {
@@ -373,14 +387,21 @@ public class LabyrintheView implements Observateur{
         Platform.runLater(() -> {
             // --- Étape 5 : vue restreinte ---
             if (numEtape == 5) {
-                vueRestrainte();   // met l'opacité selon vision
-                majMiniCarte();    // met à jour la mini-carte avec le joueur
+                vueRestrainte();
+                casesPane[ancienX][ancienY].getChildren().remove(joueurView);
+                casesPane[x][y].getChildren().add(joueurView);
+                ancienX = x;
+                ancienY = y;// met l'opacité selon vision
             }
             // --- Étapes 3 et 6 : mini-carte uniquement ---
-            else if (numEtape == 3 || numEtape == 6) {
+            else if (numEtape == 6) {
                 majMiniCarte();
-                if (numEtape == 6) majVueGlobal();
+                majVueGlobal();   // applique le masque sur la grande grille
             }
+            else if (numEtape == 3) {
+                majMiniCarte();
+            }
+
             // --- Autres étapes : vue normale avec joueur qui bouge ---
             else {
                 boolean aFrappeMur = (x == ancienX && y == ancienY);
