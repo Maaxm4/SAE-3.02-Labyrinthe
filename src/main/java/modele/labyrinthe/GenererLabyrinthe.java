@@ -51,13 +51,13 @@ public class GenererLabyrinthe {
     // Basé sur le TP :
     public static LabyrintheParfait genererParfait(int largeur, int hauteur, double distance ){
         LabyrintheParfait laby = new LabyrintheParfait(largeur, hauteur, distance);
-
+        
         boolean[][] visite = new boolean[largeur][hauteur];
         Stack<int[]> pile = new Stack<>();
 
         Random rand = new Random();
         int [] coordEntree = laby.getCoordEntree();
-
+        laby.setCoordJoueur(coordEntree[0],coordEntree[1]);
         visite[coordEntree[0]][coordEntree[1]] = true; //cellule de départ visitée
 
         pile.push(coordEntree); // ajout de la cellule de départ dans la pile
@@ -90,11 +90,12 @@ public class GenererLabyrinthe {
                 pile.pop();
             }
         }
+        laby.construireGrilleDepuisMurs();
         return laby;
     }
 
     public static void main(String[] args) {
-        LabyrintheParfait lab = GenererLabyrinthe.genererParfait(15, 20);
+        LabyrintheParfait lab = GenererLabyrinthe.genererParfait(15, 20,10);
         lab.afficher();
     }
 }
