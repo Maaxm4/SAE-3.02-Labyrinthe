@@ -2,18 +2,18 @@ package modele.labyrinthe;
 
 import java.util.*;
 
-public class LabyrintheParfait {
+public class LabyrintheParfait extends Labyrinthe{
     private final int LARGEUR, HAUTEUR;
     private final double CHEMINMIN;
     private boolean[][] mursVerticaux, murHorizontaux;
-
     private int[] coordEntree;
-
+    private Case[][] grille;
     private int[] coordSortie;
     private int[] coordJoueur;
 
     /* Constructeur */
     public LabyrintheParfait(int largeur, int hauteur, double cheminMin){
+        super(largeur,hauteur,null);
         this.HAUTEUR=hauteur;
         this.LARGEUR=largeur;
         this.CHEMINMIN = cheminMin;
@@ -33,9 +33,11 @@ public class LabyrintheParfait {
             }
         }
 
+        
         Random rand = new Random();
         this.coordEntree = new int[]{rand.nextInt(this.LARGEUR-2)+1, 0};
         this.coordSortie = new int[]{rand.nextInt(this.LARGEUR-2)+1, this.HAUTEUR-1};
+        this.coordJoueur = new int[]{coordEntree[0], coordEntree[1]};
     }
 
     /*Getters et Setters */
@@ -184,4 +186,53 @@ public class LabyrintheParfait {
         this.coordSortie = candidats.get(r.nextInt(candidats.size()));
     }
 
+   public void construireGrilleDepuisMurs() {
+        int W = LARGEUR/2;
+        int H = HAUTEUR/2;
+
+        // Nouvelle grille 2D avec murs et chemins (taille d'affichage)
+        Case[][] g = new Case[W * 2 + 1][H * 2 + 1];
+
+        // Tout est mur par défaut
+        for (int x = 0; x < g.length; x++) {
+            for (int y = 0; y < g[0].length; y++) {
+                g[x][y] = new Case(x, y);
+                g[x][y].setMur(true);
+            }
+        }
+
+        // Déposer les cellules (chemins)
+        for (int cx = 0; cx < W; cx++) {
+            for (int cy = 0; cy < H; cy++) {
+                int gx = cx * 2 + 1;
+                int gy = cy * 2 + 1;
+                g[gx][gy].setMur(false); // case accessible
+            }
+        }
+
+        // Déposer les ouvertures horizontales
+        for (int x = 0; x < W; x++) {
+            for (int y = 0; y < H - 1; y++) {
+                if (!murHorizontaux[y][x]) {
+                    int gx = x * 2 + 1;
+                    int gy = y * 2 + 2;
+                    g[gx][gy].setMur(false);
+                }
+            }
+        }
+
+        // Déposer les ouvertures verticales
+        for (int x = 0; x < W - 1; x++) {
+            for (int y = 0; y < H; y++) {
+                if (!mursVerticaux[x][y]) {
+                    int gx = x * 2 + 2;
+                    int gy = y * 2 + 1;
+                    g[gx][gy].setMur(false);
+                }
+            }
+        }
+
+        this.grille = g;
+    }
+    public Case[][] getGrille() { return grille; }
 }
