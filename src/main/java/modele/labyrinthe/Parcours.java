@@ -144,7 +144,7 @@ public class Parcours {
                 }
 
                 file.poll();
-                System.out.println("File :"+file);
+                //System.out.println("File :"+file);
             }
         }
 
@@ -174,13 +174,13 @@ public class Parcours {
             int nx = x + d[1];
             int ny = y + d[0];
 
-            if ((nx >= 0 && nx < largeur) && (ny >= 0 && ny <= hauteur)) {
+            if ((nx >= 0 && nx < largeur) && (ny >= 0 && ny < hauteur)) {
                 Case voisine = this.lab.getCase(nx,ny);
                 if(!voisine.estMur())
                     voisins.add(voisine);
             }
         }
-        System.out.println("Voisins :"+voisins);
+        //System.out.println("Voisins :"+voisins);
         return voisins;
     }
 
