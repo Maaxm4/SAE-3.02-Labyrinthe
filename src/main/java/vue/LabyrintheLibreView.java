@@ -21,10 +21,9 @@ import java.util.List;
 
 public class LabyrintheLibreView implements Observateur {
 
-    private Labyrinthe laby;
     private boolean labyParfait;
     private boolean deplacementEnCours = false;
-
+    private Labyrinthe laby;
     private LabyrintheController controller;
     private int ancienX, ancienY;
     private Rectangle[][] cell;
@@ -57,17 +56,22 @@ public class LabyrintheLibreView implements Observateur {
         imgMur = new Image(getClass().getResourceAsStream("/images/mur.jpg"));
         imgChemin = new Image(getClass().getResourceAsStream("/images/chemin.png"));
 
+        
         // Crée le labyrinthe
-        if(labyParfait){laby = GenererLabyrinthe.genererParfait(largeur,hauteur,pourcentageMurs,labyParfait)};
-        laby = GenererLabyrinthe.genererAlea(largeur, hauteur, pourcentageMurs);
+        if(labyParfait){
+            this.laby = GenererLabyrinthe.genererParfait(largeur, hauteur, pourcentageMurs);
+        }else{
+            this.laby = GenererLabyrinthe.genererAlea(largeur, hauteur, pourcentageMurs);
+        }
+       
+        
+
         laby.ajouterObservateur(this);
         controller = new LabyrintheController(laby);
         cell = new Rectangle[largeur][hauteur];
         casesPane = new StackPane[largeur][hauteur];
         partie = new Partie(laby);
 
-        int[] entree = laby.getCoordEntree();
-        laby.setCoordJoueur(entree[0], entree[1] + 1);
         int[] posJoueur = laby.getCoordJoueur();
         ancienX = posJoueur[0];
         ancienY = posJoueur[1];
