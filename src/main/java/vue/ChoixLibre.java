@@ -34,10 +34,10 @@ public class ChoixLibre extends Application {
         Label labelPourcentageMurs = new Label("Pourcentage de Murs");
         labelPourcentageMurs.getStyleClass().add("label-section");
 
-        Label labelLargeur = new Label("Largeur du labyrinthe");
+        Label labelLargeur = new Label("Largeur du labyrinthe (0-100)");
         labelLargeur.getStyleClass().add("label-section");
 
-        Label labelHauteur = new Label("Hauteur du labyrinthe");
+        Label labelHauteur = new Label("Hauteur du labyrinthe(0-100)");
         labelHauteur.getStyleClass().add("label-section");
 
         Label labelTaille = new Label("");
