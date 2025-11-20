@@ -16,7 +16,7 @@ Pour exécuter le jeu, il suffit d'utiliser Maven et d'exécuter la commande sui
 mvn javafx:run
 ``` 
 
-Assurez-vous au préalable que vos environnement Maven et JavaFX sont correctement configurés dans votre IDE.  
+Assurez-vous au préalable que vos environnements Maven et JavaFX sont correctement configurés dans votre IDE.  
 
 ## Structure
 
