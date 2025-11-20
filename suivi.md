@@ -114,3 +114,6 @@ Mot de passe : moebius
 ### Loïse  
 - Modification du README
 - Mise à jour de l'UML (image + rapport)
+- Mise à jour des tests (tests des nouvelles classes)
+- Refactoring : rendre plus efficace la génération des labyrinthes efficace
+- Début de "nettoyage" de code pour qu'il soit plus lisible et plus propre
