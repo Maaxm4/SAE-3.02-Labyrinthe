@@ -14,28 +14,31 @@ Le groupe J1 est composé de **CHEN Eva**, **MANGIN Maxence**, **VIGNERON Loïse
 
 ## 2.Structures de données pour les labyrinthes
 
-Pour ce qui est des labyrinthes aléatoirs, nous avons utilisé **un tableau bidimensionnel** `Case[][] grille` d'objets `Case`, où chaque case représente une cellule avec des attributs de coordonnées, si c'est un mur ou un chemin. Cette structure est implémentée dans la classe `Labyrinthe`. Pour les labyrinthes parfaits, nous avons utilisé **deux tableaux bidimensionnels** de booléens : 
+Pour ce qui est des labyrinthes aléatoires, nous avons utilisé **un tableau bidimensionnel** `Case[][] grille` d'objets `Case`, où chaque case représente une cellule avec des attributs de coordonnées, si c'est un mur ou un chemin. Cette structure est implémentée dans la classe `Labyrinthe`.  
+Pour les labyrinthes parfaits, nous avons utilisé **deux tableaux bidimensionnels** de booléens : 
 - `boolean[][] mursVerticaux`
 - `boolean[][] mursHorizontaux`
-Cette structure est implémentée dans la classe `LabyrintheParfait`. Nous avons décidé de ne pas utiliser d'autres structures, car celle du TP étaient plus **efficaces**, cela nous a permit de nous concentrer sur d'autres points.
+Cette structure est implémentée dans la classe `LabyrintheParfait`. Nous avons décidé de ne pas utiliser d'autres structures, car celle du TP étaient plus **efficace**.
 
 ## 3.Algorithmes de génération
 
 - Pseudo-code de l'algorithme **Labyrinthes Aléatoires** : 
 
-GénérerCheminGaranti(coordEntree) → liste<Case> chemin
-    courant ← case à coordEntree
-    ajouter courant au chemin
-    tant que y < HAUTEUR-2
-        voisinsValides ← voisins (bas, droite, gauche) internes, non présents dans chemin
-        si voisinsValides non vide
-            suivant ← choix aléatoire parmi voisinsValides
-            ajouter suivant au chemin
-            courant ← suivant
-        sinon
-            backtrack : retirer dernier élément du chemin
-    fixer coordSortie juste sous la dernière case du chemin
-    retourner chemin
+```
+GénérerCheminGaranti(coordEntree) → liste<Case> chemin  
+    courant ← case à coordEntree  
+    ajouter courant au chemin  
+    tant que y < HAUTEUR-2  
+        voisinsValides ← voisins (bas, droite, gauche) internes, non présents dans chemin  
+        si voisinsValides non vide  
+            suivant ← choix aléatoire parmi voisinsValides  
+            ajouter suivant au chemin  
+            courant ← suivant  
+        sinon  
+            backtrack : retirer dernier élément du chemin  
+    fixer coordSortie juste sous la dernière case du chemin  
+    retourner chemin  
+``` 
 
 Ensuite dans `genererAlea(largeur, hauteur, pourcentageMurs)` :
 
@@ -48,6 +51,7 @@ Implémentation : méthode `genererAlea` dans `GenererLabyrinthe.java` qui appel
 
 - Pseudo-code de l'algorithme **Labyrinthes Parfaits** :
 
+```
 GénérerLabyrintheParfait(largeur, hauteur)
     tous les murs verticaux et horizontaux ← true
     choisir coordEntree aléatoire sur ligne du haut
@@ -64,6 +68,7 @@ GénérerLabyrintheParfait(largeur, hauteur)
         sinon
             pile.dépiler()
     choisir coordSortie aléatoire sur ligne du bas
+```
 
 Structures utilisées : deux tableaux booléens pour les murs, `boolean[][] visite`, `Stack<int[]>` pour la pile.
 Justification : les tableaux booléens sont extrêmement **compacts** et **rapides**.
@@ -102,13 +107,13 @@ aucun objet `LabyrintheParfait` ni aucune `Case` n’est créé pendant l’algo
 
 - **Labyrinthes aléatoires** : conservation de la structure `Case[][] grille` dans la classe `Labyrinthe`, avec génération d'un chemin garanti via `Parcours.genererChemin()`, grâce à une `ArrayList<Case>`, puis un marquage des cases comme non-mur.
 
-- **Génération statique** des labyrinthes parfaits dans la classe `GenererLabyrinthe`, pour ne créer l'objet `LabyrintheParfait` que à la toute fin, réduisant le nombre d'instance.
+- **Génération statique** des labyrinthes parfaits dans la classe `GenererLabyrinthe`, pour ne créer l'objet `LabyrintheParfait` que à la toute fin, réduisant le nombre d'instances.
 
 - **Système de progression** : 
     - Dans la classe `Progression`, l'utilisation d'une `HashMap<Integer, Map<Difficulte, Boolean>>` pour une validation par un accès direct, avec une validation de chaque défi et de chaque étape, au lieu d'une recherche linéaire dans la liste d'étapes
     - Les étapes ont des tailles croissantes définies dans le constructeur de `Progression`, c qui permet de charger progressivement des labyrinthes de plus en plus complexes au fur et à mesure que le joueur avance.
     - Les classes `Joueur`, `Progression`, `Etape`, `Defi` implémentent toutes `Serializable` pour une sauvegarde rapide.
 
-Ces choix d'implémentation fourni dans le code représentent nos efforts d'optimisation que nous avons effectués, et qui ont un impact sur les performances et la consommation de mémoire.
+Ces choix d'implémentation représentent les efforts d'optimisation que nous avons effectués, et qui ont un impact sur les performances et la consommation de mémoire.
 
 
