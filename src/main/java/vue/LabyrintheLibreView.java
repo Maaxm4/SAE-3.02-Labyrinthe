@@ -41,7 +41,7 @@ public class LabyrintheLibreView implements Observateur {
     private Image imgChemin;
     private ImageView joueurView;
     private StackPane[][] casesPane;
-    private int TAILLE_CASE = 0;
+    private int taille_case = 0;
 
     public LabyrintheLibreView(int largeur, int hauteur, double pourcentageMurs, boolean labyParfait) {
         this.largeur = largeur;
@@ -82,7 +82,7 @@ public class LabyrintheLibreView implements Observateur {
         // Taille des cases calculée une seule fois
         double screenWidth = javafx.stage.Screen.getPrimary().getBounds().getWidth();
         double screenHeight = javafx.stage.Screen.getPrimary().getBounds().getHeight();
-        this.TAILLE_CASE = (int) Math.min(screenWidth * 0.6 / largeur, screenHeight * 0.7 / hauteur);
+        this.taille_case = (int) Math.min(screenWidth * 0.6 / largeur, screenHeight * 0.7 / hauteur);
 
         GridPane grid = new GridPane();
         Parcours parcours = new Parcours(laby);
@@ -93,18 +93,18 @@ public class LabyrintheLibreView implements Observateur {
             for (int y = 0; y < hauteur; y++) {
                 StackPane spCase = new StackPane();
                 Case c = laby.getGrille()[x][y];
-                Rectangle rect = new Rectangle(TAILLE_CASE, TAILLE_CASE);
+                Rectangle rect = new Rectangle(taille_case, taille_case);
 
                 if (c.estMur()) {
                     ImageView murView = new ImageView(imgMur);
-                    murView.setFitWidth(TAILLE_CASE);
-                    murView.setFitHeight(TAILLE_CASE);
+                    murView.setFitWidth(taille_case);
+                    murView.setFitHeight(taille_case);
                     spCase.getChildren().add(murView);
                 } else {
                     ImageView cheminView = new ImageView(imgChemin);
                     cheminView.setOpacity(0.5);
-                    cheminView.setFitWidth(TAILLE_CASE);
-                    cheminView.setFitHeight(TAILLE_CASE);
+                    cheminView.setFitWidth(taille_case);
+                    cheminView.setFitHeight(taille_case);
                     spCase.getChildren().add(cheminView);
 
                     rect.setStroke(Color.GRAY);
@@ -129,8 +129,8 @@ public class LabyrintheLibreView implements Observateur {
 
         // Ajout du joueur
         joueurView = new ImageView(imgJoueur);
-        joueurView.setFitWidth(TAILLE_CASE);
-        joueurView.setFitHeight(TAILLE_CASE);
+        joueurView.setFitWidth(taille_case);
+        joueurView.setFitHeight(taille_case);
         casesPane[ancienX][ancienY].getChildren().add(joueurView);
 
         // Boutons de déplacement
@@ -243,8 +243,8 @@ public class LabyrintheLibreView implements Observateur {
                 Rectangle rect = cell[ancienX][ancienY];
                 if (rect != null) {
                     ImageView cheminView = new ImageView(imgChemin);
-                    cheminView.setFitWidth(TAILLE_CASE);
-                    cheminView.setFitHeight(TAILLE_CASE);
+                    cheminView.setFitWidth(taille_case);
+                    cheminView.setFitHeight(taille_case);
                     casesPane[ancienX][ancienY].getChildren().add(cheminView);
                 }
                 cpt++;
