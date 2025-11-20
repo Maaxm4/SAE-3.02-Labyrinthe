@@ -16,7 +16,7 @@ import modele.labyrinthe.*;
 import modele.partie.Partie;
 import vue.utils.ThemeManager;
 
-public class LabyrintheParfaitView implements Observateur {
+public class LabyrintheParfaitLibreView implements Observateur {
 
     private boolean deplacementEnCours = false;
     private LabyrintheParfait laby;
@@ -34,7 +34,7 @@ public class LabyrintheParfaitView implements Observateur {
     private StackPane[][] casesPane;
     private int taille_case = 40;
 
-    public LabyrintheParfaitView(int largeur, int hauteur, double distanceMin) {
+    public LabyrintheParfaitLibreView(int largeur, int hauteur, double distanceMin) {
         this.laby = GenererLabyrinthe.genererParfait(largeur, hauteur, distanceMin);
     }
 

@@ -11,7 +11,7 @@ import vue.utils.ThemeManager;
 
 public class ChoixLibre extends Application {
     LabyrintheLibreView lbl;
-    LabyrintheParfaitView lpv;
+    LabyrintheParfaitLibreView lpv;
     @Override
     public void start(Stage stage){
 
@@ -96,7 +96,7 @@ public class ChoixLibre extends Application {
             double distance , porcentage;
             if(labyParfait) {
                 distance = Integer.parseInt(champPourcentage.getText());
-                lpv = new LabyrintheParfaitView(largeur, hauteur,distance);
+                lpv = new LabyrintheParfaitLibreView(largeur, hauteur,distance);
                 lpv.afficher(stage);
             }else{
                 porcentage = Integer.parseInt(champPourcentage.getText()) * 0.01;
