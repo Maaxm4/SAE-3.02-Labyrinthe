@@ -21,7 +21,7 @@ public class CheminMinimum {
         for (int[] d : dirs) {
             int nx = x + d[0];
             int ny = y + d[1];
-            if (nx > 0 && nx < laby.getlargueur() - 1 && ny > 0 && ny < laby.getHAUTEUR() - 1) {
+            if (nx > 0 && nx < laby.getLARGEUR() - 1 && ny > 0 && ny < laby.getHAUTEUR() - 1) {
                 Case voisin = laby.getCase(nx, ny);
                 if (!chemin.contains(voisin) && !voisin.estMur()) {
                     voisins.add(voisin);
