@@ -49,49 +49,51 @@ public class GenererLabyrinthe {
 
 
     // Basé sur le TP :
-    public static LabyrintheParfait genererParfait(int largeur, int hauteur, double distance ){
+    public static LabyrintheParfait genererParfait(int largeur, int hauteur, double distance) {
         LabyrintheParfait laby = new LabyrintheParfait(largeur, hauteur, distance);
-        
+
         boolean[][] visite = new boolean[largeur][hauteur];
         Stack<int[]> pile = new Stack<>();
 
         Random rand = new Random();
-        int [] coordEntree = laby.getCoordEntree();
-        visite[coordEntree[0]][coordEntree[1]] = true; //cellule de départ visitée
 
-        pile.push(coordEntree); // ajout de la cellule de départ dans la pile
+        int[] coordEntree = laby.getCoordEntree();
+        int ex = coordEntree[0];
+        int ey = coordEntree[1];
 
-        while(!pile.isEmpty()){
+        visite[ex][ey] = true;
+        pile.push(new int[]{ex, ey});
+
+        while (!pile.isEmpty()) {
             int[] courant = pile.peek();
             int x = courant[0];
             int y = courant[1];
 
             List<int[]> voisins = new ArrayList<>();
-            //on regarde voisin du haut
-            if (y > 0 && !visite[x][y-1]) voisins.add(new int[]{x, y-1});
-            //celui du bas
-            if (y < hauteur-1 && !visite[x][y+1]) voisins.add(new int[]{x, y+1});
-            //gauche
-            if (x > 0 && !visite[x-1][y]) voisins.add(new int[]{x-1, y});
-            //droite
-            if (x < largeur-1 && !visite[x+1][y]) voisins.add(new int[]{x+1, y});
 
-            if(!voisins.isEmpty()){
-                int[] voisinAlea = voisins.get(rand.nextInt(voisins.size())); //un voisin aléatoire parmi les voisins
-                int vx = voisinAlea[0]; // coordonnée x
-                int vy = voisinAlea[1]; // et y du voisin choisi
+            if (y > 0 && !visite[x][y - 1]) voisins.add(new int[]{x, y - 1});
+            if (y < hauteur - 1 && !visite[x][y + 1]) voisins.add(new int[]{x, y + 1});
+            if (x > 0 && !visite[x - 1][y]) voisins.add(new int[]{x - 1, y});
+            if (x < largeur - 1 && !visite[x + 1][y]) voisins.add(new int[]{x + 1, y});
 
-                laby.enleverMur(x, y, vx, vy); //on enlève le mur entre les deux voisins
+            if (!voisins.isEmpty()) {
+                int[] v = voisins.get(rand.nextInt(voisins.size()));
+                int vx = v[0];
+                int vy = v[1];
 
-                visite[vx][vy] = true; //on indique que le voisin choisi a été déjà visité
-                pile.push(voisinAlea); // on l'ajoute à la pile
-            }else{
+                // supprime le mur entre courant et voisin
+                laby.enleverMur(x, y, vx, vy);
+
+                visite[vx][vy] = true;
+                pile.push(v);
+            } else {
                 pile.pop();
             }
         }
-        laby.construireGrilleDepuisMurs();
+
         return laby;
     }
+
 
     public static void main(String[] args) {
         LabyrintheParfait lab = GenererLabyrinthe.genererParfait(15, 20,10);

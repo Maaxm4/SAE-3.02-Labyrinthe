@@ -11,6 +11,7 @@ import vue.utils.ThemeManager;
 
 public class ChoixLibre extends Application {
     LabyrintheLibreView lbl;
+    LabyrintheParfaitView lpv;
     @Override
     public void start(Stage stage){
 
@@ -82,26 +83,26 @@ public class ChoixLibre extends Application {
         valider.setOnAction(e -> {
             boolean labyParfait = parfait.isSelected();
             int largeur = Integer.parseInt(champLargeur.getText());
-            while(largeur > 101){
+            while(largeur > 70 || largeur < 10){
                 labelTaille.setText("Mais t'as cru c'était open bar la taille du labyrinthe? Y'as des limites chef");
                 return;
             }
             
             int hauteur = Integer.parseInt(champHauteur.getText());
-            while(hauteur > 101){
+            while(hauteur > 70 || hauteur < 10){
                 labelTaille.setText("Mais t'as cru c'était open bar la taille du labyrinthe? Y'as des limites chef");
                 return;
             }
             double distance , porcentage;
             if(labyParfait) {
                 distance = Integer.parseInt(champPourcentage.getText());
-                lbl = new LabyrintheLibreView(largeur, hauteur, distance,labyParfait);
+                lpv = new LabyrintheParfaitView(largeur, hauteur,distance);
+                lpv.afficher(stage);
             }else{
                 porcentage = Integer.parseInt(champPourcentage.getText()) * 0.01;
                 lbl = new LabyrintheLibreView(largeur, hauteur, porcentage,labyParfait);
+                lbl.afficher(stage);
             }
-
-            lbl.afficher(stage);
         });
 
         annuler.setOnAction(e -> new HomeView().start(stage));

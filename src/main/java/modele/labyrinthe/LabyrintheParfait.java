@@ -5,7 +5,8 @@ import java.util.*;
 public class LabyrintheParfait extends Labyrinthe{
     private final int LARGEUR, HAUTEUR;
     private final double CHEMINMIN;
-    private boolean[][] mursVerticaux, murHorizontaux;
+    public boolean[][] mursVerticaux;
+    public boolean[][] murHorizontaux;
     private int[] coordEntree;
     private Case[][] grille;
     private int[] coordSortie;
@@ -166,6 +167,33 @@ public class LabyrintheParfait extends Labyrinthe{
             return mursVerticaux[minX][y1];
         }
     }
+
+    public void deplacerJoueur(Direction dir) {
+        int x = coordJoueur[0];
+        int y = coordJoueur[1];
+        int nx = x, ny = y;
+
+        switch(dir) {
+            case HAUT -> ny--;
+            case BAS -> ny++;
+            case GAUCHE -> nx--;
+            case DROITE -> nx++;
+        }
+
+        // Vérifie si on reste dans le labyrinthe
+        if(nx < 0 || ny < 0 || nx >= LARGEUR || ny >= HAUTEUR) return;
+
+        // Vérifie si un mur bloque le déplacement
+        if(murEntreCases(x, y, nx, ny)) return;
+
+        // Déplace le joueur
+        coordJoueur[0] = nx;
+        coordJoueur[1] = ny;
+
+        // Notifie les observateurs pour mise à jour de la vue
+        notifierObservateurs();
+    }
+
 
     private void placerSortieAvecDistanceMin() {
         List<int[]> candidats = new ArrayList<>();

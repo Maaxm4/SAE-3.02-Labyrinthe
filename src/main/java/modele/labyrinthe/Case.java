@@ -18,6 +18,10 @@ public class Case {
 
     /** Indique si la case a été visitée . */
     private boolean estVisitee;
+    private boolean murHaut;
+    private boolean murBas;
+    private boolean murGauche;
+    private boolean murDroite;
 
     /**
      * Construit une nouvelle case aux coordonnées spécifiées.
@@ -32,7 +36,23 @@ public class Case {
         this.estMur = false;
         this.estChemin = false;
         this.estVisitee = false;
+        this.murHaut = true;
+        this.murBas = true;
+        this.murGauche = true;
+        this.murDroite = true;
     }
+
+    // Getters pour les murs
+    public boolean estMurHaut() { return murHaut; }
+    public boolean estMurBas() { return murBas; }
+    public boolean estMurGauche() { return murGauche; }
+    public boolean estMurDroite() { return murDroite; }
+
+    // Setters pour les murs
+    public void setMurHaut(boolean val) { murHaut = val; }
+    public void setMurBas(boolean val) { murBas = val; }
+    public void setMurGauche(boolean val) { murGauche = val; }
+    public void setMurDroite(boolean val) { murDroite = val; }
 
     /**
      * Retourne les coordonnées de la case.
