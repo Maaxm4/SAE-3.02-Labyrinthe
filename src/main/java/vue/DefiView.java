@@ -7,14 +7,10 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
-import javafx.scene.paint.CycleMethod;
-import javafx.scene.paint.LinearGradient;
-import javafx.scene.paint.Stop;
 import javafx.stage.Stage;
 import modele.joueur.Joueur;
 import modele.labyrinthe.Difficulte;
-import utils.ThemeManager;
+import vue.utils.ThemeManager;
 
 public class DefiView {
 

@@ -15,7 +15,7 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import modele.labyrinthe.*;
 import modele.partie.*;
-import utils.ThemeManager;
+import vue.utils.ThemeManager;
 
 import java.util.List;
 

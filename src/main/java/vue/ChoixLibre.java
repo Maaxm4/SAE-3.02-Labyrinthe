@@ -6,12 +6,8 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
-import javafx.scene.paint.CycleMethod;
-import javafx.scene.paint.LinearGradient;
-import javafx.scene.paint.Stop;
 import javafx.stage.Stage;
-import utils.ThemeManager;
+import vue.utils.ThemeManager;
 
 public class ChoixLibre extends Application {
     LabyrintheLibreView lbl;

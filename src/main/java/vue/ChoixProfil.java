@@ -7,7 +7,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
-import utils.ThemeManager;
+import vue.utils.ThemeManager;
 
 public class ChoixProfil extends Application {
 

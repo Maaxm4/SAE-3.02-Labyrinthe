@@ -12,7 +12,7 @@ import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import modele.joueur.Joueur;
 import modele.joueur.Sauvegarde;
-import utils.ThemeManager;
+import vue.utils.ThemeManager;
 
 public class CreerJoueur extends Application {
     public void start(Stage stage) {

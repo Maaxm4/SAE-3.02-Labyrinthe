@@ -12,16 +12,13 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
-import javafx.scene.paint.CycleMethod;
-import javafx.scene.paint.LinearGradient;
-import javafx.scene.paint.Stop;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import modele.joueur.Joueur;
 import modele.joueur.Sauvegarde;
 import modele.labyrinthe.*;
 import modele.partie.PartieProgression;
-import utils.ThemeManager;
+import vue.utils.ThemeManager;
 
 import java.util.List;
 

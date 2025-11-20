@@ -11,7 +11,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
-import utils.ThemeManager;
+import vue.utils.ThemeManager;
 
 
 public class HomeView extends Application {

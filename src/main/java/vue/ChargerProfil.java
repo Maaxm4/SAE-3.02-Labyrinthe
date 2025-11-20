@@ -13,7 +13,7 @@ import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import modele.joueur.Joueur;
 
-import utils.ThemeManager;
+import vue.utils.ThemeManager;
 
 public class ChargerProfil extends Application {
 

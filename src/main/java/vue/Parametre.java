@@ -1,6 +1,5 @@
 package vue;
 
-import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -9,7 +8,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
-import utils.ThemeManager;
+import vue.utils.ThemeManager;
 
 
 public class Parametre {

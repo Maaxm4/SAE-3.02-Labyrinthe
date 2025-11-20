@@ -1,4 +1,4 @@
-package utils;
+package vue.utils;
 
 public class ThemeManager {
 
