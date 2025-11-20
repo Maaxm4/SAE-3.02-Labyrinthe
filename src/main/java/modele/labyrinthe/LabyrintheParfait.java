@@ -3,7 +3,7 @@ package modele.labyrinthe;
 import java.util.*;
 
 public class LabyrintheParfait extends Labyrinthe{
-    private final int LARGEUR, HAUTEUR;
+//    private final int super.getLARGEUR(), super.getHAUTEUR();
     private final double CHEMINMIN;
     public boolean[][] mursVerticaux;
     public boolean[][] murHorizontaux;
@@ -15,29 +15,27 @@ public class LabyrintheParfait extends Labyrinthe{
     /* Constructeur */
     public LabyrintheParfait(int largeur, int hauteur, double cheminMin){
         super(largeur,hauteur,null);
-        this.HAUTEUR=hauteur;
-        this.LARGEUR=largeur;
         this.CHEMINMIN = cheminMin;
 
-        this.mursVerticaux = new boolean[this.LARGEUR-1][this.HAUTEUR];
-        this.murHorizontaux= new boolean[this.HAUTEUR-1][this.LARGEUR];
+        this.mursVerticaux = new boolean[super.getLARGEUR()-1][super.getHAUTEUR()];
+        this.murHorizontaux= new boolean[super.getHAUTEUR()-1][super.getLARGEUR()];
 
-        for(int i = 0; i<this.LARGEUR-1;i++){
-            for(int j = 0; j<this.HAUTEUR;j++){
+        for(int i = 0; i<this.getLARGEUR()-1;i++){
+            for(int j = 0; j<super.getHAUTEUR();j++){
                 this.mursVerticaux[i][j]=true;
             }
         }
 
-        for(int i = 0; i<this.HAUTEUR-1; i++){
-            for(int j = 0; j<this.LARGEUR;j++){
+        for(int i = 0; i<super.getHAUTEUR()-1; i++){
+            for(int j = 0; j<super.getLARGEUR();j++){
                 this.murHorizontaux[i][j]=true;
             }
         }
 
         
         Random rand = new Random();
-        this.coordEntree = new int[]{rand.nextInt(this.LARGEUR-2)+1, 0};
-        this.coordSortie = new int[]{rand.nextInt(this.LARGEUR-2)+1, this.HAUTEUR-1};
+        this.coordEntree = new int[]{rand.nextInt( super.getLARGEUR()-2)+1, 0};
+        this.coordSortie = new int[]{rand.nextInt( super.getLARGEUR()-2)+1, super.getHAUTEUR()-1};
         this.coordJoueur = new int[]{coordEntree[0], coordEntree[1]};
     }
 
@@ -64,11 +62,11 @@ public class LabyrintheParfait extends Labyrinthe{
     }
 
     public int getHAUTEUR() {
-        return this.HAUTEUR;
+        return super.getHAUTEUR();
     }
 
     public int getLARGEUR() {
-        return this.LARGEUR;
+        return super.getLARGEUR();
     }
 
     /*Méthodes :*/
@@ -85,12 +83,12 @@ public class LabyrintheParfait extends Labyrinthe{
 
     public void afficher() {
         // Affichage la ligne du haut
-        for (int x = 0; x < LARGEUR; x++) System.out.print("+---");
+        for (int x = 0; x < super.getLARGEUR(); x++) System.out.print("+---");
         System.out.println("+");
 
-        for (int y = 0; y < HAUTEUR; y++) {
+        for (int y = 0; y < super.getHAUTEUR(); y++) {
             // murs verticaux
-            for (int x = 0; x < LARGEUR; x++) {
+            for (int x = 0; x < super.getLARGEUR(); x++) {
                 // Mur vertical gauche
                 if (x == 0) System.out.print("|");
 
@@ -100,7 +98,7 @@ public class LabyrintheParfait extends Labyrinthe{
                 else System.out.print("   ");
 
                 // Mur vertical à droite (sauf dernière cellule, déjà fermé à la fin)
-                if (x < LARGEUR - 1) {
+                if (x < super.getLARGEUR() - 1) {
                     if (mursVerticaux[x][y]) System.out.print("|");
                     else System.out.print(" ");
                 }
@@ -108,22 +106,22 @@ public class LabyrintheParfait extends Labyrinthe{
             System.out.println("|"); // mur droit de la dernière cellule
 
             // murs horizontaux
-            for (int x = 0; x < LARGEUR; x++) {
+            for (int x = 0; x < super.getLARGEUR(); x++) {
                 System.out.print("+");
-                if (y < HAUTEUR - 1 && murHorizontaux[y][x]) System.out.print("---");
+                if (y < super.getHAUTEUR() - 1 && murHorizontaux[y][x]) System.out.print("---");
                 else System.out.print("   ");
             }
             System.out.println("+");
         }
 
         // Ligne finale en bas du labyrinthe (ne pas compter les "+" au dessus qui servent à rien)
-        for (int x = 0; x < LARGEUR; x++) System.out.print("+---");
+        for (int x = 0; x < super.getLARGEUR(); x++) System.out.print("+---");
         System.out.println("+");
     }
 
     private int distanceDepuisEntree(int sx, int sy) {
         Queue<int[]> queue = new LinkedList<>();
-        boolean[][] visited = new boolean[LARGEUR][HAUTEUR];
+        boolean[][] visited = new boolean[super.getLARGEUR()][super.getHAUTEUR()];
 
         queue.add(coordEntree);
         visited[coordEntree[0]][coordEntree[1]] = true;
@@ -144,7 +142,7 @@ public class LabyrintheParfait extends Labyrinthe{
                 int nx = x + dir[0];
                 int ny = y + dir[1];
 
-                if(nx >= 0 && nx < LARGEUR && ny >= 0 && ny < HAUTEUR
+                if(nx >= 0 && nx < super.getLARGEUR() && ny >= 0 && ny < super.getHAUTEUR()
                         && !visited[nx][ny]
                         && !murEntreCases(x,y,nx,ny)) {
 
@@ -181,7 +179,7 @@ public class LabyrintheParfait extends Labyrinthe{
         }
 
         // Vérifie si on reste dans le labyrinthe
-        if(nx < 0 || ny < 0 || nx >= LARGEUR || ny >= HAUTEUR) return;
+        if(nx < 0 || ny < 0 || nx >= super.getLARGEUR() || ny >= super.getHAUTEUR()) return;
 
         // Vérifie si un mur bloque le déplacement
         if(murEntreCases(x, y, nx, ny)) return;
@@ -198,11 +196,11 @@ public class LabyrintheParfait extends Labyrinthe{
     private void placerSortieAvecDistanceMin() {
         List<int[]> candidats = new ArrayList<>();
 
-        // cases du bas seulement (y = HAUTEUR - 1)
-        for(int x = 1; x < LARGEUR - 1; x++){
-            int d = distanceDepuisEntree(x, HAUTEUR - 1);
+        // cases du bas seulement (y = super.getHAUTEUR() - 1)
+        for(int x = 1; x < super.getLARGEUR() - 1; x++){
+            int d = distanceDepuisEntree(x, super.getHAUTEUR() - 1);
             if(d >= CHEMINMIN){
-                candidats.add(new int[]{x, HAUTEUR - 1});
+                candidats.add(new int[]{x, super.getHAUTEUR() - 1});
             }
         }
 
@@ -215,8 +213,8 @@ public class LabyrintheParfait extends Labyrinthe{
     }
 
    public void construireGrilleDepuisMurs() {
-        int W = LARGEUR/2;
-        int H = HAUTEUR/2;
+        int W = super.getLARGEUR()/2;
+        int H = super.getHAUTEUR()/2;
 
         // Nouvelle grille 2D avec murs et chemins (taille d'affichage)
         Case[][] g = new Case[W * 2 + 1][H * 2 + 1];
@@ -259,7 +257,6 @@ public class LabyrintheParfait extends Labyrinthe{
                 }
             }
         }
-
         this.grille = g;
     }
     public Case[][] getGrille() { return grille; }

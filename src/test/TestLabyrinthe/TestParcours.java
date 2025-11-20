@@ -4,6 +4,8 @@ import modele.labyrinthe.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.util.List;
+import java.util.Set;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TestParcours {
@@ -91,7 +93,8 @@ public class TestParcours {
     @Test
     void testGetVoisinsCheminExclutChemin() {
         Case centre = lab.getCase(2, 2);
-        List<Case> chemin = List.of(lab.getCase(2, 1)); // on considère que cette case est déjà dans le chemin
+
+        Set<Case> chemin = Set.of(lab.getCase(2, 1)); // case déjà visitée
         List<Case> voisins = parcours.getVoisinsChemin(centre, chemin);
 
         assertFalse(voisins.contains(lab.getCase(2, 1)));
