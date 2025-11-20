@@ -445,8 +445,8 @@ public class LabyrintheView implements Observateur{
         if (cptMur >= 100) return "Bon tu sais quoi? J'abandonne, débrouilles-toi";
         if (cptMur >= 60) return "J'suis pas sûr, mais je crois c'est toujours un mur que tu tapes";
         if (cptMur >= 40) return "Après tout... pourquoi pas hein?";
-        if (cptMur >= 20) return "Noir = Mur, Blanc = Chemin, Vert = Entrée, Rouge = Sortie, Gold = toi, joueur";
-        if (cptMur >= 10) return "Hum, les cases noires sont des murs au cas où";
+        if (cptMur >= 20) return "Briques = Mur, Herbe = Chemin, Vert = Entrée, Rouge = Sortie, Champignon = toi, joueur";
+        if (cptMur >= 10) return "Hum, les briques sont des murs au cas où";
         if (cptMur >= 2) return "Aïe!";
         return "";
     }
