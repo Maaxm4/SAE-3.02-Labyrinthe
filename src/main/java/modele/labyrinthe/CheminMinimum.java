@@ -21,7 +21,7 @@ public class CheminMinimum {
         for (int[] d : dirs) {
             int nx = x + d[0];
             int ny = y + d[1];
-            if (nx > 0 && nx < laby.getLARGEUR() - 1 && ny > 0 && ny < laby.getHAUTEUR() - 1) {
+            if (nx > 0 && nx < laby.getlargueur() - 1 && ny > 0 && ny < laby.getHAUTEUR() - 1) {
                 Case voisin = laby.getCase(nx, ny);
                 if (!chemin.contains(voisin) && !voisin.estMur()) {
                     voisins.add(voisin);
@@ -73,19 +73,19 @@ public class CheminMinimum {
         return (dx + dy) == 1;
     }
 
-    public static Labyrinthe genererAvecCheminMinimum(int largeur, int hauteur, int longueurCheminMin, Difficulte Difficulte){
+    public static Labyrinthe genererAvecCheminMinimum(int largueur, int hauteur, int longueurCheminMin, Difficulte Difficulte){
         if(longueurCheminMin < 2){
             throw new IllegalArgumentException("longueur mine >2");
         } 
-        if (longueurCheminMin> (largeur-2)*(hauteur-2)){
+        if (longueurCheminMin> (largueur-2)*(hauteur-2)){
             throw new IllegalArgumentException("La longueur du chemin minimum doit être au moins 2 (entrée + sortie)");
         }
 
-        Labyrinthe laby = new Labyrinthe(largeur, hauteur, Difficulte);
+        Labyrinthe laby = new Labyrinthe(largueur, hauteur, Difficulte);
         Random rand = new Random();
 
         //recup coo de l'entrée
-        int entreeX = rand.nextInt(largeur - 2) + 1;
+        int entreeX = rand.nextInt(largueur - 2) + 1;
         laby.setCoordEntree(entreeX, 0);
         Case entree = laby.getCase(entreeX, 0);
         entree.setMur(false);
@@ -135,7 +135,7 @@ public class CheminMinimum {
         List<Case> bordsSortie = new ArrayList<>();
         for (int y = 1; y < hauteur - 1; y++) {
             Case cGauche = laby.getCase(0, y);
-            Case cDroite = laby.getCase(largeur - 1, y);
+            Case cDroite = laby.getCase(largueur - 1, y);
             if (!cGauche.estMur()) bordsSortie.add(cGauche);
             if (!cDroite.estMur()) bordsSortie.add(cDroite);
         }
@@ -145,7 +145,7 @@ public class CheminMinimum {
             sortie = bordsSortie.get(rand.nextInt(bordsSortie.size()));
         } else {
             // Forcer une sortie sur le bord bas
-            int sortieX = rand.nextInt(largeur - 2) + 1;
+            int sortieX = rand.nextInt(largueur - 2) + 1;
             sortie = laby.getCase(sortieX, hauteur - 1);
         }
         sortie.setMur(false);
@@ -157,7 +157,7 @@ public class CheminMinimum {
 
         // 4. Ajouter des murs aléatoires (selon difficulté)
         double pourcentageMurs = Difficulte.getPourcentage();
-        for (int x = 1; x < largeur - 1; x++) {
+        for (int x = 1; x < largueur - 1; x++) {
             for (int y = 1; y < hauteur - 1; y++) {
                 Case c = laby.getCase(x, y);
                 if (!caseChemin.contains(c) && rand.nextDouble() < pourcentageMurs) {

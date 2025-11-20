@@ -78,7 +78,7 @@ Implémentation : méthode statique `genererParfait(largeur, hauteur, distanceMi
 
 #### 4.2 Labyrinthes parfaits – comparaison des structures de données (3pt)
 
-| n    | Taille (n × 2n)  | Structure TP2<br>2 tableaux booléens (ms)  | Structure Case[][] (ms)  | Gain |
+| n    | Taille (n × 2n)  | Structure TP2      tableaux booléens (ms)  | Structure Case[][] (ms)  | Gain |
 |------|------------------|--------------------------------------------|--------------------------|------|
 | 20   | 20 × 40          |                                            |                          |      |
 | 50   | 50 × 100         |                                            |                          |      |
@@ -89,3 +89,19 @@ Implémentation : méthode statique `genererParfait(largeur, hauteur, distanceMi
 **Conclusion** :  
 
 ## 5.Complément et Bilan
+
+- **Labyrinthes Parfaits** : l'utilisation exclusive des deux tableaux de booléens `mursVerticaux` et `mursHorizontaux` dans la classe `LabyrintheParfait`.
+Cette structure évite totalement la création d'un objet `Case` par cellule (économie de plusieurs centaines d'objets sur les créations de grande taille) et permet des accès extrêmement rapides lors de la génération et des parcours.
+
+- **Labyrinthes aléatoires** : conservation de la stucture `Case[][] grille` dans la classe `Labyrinthe`, avec génération d'un chemin garanti via `Parcours.genererChemin()`, grâce à une `ArrayList<Case>`, puis un marquage des cases comme non-mur.
+
+- **Génération statique** des labyrinthes parfaits dans la classe `GenererLabyrinthe`, pour ne créer l'objet `LabyrintheParfait` que à la toute fin, réduisant le nombre d'instance.
+
+- **Système de progression** : 
+    - Dans la classe `Progression`, l'utilisation `HashMap<Interger, Map<Difficulte, Boolean>>` validation pour un accès direct, avec une validation de chaque défi et de chaque étape, au lieu d'une reccherche linéaire dans la liste d'étapes
+    - Les étapes ont des tailles croissantes définies dans le constructeur de `Progression`, c qui permet de charger progressivement des labyrinthes de plus en plus complexe au fur et à mesure que le joueur avance.
+    - Les classes `Joueur`, `Progression`, `Etape`, `Defi` implémentent toutes `Serializable` pour une sauvegarde rapide.
+
+Ces choix d'implémentation fourni dans le code représentent nos efforts d'optimisation que nous avons effectués, et qui on tun impact sur les performances et la consommation de mémoire.
+
+
