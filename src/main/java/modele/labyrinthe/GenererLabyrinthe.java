@@ -57,7 +57,6 @@ public class GenererLabyrinthe {
 
         Random rand = new Random();
         int [] coordEntree = laby.getCoordEntree();
-        laby.setCoordJoueur(coordEntree[0],coordEntree[1]);
         visite[coordEntree[0]][coordEntree[1]] = true; //cellule de départ visitée
 
         pile.push(coordEntree); // ajout de la cellule de départ dans la pile

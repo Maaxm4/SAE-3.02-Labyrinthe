@@ -72,9 +72,11 @@ public class LabyrintheLibreView implements Observateur {
         casesPane = new StackPane[largeur][hauteur];
         partie = new Partie(laby);
 
+        int[] entree = laby.getCoordEntree();
+        laby.setCoordJoueur(entree[0], entree[1] + 1);
         int[] posJoueur = laby.getCoordJoueur();
-        ancienX = posJoueur[0];
-        ancienY = posJoueur[1];
+        this.ancienX = posJoueur[0];
+        this.ancienY = posJoueur[1];
 
         // Taille des cases calculée une seule fois
         double screenWidth = javafx.stage.Screen.getPrimary().getBounds().getWidth();
