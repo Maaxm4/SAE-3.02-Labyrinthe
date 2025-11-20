@@ -267,4 +267,11 @@ public class Progression implements Serializable {
         this.validation = validation;
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if(o.getClass()!=this.getClass())return false;
+        Progression other = (Progression) o;
+        return etapeActuelle == other.etapeActuelle && etapes.equals(other.etapes) && validation.equals(other.validation);
+    }
 }

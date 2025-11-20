@@ -37,8 +37,8 @@ public class ProgressionTest {
     void testConstructeurParDefaut() {
         Progression progression = new Progression();
         assertNotNull(progression.getEtapes(), "La liste d'étapes ne doit pas être null");
-        assertTrue(progression.getEtapes().isEmpty(), "La liste d'étapes doit être vide");
-        assertEquals(3, progression.getEtapes().size(), "La taille de la liste d'étapes doit être 0");
+        assertFalse(progression.getEtapes().isEmpty(), "La liste d'étapes ne doit être vide");
+        assertEquals(6, progression.getEtapes().size());
         assertEquals(1, progression.getIntEtapeActuelle());
     }
 
@@ -64,16 +64,19 @@ public class ProgressionTest {
     void testValiderDefi(){
         Progression progression = new Progression();
         int i=progression.getIntEtapeActuelle();
+        progression.validerDefi(i, Difficulte.FACILE);
         assertTrue(progression.getValidation().get(i).get(Difficulte.FACILE));
         assertTrue(progression.getEtapeActuelle().getDefi(Difficulte.FACILE).isTermine());
     }
     @Test
     void testAvancerEtape() {
+        etapes.add(new Etape(30, 30));
+        etapes.add(new Etape(20,20));
         Progression progression = new Progression(etapes, etapeActuelle);
         int etapeAnterieure = progression.getIntEtapeActuelle();
 
         assertFalse(progression.avancerEtape());
-        assertEquals(etapeAnterieure, progression.getEtapeActuelle());
+        assertEquals(etapeAnterieure, progression.getIntEtapeActuelle());
 
         for (Defi d : progression.getEtapeActuelle().getDefis()){
             d.defiTermine();
@@ -89,16 +92,16 @@ public class ProgressionTest {
     }
 
     @Test
-    void testAfficherDifficulte(){
+    void testAfficherDifficulte() {
         Progression progression = new Progression();
         assertEquals(Difficulte.FACILE.toString(), progression.afficherDifficulte());
 
         progression.validerDefi(progression.getIntEtapeActuelle(), Difficulte.FACILE);
         assertEquals(Difficulte.NORMAL.toString(), progression.afficherDifficulte());
 
-        progression.validerDefi(progression.getIntEtapeActuelle(), Difficulte.FACILE);
+        progression.validerDefi(progression.getIntEtapeActuelle(), Difficulte.NORMAL);
         progression.validerDefi(progression.getIntEtapeActuelle(), Difficulte.DIFFICILE);
-        assertEquals("Aucune difficulté en cours",progression.afficherDifficulte());
+        assertEquals("Aucune difficulté en cours", progression.afficherDifficulte());
     }
 
     @Test
