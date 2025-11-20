@@ -31,7 +31,6 @@ public class Parametre {
                 "Fond cyberpunk",
                 "Fond glass"
         );
-        choixBackground.setValue("Fond sunrise");
         choixBackground.getStyleClass().add("combo-theme");
 
 
