@@ -3,14 +3,21 @@
 
 ## 1.Investissement dans le projet
 
-Le groupe J1 est composé de **CHEN Eva**, **MANGIN Maxence**, **VIGNERON Loïse**, **USAL Antoine**. Pour ce qui est de l'investissement de chaque membre, respectivement *24%* pour CHEN Eva, *27%* pour MANGIN Maxence, *26%* pour VIGNERON Loïse et *23%* pour USAL Antoine.
+Le groupe J1 est composé de **CHEN Eva**, **MANGIN Maxence**, **VIGNERON Loïse**, **USAL Antoine**. Pour ce qui est de l'investissement de chaque membre :
+
+| Membre            | Investissement |
+|-------------------|----------------|
+| CHEN Eva          | 24 %           |
+| MANGIN Maxence    | 27 %           |
+| VIGNERON Loïse    | 26 %           |
+| USAL Antoine      | 23 %           |
 
 ## 2.Structures de données pour les labyrinthes
 
 Pour ce qui est des labyrinthes aléatoirs, nous avons utilisé **un tableau bidimensionnel** `Case[][] grille` d'objets `Case`, où chaque case représente une cellule avec des attributs de coordonnées, si c'est un mur ou un chemin. Cette structure est implémentée dans la classe `Labyrinthe`. Pour les labyrinthes parfaits, nous avons utilisé **deux tableaux bidimensionnels** de booléens : 
 - `boolean[][] mursVerticaux`
 - `boolean[][] mursHorizontaux`
-Cette structure est implémentée dans la classe `LabyrintheParfait`. Nous avons décidé de ne pas utiliser d'autres stuctures, car celle du TP étaient plus **efficace**, cela nous a permit de nous concentrer sur d'autres points.
+Cette structure est implémentée dans la classe `LabyrintheParfait`. Nous avons décidé de ne pas utiliser d'autres structures, car celle du TP étaient plus **efficaces**, cela nous a permit de nous concentrer sur d'autres points.
 
 ## 3.Algorithmes de génération
 
@@ -37,7 +44,7 @@ Bordures extérieures → murs
 Cases internes non chemin → mur avec probabilité = pourcentageMurs
 
 Structures utilisées : `ArrayList<Case>` pour le chemin, `Case[][]` pour la grille.
-Implémentation : méthode `genererAlea` dans `GenererLabyrinthe.java` qui appelle` Parcours.genererChemin()`.
+Implémentation : méthode `genererAlea` dans `GenererLabyrinthe.java` qui appelle `Parcours.genererChemin()`.
 
 - Pseudo-code de l'algorithme **Labyrinthes Parfaits** :
 
@@ -91,17 +98,17 @@ Implémentation : méthode statique `genererParfait(largeur, hauteur, distanceMi
 ## 5.Complément et Bilan
 
 - **Labyrinthes Parfaits** : l'utilisation exclusive des deux tableaux de booléens `mursVerticaux` et `mursHorizontaux` dans la classe `LabyrintheParfait`.
-Cette structure évite totalement la création d'un objet `Case` par cellule (économie de plusieurs centaines d'objets sur les créations de grande taille) et permet des accès extrêmement rapides lors de la génération et des parcours.
+aucun objet `LabyrintheParfait` ni aucune `Case` n’est créé pendant l’algorithme. L’objet final n’est instancié qu’une seule fois à la fin, ce qui divise énormément la consommation mémoire sur les grandes tailles.
 
-- **Labyrinthes aléatoires** : conservation de la stucture `Case[][] grille` dans la classe `Labyrinthe`, avec génération d'un chemin garanti via `Parcours.genererChemin()`, grâce à une `ArrayList<Case>`, puis un marquage des cases comme non-mur.
+- **Labyrinthes aléatoires** : conservation de la structure `Case[][] grille` dans la classe `Labyrinthe`, avec génération d'un chemin garanti via `Parcours.genererChemin()`, grâce à une `ArrayList<Case>`, puis un marquage des cases comme non-mur.
 
 - **Génération statique** des labyrinthes parfaits dans la classe `GenererLabyrinthe`, pour ne créer l'objet `LabyrintheParfait` que à la toute fin, réduisant le nombre d'instance.
 
 - **Système de progression** : 
-    - Dans la classe `Progression`, l'utilisation `HashMap<Interger, Map<Difficulte, Boolean>>` validation pour un accès direct, avec une validation de chaque défi et de chaque étape, au lieu d'une reccherche linéaire dans la liste d'étapes
-    - Les étapes ont des tailles croissantes définies dans le constructeur de `Progression`, c qui permet de charger progressivement des labyrinthes de plus en plus complexe au fur et à mesure que le joueur avance.
+    - Dans la classe `Progression`, l'utilisation d'une `HashMap<Integer, Map<Difficulte, Boolean>>` pour une validation par un accès direct, avec une validation de chaque défi et de chaque étape, au lieu d'une recherche linéaire dans la liste d'étapes
+    - Les étapes ont des tailles croissantes définies dans le constructeur de `Progression`, c qui permet de charger progressivement des labyrinthes de plus en plus complexes au fur et à mesure que le joueur avance.
     - Les classes `Joueur`, `Progression`, `Etape`, `Defi` implémentent toutes `Serializable` pour une sauvegarde rapide.
 
-Ces choix d'implémentation fourni dans le code représentent nos efforts d'optimisation que nous avons effectués, et qui on tun impact sur les performances et la consommation de mémoire.
+Ces choix d'implémentation fourni dans le code représentent nos efforts d'optimisation que nous avons effectués, et qui ont un impact sur les performances et la consommation de mémoire.
 
 
