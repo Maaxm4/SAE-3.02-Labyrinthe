@@ -41,6 +41,7 @@ public class LabyrintheLibreView implements Observateur {
     private Image imgChemin;
     private ImageView joueurView;
     private StackPane[][] casesPane;
+    private int TAILLE_CASE = 0;
 
     public LabyrintheLibreView(int largeur, int hauteur, double pourcentageMurs, boolean labyParfait) {
         this.largeur = largeur;
@@ -81,7 +82,7 @@ public class LabyrintheLibreView implements Observateur {
         // Taille des cases calculée une seule fois
         double screenWidth = javafx.stage.Screen.getPrimary().getBounds().getWidth();
         double screenHeight = javafx.stage.Screen.getPrimary().getBounds().getHeight();
-        final int TAILLE_CASE = (int) Math.min(screenWidth * 0.6 / largeur, screenHeight * 0.7 / hauteur);
+        this.TAILLE_CASE = (int) Math.min(screenWidth * 0.6 / largeur, screenHeight * 0.7 / hauteur);
 
         GridPane grid = new GridPane();
         Parcours parcours = new Parcours(laby);
@@ -90,9 +91,9 @@ public class LabyrintheLibreView implements Observateur {
         // Création des cases
         for (int x = 0; x < largeur; x++) {
             for (int y = 0; y < hauteur; y++) {
+                StackPane spCase = new StackPane();
                 Case c = laby.getGrille()[x][y];
                 Rectangle rect = new Rectangle(TAILLE_CASE, TAILLE_CASE);
-                StackPane spCase = new StackPane();
 
                 if (c.estMur()) {
                     ImageView murView = new ImageView(imgMur);
@@ -101,6 +102,7 @@ public class LabyrintheLibreView implements Observateur {
                     spCase.getChildren().add(murView);
                 } else {
                     ImageView cheminView = new ImageView(imgChemin);
+                    cheminView.setOpacity(0.5);
                     cheminView.setFitWidth(TAILLE_CASE);
                     cheminView.setFitHeight(TAILLE_CASE);
                     spCase.getChildren().add(cheminView);
@@ -239,7 +241,12 @@ public class LabyrintheLibreView implements Observateur {
             boolean aFrappeMur = (x == ancienX && y == ancienY);
             if (!aFrappeMur) {
                 Rectangle rect = cell[ancienX][ancienY];
-                if (rect != null) rect.setFill(Color.LIGHTPINK);
+                if (rect != null) {
+                    ImageView cheminView = new ImageView(imgChemin);
+                    cheminView.setFitWidth(TAILLE_CASE);
+                    cheminView.setFitHeight(TAILLE_CASE);
+                    casesPane[ancienX][ancienY].getChildren().add(cheminView);
+                }
                 cpt++;
             } else {
                 cptMur++;
