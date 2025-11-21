@@ -1,176 +1,164 @@
 package modele.labyrinthe;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
-import java.util.Queue;
-import java.util.Random;
-import java.util.Set;
+import java.util.*;
 
 public class CheminMinimum {
 
-    private static List<Case> getVoisinsInternesValides(Case c, Labyrinthe laby, Set<Case> chemin) {
-        List<Case> voisins = new ArrayList<>();
-        int x = c.getCoordonnees()[0];
-        int y = c.getCoordonnees()[1];
-        int[][] dirs = {{0,1},{1,0},{0,-1},{-1,0}};
-
-        for (int[] d : dirs) {
-            int nx = x + d[0];
-            int ny = y + d[1];
-            if (nx > 0 && nx < laby.getLARGEUR() - 1 && ny > 0 && ny < laby.getHAUTEUR() - 1) {
-                Case voisin = laby.getCase(nx, ny);
-                if (!chemin.contains(voisin) && !voisin.estMur()) {
-                    voisins.add(voisin);
-                }
-            }
+    private static int find(int[] parent, int i) {
+        if (parent[i] != i) {
+            parent[i] = find(parent, parent[i]);
         }
-        return voisins;
+        return parent[i];
     }
 
-    private static void connecterAuBord(Case depart, Case arrivee, Labyrinthe laby, Set<Case> chemin) {
-        // Si déjà adjacent
-        if (sontAdjacents(depart, arrivee)) {
-            chemin.add(arrivee);
-            return;
-        }
-
-        // Sinon, creuser un chemin simple (BFS court)
-        Queue<Case> file = new LinkedList<>();
-        Map<Case, Case> parent = new HashMap<>();
-        file.add(depart);
-        parent.put(depart, null);
-
-        Case courant = null;
-        while (!file.isEmpty()) {
-            courant = file.poll();
-            if (courant.equals(arrivee)) break;
-
-            for (Case v : getVoisinsInternesValides(courant, laby, chemin)) {
-                if (!parent.containsKey(v)) {
-                    parent.put(v, courant);
-                    file.add(v);
-                }
-            }
-        }
-
-        if (courant != null && courant.equals(arrivee)) {
-            Case step = arrivee;
-            while (step != null && !step.equals(depart)) {
-                step.setMur(false);
-                chemin.add(step);
-                step = parent.get(step);
-            }
+    private static void union(int[] parent, int x, int y) {
+        int px = find(parent, x);
+        int py = find(parent, y);
+        if (px != py) {
+            parent[px] = py;
         }
     }
 
-    private static boolean sontAdjacents(Case a, Case b) {
-        int dx = Math.abs(a.getCoordonnees()[0] - b.getCoordonnees()[0]);
-        int dy = Math.abs(a.getCoordonnees()[1] - b.getCoordonnees()[1]);
-        return (dx + dy) == 1;
-    }
-
-    public static Labyrinthe genererAvecCheminMinimum(int largueur, int hauteur, int longueurCheminMin, Difficulte Difficulte){
-        if(longueurCheminMin < 2){
-            throw new IllegalArgumentException("longueur mine >2");
-        } 
-        if (longueurCheminMin> (largueur-2)*(hauteur-2)){
-            throw new IllegalArgumentException("La longueur du chemin minimum doit être au moins 2 (entrée + sortie)");
+    public static Labyrinthe genererAvecCheminMinimum(int largeur, int hauteur, int longueurCheminMin, Difficulte difficulte) {
+        if (longueurCheminMin < 2) {
+            throw new IllegalArgumentException("longueurCheminMin doit être >= 2");
         }
 
-        Labyrinthe laby = new Labyrinthe(largueur, hauteur, Difficulte);
+        Labyrinthe laby = new Labyrinthe(largeur, hauteur, difficulte);
         Random rand = new Random();
 
-        //recup coo de l'entrée
-        int entreeX = rand.nextInt(largueur - 2) + 1;
-        laby.setCoordEntree(entreeX, 0);
-        Case entree = laby.getCase(entreeX, 0);
-        entree.setMur(false);
+        int cellulesX = (largeur - 1) / 2;
+        int cellulesY = (hauteur - 1) / 2;
 
-        
+        int[] parent = new int[cellulesX * cellulesY];
+        for (int i = 0; i < parent.length; i++) {
+            parent[i] = i;
+        }
 
-        List<Case> chemin = new ArrayList<>();
-        Case courant = entree;
-        chemin.add(courant);
-        Set<Case> caseChemin = new HashSet<>(chemin);
-
-        int tentatives = 0;
-        final int MAX_TENTATIVES = 1000;
-
-
-        while(chemin.size()<longueurCheminMin && tentatives<MAX_TENTATIVES){
-            List<Case> candidats = getVoisinsInternesValides(courant,laby,caseChemin);
-
-            if (candidats.isEmpty()){
-                if(chemin.size()>1){
-                    chemin.remove(chemin.size()-1);
-                    courant = chemin.get(chemin.size()-1);
-                }
-                tentatives++;
-                continue;
+        List<Arete> aretes = new ArrayList<>();
+        for (int y = 0; y < cellulesY; y++) {
+            for (int x = 0; x < cellulesX; x++) {
+                if (x < cellulesX - 1) aretes.add(new Arete(x, y, x + 1, y));
+                if (y < cellulesY - 1) aretes.add(new Arete(x, y, x, y + 1));
             }
+        }
+        Collections.shuffle(aretes, rand);
 
-            Case suivant = candidats.get(rand.nextInt(candidats.size()));
-            chemin.add(suivant);
-            caseChemin.add(suivant);
-            suivant.setMur(false);
-            courant = suivant;
-            tentatives = 0; 
+        for (Arete a : aretes) {
+            int id1 = a.y1 * cellulesX + a.x1;
+            int id2 = a.y2 * cellulesX + a.x2;
 
+            if (find(parent, id1) != find(parent, id2)) {
+                union(parent, id1, id2);
+
+                int px1 = a.x1 * 2 + 1;
+                int py1 = a.y1 * 2 + 1;
+                int px2 = a.x2 * 2 + 1;
+                int py2 = a.y2 * 2 + 1;
+
+                laby.getCase(px1, py1).setMur(false);
+                laby.getCase(px2, py2).setMur(false);
+
+                if (a.x1 == a.x2) {
+                    int murY = Math.min(py1, py2) + 1;
+                    laby.getCase(px1, murY).setMur(false);
+                } else {
+                    int murX = Math.min(px1, px2) + 1;
+                    laby.getCase(murX, py1).setMur(false);
+                }
+            }
         }
 
-        while (chemin.size() < longueurCheminMin) {
-            List<Case> candidats = getVoisinsInternesValides(courant, laby, caseChemin);
-            if (candidats.isEmpty()) break;
-            Case suivant = candidats.get(rand.nextInt(candidats.size()));
-            chemin.add(suivant);
-            caseChemin.add(suivant);
-            suivant.setMur(false);
-            courant = suivant;
+        int entreeCellX = rand.nextInt(cellulesX - 2) + 1;
+        int entreePhysX = entreeCellX * 2 + 1;
+        laby.setCoordEntree(entreePhysX, 0);
+        laby.getCase(entreePhysX, 0).setMur(false);
+        laby.getCase(entreePhysX, 1).setMur(false);
+
+        List<int[]> candidatsSortie = new ArrayList<>();
+        for (int x = 1; x < cellulesX - 1; x++) {
+            int cellX = x;
+            int cellY = cellulesY - 1;
+            int physX = x * 2 + 1;
+            int physY = hauteur - 2;
+            if (distanceChemin(laby, entreePhysX, 1, physX, hauteur - 2) >= longueurCheminMin - 1) {
+                candidatsSortie.add(new int[]{physX, hauteur - 1});
+            }
         }
 
-        List<Case> bordsSortie = new ArrayList<>();
-        for (int y = 1; y < hauteur - 1; y++) {
-            Case cGauche = laby.getCase(0, y);
-            Case cDroite = laby.getCase(largueur - 1, y);
-            if (!cGauche.estMur()) bordsSortie.add(cGauche);
-            if (!cDroite.estMur()) bordsSortie.add(cDroite);
-        }
-
-        Case sortie;
-        if (!bordsSortie.isEmpty()) {
-            sortie = bordsSortie.get(rand.nextInt(bordsSortie.size()));
+        int[] sortie;
+        if (candidatsSortie.isEmpty()) {
+            int maxDist = 0;
+            int bestX = 1;
+            for (int x = 1; x < cellulesX - 1; x++) {
+                int d = distanceChemin(laby, entreePhysX, 1, x * 2 + 1, hauteur - 2);
+                if (d > maxDist) {
+                    maxDist = d;
+                    bestX = x;
+                }
+            }
+            sortie = new int[]{bestX * 2 + 1, hauteur - 1};
         } else {
-            // Forcer une sortie sur le bord bas
-            int sortieX = rand.nextInt(largueur - 2) + 1;
-            sortie = laby.getCase(sortieX, hauteur - 1);
+            sortie = candidatsSortie.get(rand.nextInt(candidatsSortie.size()));
         }
-        sortie.setMur(false);
-        laby.setCoordSortie(sortie.getCoordonnees()[0], sortie.getCoordonnees()[1]);
 
-        // Connecter la fin du chemin à la sortie si nécessaire
-        Case finChemin = chemin.get(chemin.size() - 1);
-        connecterAuBord(finChemin, sortie, laby, caseChemin);
+        laby.setCoordSortie(sortie[0], sortie[1]);
+        laby.getCase(sortie[0], sortie[1]).setMur(false);
+        laby.getCase(sortie[0], sortie[1] - 1).setMur(false);
 
-        // 4. Ajouter des murs aléatoires (selon difficulté)
-        double pourcentageMurs = Difficulte.getPourcentage();
-        for (int x = 1; x < largueur - 1; x++) {
-            for (int y = 1; y < hauteur - 1; y++) {
-                Case c = laby.getCase(x, y);
-                if (!caseChemin.contains(c) && rand.nextDouble() < pourcentageMurs) {
-                    c.setMur(true);
+        laby.setCoordJoueur(entreePhysX, 0);
+
+        if (difficulte != Difficulte.FACILE) {
+            double taux = difficulte.getPourcentage();
+            for (int x = 1; x < largeur - 1; x++) {
+                for (int y = 1; y < hauteur - 1; y++) {
+                    Case c = laby.getCase(x, y);
+                    if (!c.estMur() && rand.nextDouble() < taux) {
+                        if (x % 2 == 1 && y % 2 == 1) continue;
+                        if (x == entreePhysX && y <= 1) continue;
+                        if (x == sortie[0] && y >= hauteur - 2) continue;
+                        c.setMur(true);
+                    }
                 }
             }
         }
-
-        // 5. S'assurer que le joueur commence à l'entrée
-        laby.setCoordJoueur(entreeX, 0);
 
         return laby;
-
     }
-    
+
+    private static int distanceChemin(Labyrinthe laby, int startX, int startY, int endX, int endY) {
+        Queue<int[]> q = new LinkedList<>();
+        boolean[][] visite = new boolean[laby.getLARGEUR()][laby.getHAUTEUR()];
+        q.add(new int[]{startX, startY});
+        visite[startX][startY] = true;
+        int[][] dirs = {{0,1},{1,0},{0,-1},{-1,0}};
+        int dist = 0;
+
+        while (!q.isEmpty()) {
+            int size = q.size();
+            for (int i = 0; i < size; i++) {
+                int[] c = q.poll();
+                if (c[0] == endX && c[1] == endY) return dist;
+
+                for (int[] d : dirs) {
+                    int nx = c[0] + d[0];
+                    int ny = c[1] + d[1];
+                    if (nx > 0 && nx < laby.getLARGEUR() - 1 && ny > 0 && ny < laby.getHAUTEUR() - 1
+                            && !visite[nx][ny] && !laby.getCase(nx, ny).estMur()) {
+                        visite[nx][ny] = true;
+                        q.add(new int[]{nx, ny});
+                    }
+                }
+            }
+            dist++;
+        }
+        return -1;
+    }
+
+    private static class Arete {
+        int x1, y1, x2, y2;
+        Arete(int x1, int y1, int x2, int y2) {
+            this.x1 = x1; this.y1 = y1; this.x2 = x2; this.y2 = y2;
+        }
+    }
 }
