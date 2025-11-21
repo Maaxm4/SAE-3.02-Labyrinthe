@@ -33,7 +33,7 @@ public class Parcours {
         Random rand = new Random();
 
         while (!sortieFixee) {
-            // Récupère les voisins valides non encore dans le chemin
+            // Récupère les voisins valides pas encore dans le chemin
             List<Case> voisins = getVoisinsChemin(courant, cheminRapide);
             List<Case> voisinsValides = new ArrayList<>();
 
