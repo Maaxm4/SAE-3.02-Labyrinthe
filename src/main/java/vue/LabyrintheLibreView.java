@@ -43,21 +43,71 @@ public class LabyrintheLibreView implements Observateur {
     public LabyrintheLibreView(int largeur, int hauteur, double pourcentageMurs) {
         this.laby = GenererLabyrinthe.genererAlea(largeur, hauteur, pourcentageMurs);
     }
+
     public void afficher(Stage stage) {
         this.stage = stage;
 
-        // Chargement des images
+        chargerImages();
+        initialiserGrilleEtPartie();
+        calculerTailleCase();
+
+        Parcours parcours = new Parcours(laby);
+        List<Case> courtChemin = parcours.plusCourtChemin();
+        GridPane grid = construireCases();
+
+        ajouterJoueur();
+
+        // Boutons de déplacement
+        GridPane boutons = creerBoutonsDeplacement();
+        VBox topBar = creerTopBar(stage);
+        VBox panneauGauche = new VBox(10, boutons);
+        panneauGauche.setPadding(new Insets(10));
+        panneauGauche.setAlignment(Pos.CENTER);
+
+        VBox panneauBas = creerPanneauMouvements(courtChemin);
+
+        Region background = creerBackground();
+
+        BorderPane bp = new BorderPane();
+        bp.setLeft(panneauGauche);
+        bp.setCenter(grid);
+        bp.setBottom(panneauBas);
+        bp.setTop(topBar);
+        bp.setBackground(Background.EMPTY);
+
+        StackPane sp = new StackPane(background, bp);
+
+        Scene scene = new Scene(sp);
+        scene.getStylesheets().add(getClass().getResource("/vueCss/style.css").toExternalForm());
+
+        stage.setScene(scene);
+        stage.setTitle("Labyrinthe Libre");
+        stage.setFullScreen(true);
+        stage.setFullScreenExitHint("");
+        stage.show();
+        stage.centerOnScreen();
+        bp.requestFocus();
+
+        // Gestion clavier
+        gererClavier(bp);
+    }
+
+    private void chargerImages() {
         imgJoueur = new Image(getClass().getResourceAsStream("/images/joueur.jpg"));
         imgMur = new Image(getClass().getResourceAsStream("/images/mur.jpg"));
         imgChemin = new Image(getClass().getResourceAsStream("/images/chemin.png"));
+    }
+
+    private void initialiserGrilleEtPartie() {
+        laby.ajouterObservateur(this);
+        controller = new LabyrintheController(laby);
 
         int largeur = laby.getLARGEUR();
         int hauteur = laby.getHAUTEUR();
 
-        laby.ajouterObservateur(this);
-        controller = new LabyrintheController(laby);
         cell = new Rectangle[largeur][hauteur];
         casesPane = new StackPane[largeur][hauteur];
+
         partie = new Partie(laby);
 
         int[] entree = laby.getCoordEntree();
@@ -65,17 +115,20 @@ public class LabyrintheLibreView implements Observateur {
         int[] posJoueur = laby.getCoordJoueur();
         this.ancienX = posJoueur[0];
         this.ancienY = posJoueur[1];
+    }
 
-        // Taille des cases calculée une seule fois
+    private void calculerTailleCase() {
         double screenWidth = javafx.stage.Screen.getPrimary().getBounds().getWidth();
         double screenHeight = javafx.stage.Screen.getPrimary().getBounds().getHeight();
-        this.taille_case = (int) Math.min(screenWidth * 0.6 / largeur, screenHeight * 0.7 / hauteur);
+        this.taille_case = (int) Math.min(screenWidth * 0.6 / laby.getLARGEUR(),
+                screenHeight * 0.7 / laby.getHAUTEUR());
+    }
 
+    private GridPane construireCases() {
+        int largeur = laby.getLARGEUR();
+        int hauteur = laby.getHAUTEUR();
         GridPane grid = new GridPane();
-        Parcours parcours = new Parcours(laby);
-        List<Case> courtChemin = parcours.plusCourtChemin();
 
-        // Création des cases
         for (int x = 0; x < largeur; x++) {
             for (int y = 0; y < hauteur; y++) {
                 StackPane spCase = new StackPane();
@@ -100,41 +153,48 @@ public class LabyrintheLibreView implements Observateur {
                     cell[x][y] = rect;
                 }
 
-                if (x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1]) {
+                if (x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1])
                     rect.setFill(Color.GREEN);
-                    cell[x][y] = rect;
-                }
-                if (x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1]) {
+
+                if (x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1])
                     rect.setFill(Color.RED);
-                    cell[x][y] = rect;
-                }
 
                 casesPane[x][y] = spCase;
                 grid.add(spCase, x, y);
             }
         }
+        grid.setAlignment(Pos.CENTER);
+        return grid;
+    }
 
-        // Ajout du joueur
+    private void ajouterJoueur() {
         joueurView = new ImageView(imgJoueur);
         joueurView.setFitWidth(taille_case);
         joueurView.setFitHeight(taille_case);
         casesPane[ancienX][ancienY].getChildren().add(joueurView);
+    }
 
-        // Boutons de déplacement
+    private GridPane creerBoutonsDeplacement() {
+
         Button haut = new Button("\u2191");
         Button bas = new Button("\u2193");
         Button gauche = new Button("\u2190");
         Button droite = new Button("\u2192");
+
+        // Styles génériques
         for (Button b : new Button[]{haut, bas, gauche, droite}) {
             b.setFocusTraversable(false);
             b.setMinSize(40, 40);
             b.getStyleClass().add("button-direction");
         }
+
+        // Actions
         haut.setOnAction(e -> controller.deplacerHaut());
         bas.setOnAction(e -> controller.deplacerBas());
         gauche.setOnAction(e -> controller.deplacerGauche());
         droite.setOnAction(e -> controller.deplacerDroite());
 
+        // Placement dans une grille
         GridPane boutons = new GridPane();
         boutons.add(haut, 1, 0);
         boutons.add(gauche, 0, 1);
@@ -143,6 +203,14 @@ public class LabyrintheLibreView implements Observateur {
         boutons.setHgap(2);
         boutons.setVgap(2);
         boutons.setAlignment(Pos.CENTER);
+
+        return boutons;
+    }
+
+    /**
+     * Crée la barre supérieure contenant les boutons Accueil et Reset.
+     */
+    private VBox creerTopBar(Stage stage) {
 
         Button reset = new Button("Reset");
         reset.getStyleClass().add("button-principal");
@@ -156,46 +224,30 @@ public class LabyrintheLibreView implements Observateur {
         topBar.setPadding(new Insets(10));
         topBar.setAlignment(Pos.TOP_RIGHT);
 
-        VBox panneauGauche = new VBox(10, boutons);
-        panneauGauche.setPadding(new Insets(10));
-        panneauGauche.setAlignment(Pos.CENTER);
+        return topBar;
+    }
 
-        grid.setAlignment(Pos.CENTER);
-
+    private VBox creerPanneauMouvements(List<Case> courtChemin) {
         Label CheminMin = new Label("Labyrinthe possible en " + (courtChemin.size() - 2) + " mouvements.");
         compteur = new Label("Nombre de coups : " + cpt);
         labelCptMur = new Label("");
 
-        VBox mouvement = new VBox(5, CheminMin, compteur, labelCptMur);
-        mouvement.setPadding(new Insets(10));
-        mouvement.setAlignment(Pos.BOTTOM_CENTER);
+        VBox panneauBas = new VBox(5, CheminMin, compteur, labelCptMur);
+        panneauBas.setPadding(new Insets(10));
+        panneauBas.setAlignment(Pos.BOTTOM_CENTER);
 
+        return panneauBas;
+    }
+
+    private Region creerBackground() {
         Region region = new Region();
         region.setId(ThemeManager.getCurrentBackground());
         region.prefWidthProperty().bind(stage.widthProperty());
         region.prefHeightProperty().bind(stage.heightProperty());
+        return region;
+    }
 
-        BorderPane bp = new BorderPane();
-        bp.setLeft(panneauGauche);
-        bp.setCenter(grid);
-        bp.setBottom(mouvement);
-        bp.setTop(topBar);
-        bp.setBackground(Background.EMPTY);
-
-        StackPane sp = new StackPane(region, bp);
-
-        Scene scene = new Scene(sp);
-        scene.getStylesheets().add(getClass().getResource("/vueCss/style.css").toExternalForm());
-
-        stage.setScene(scene);
-        stage.setTitle("Labyrinthe Libre");
-        stage.setFullScreen(true);
-        stage.setFullScreenExitHint("");
-        stage.show();
-        stage.centerOnScreen();
-        bp.requestFocus();
-
-        // Gestion clavier
+    private void gererClavier(BorderPane bp) {
         bp.setOnKeyPressed(event -> {
             if (deplacementEnCours) return;
             deplacementEnCours = true;
