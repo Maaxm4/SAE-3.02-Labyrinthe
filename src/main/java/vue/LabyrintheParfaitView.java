@@ -156,9 +156,14 @@ public class LabyrintheParfaitView implements Observateur {
         retour.getStyleClass().add("button-principal");
         retour.setOnAction(e -> new DefiView(progController, joueur).afficher(stage, numEtape));
 
-        VBox panneauGauche = new VBox(10, boutons, retour);
+        VBox panneauGauche = new VBox(10, boutons);
         panneauGauche.setPadding(new Insets(10));
-        panneauGauche.setAlignment(Pos.CENTER);
+        panneauGauche.setAlignment(Pos.CENTER_LEFT);
+
+        HBox topBox = new HBox();
+        topBox.setPadding(new Insets(10));
+        topBox.setAlignment(Pos.TOP_RIGHT);
+        topBox.getChildren().add(retour);
 
 
         int nbDeplacements = CheminMinimum.plusCourtCheminParfait(laby).size()-2;
@@ -172,8 +177,16 @@ public class LabyrintheParfaitView implements Observateur {
 
         BorderPane bp = new BorderPane();
         bp.setLeft(panneauGauche);
-        bp.setCenter(grid);
-        if (miniGrid != null) bp.setRight(miniGrid);
+        bp.setTop(topBox);
+        HBox centerBox;
+        if (miniGrid != null) {
+            centerBox = new HBox(30, grid, miniGrid); // 30 px d'espacement
+        } else {
+            centerBox = new HBox(grid);
+        }
+        centerBox.setAlignment(Pos.CENTER);
+
+        bp.setCenter(centerBox);
         bp.setBottom(panneauBas);
 
         Region background = new Region();
@@ -368,12 +381,12 @@ private void majMiniCarte() {
     }
 
     private String texteCptMur(int cptMur) {
-        if (cptMur >= 1005) return "T'es un détraqué toi, t'es quand même resté un total de 33,60 secondes à foncer sans un mur";
+        if (cptMur >= 1005) return "T'es un détraqué toi, t'es quand même resté un total de 33,60 secondes à foncer dans un mur";
         if (cptMur >= 100) return "Bon tu sais quoi? J'abandonne, débrouilles-toi";
         if (cptMur >= 60) return "J'suis pas sûr, mais je crois c'est toujours un mur que tu tapes";
         if (cptMur >= 40) return "Après tout... pourquoi pas hein?";
-        if (cptMur >= 20) return "Brique = Mur, Herbe = Chemin, Vert = Entrée, Rouge = Sortie, Joueur = toi";
-        if (cptMur >= 10) return "Hum, les briques marrons sont des murs au cas où";
+        if (cptMur >= 20) return "Marron = Mur, Herbe = Chemin, Vert = Entrée, Rouge = Sortie, Joueur = toi";
+        if (cptMur >= 10) return "Hum, la couleur marron sont des murs au cas où";
         if (cptMur >= 2) return "Aïe!";
         return "";
     }
