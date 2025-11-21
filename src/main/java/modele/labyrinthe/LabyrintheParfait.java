@@ -160,7 +160,7 @@ public class LabyrintheParfait extends Labyrinthe{
         return Integer.MAX_VALUE;
     }
 
-    private boolean murEntreCases(int x1, int y1, int x2, int y2){
+    public boolean murEntreCases(int x1, int y1, int x2, int y2){
         if(x1 == x2){ // déplacement vertical
             int minY = Math.min(y1, y2);
             return murHorizontaux[minY][x1];

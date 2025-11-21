@@ -154,4 +154,65 @@ public class CheminMinimum {
 
         return laby;
     }
+
+    // PARCOURS EN LARGEUR pour Laby Parfait
+    public static List<int[]> plusCourtCheminParfait(LabyrintheParfait lab) {
+
+        int largeur = lab.getLARGEUR();
+        int hauteur = lab.getHAUTEUR();
+
+        int[] entree = lab.getCoordEntree();
+        int[] sortie = lab.getCoordSortie();
+
+        Queue<int[]> file = new LinkedList<>();
+        Map<String, int[]> parent = new HashMap<>(); // clé sous la forme : "x,y" et après int[] pr les coord (values)
+
+
+        file.add(entree);
+        parent.put(entree[0] + "," + entree[1], null); // entrée n'a pas de parent pcq c'est le début
+
+        int[][] directions = { {1,0}, {-1,0}, {0,1}, {0,-1} };
+        boolean trouve = false;
+
+        while (!file.isEmpty() && !trouve) {
+            int[] courant = file.poll();
+            int x = courant[0], y = courant[1];
+
+            if (x == sortie[0] && y == sortie[1]) {
+                trouve = true;
+            }
+
+            for (int[] d : directions) {
+                int nx = x + d[0];
+                int ny = y + d[1];
+                String key = nx + "," + ny;
+
+                // si coordonnées correctes + pas visité + pas de mur
+                if (nx >= 0 && ny >= 0 && nx < largeur && ny < hauteur && !parent.containsKey(key) && !lab.murEntreCases(x, y, nx, ny)) {
+                    file.add(new int[]{nx, ny});
+                    parent.put(key, new int[]{x, y}); // on stocke les coordonnées dans la map
+                }
+            }
+        }
+
+        // Reconstruction du chemin depuis la sortie
+        List<int[]> chemin = new ArrayList<>();
+        String key = sortie[0] + "," + sortie[1];
+
+        boolean fini = false;
+        while (!fini) {
+            String[] parts = key.split(",");
+            int x = Integer.parseInt(parts[0]);
+            int y = Integer.parseInt(parts[1]);
+            chemin.add(new int[]{x, y});
+
+            int[] p = parent.get(key);
+            if (p == null) {
+                fini = true;
+            } else {
+                key = p[0] + "," + p[1];
+            }
+        }
+        return chemin;
+    }
 }

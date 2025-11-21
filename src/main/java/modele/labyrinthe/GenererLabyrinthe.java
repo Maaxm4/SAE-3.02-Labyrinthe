@@ -99,11 +99,12 @@ public class GenererLabyrinthe {
 
 //    public static void main(String[] args) {
 //        LabyrintheParfait lab = GenererLabyrinthe.genererParfait(15, 20,10);
+//        System.out.println("Chemin minimal : "+CheminMinimum.plusCourtCheminParfait(lab).size());
 //        lab.afficher();
 //
 //
-//        LabyrintheParfait lab = (LabyrintheParfait)
-//        CheminMinimum.genererAvecCheminMinimum(21, 21, 80, Difficulte.FACILE);
-//        lab.afficher();
+//
+////        CheminMinimum.genererAvecCheminMinimum(5, 5, 11, Difficulte.FACILE);
+////        lab.afficher();
 //    }
 }
