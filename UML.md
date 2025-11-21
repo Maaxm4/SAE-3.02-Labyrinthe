@@ -172,6 +172,8 @@
 
 ### Détails de l'UML Jalon 2 
 
+![UML](./UML_SAE_v2.png "UML SAE3.03-3.02.v2")
+
 #### 1. **CheminMinimum**
 - **getVoisinsInternesValides(Case c, Labyrinthe laby, Set<Case> chemin) List<Case>** : Retourne la liste des cases voisines internes qui ne sont ni des murs ni déjà dans le chemin principal, permettant d’étendre le chemin sans collision
 - **connecterAuBord(Case depart, Case arrivee, Labyrinthe laby, Set<Case> chemin) void** : Crée un chemin direct entre la dernière case du chemin principal et la case de sortie choisie sur le bord.
