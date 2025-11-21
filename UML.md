@@ -1,15 +1,14 @@
 # UML
 
-##
-
+## Présentation de l'UML
 
 ![UML](./UML_SAE.png "UML SAE3.03-3.02")
 
-## Détails de l'UML :
+### Détails de l'UML Jalon 1 :
 
 ---
 
-### 1. **Joueur**
+#### 1. **Joueur**
 - **getNom(): String** : Retourne le nom du joueur, utilisé pour l’identification ou l’affichage dans l’interface.
 - **setNom(String nom): void** : Définit ou met à jour le nom du joueur, permettant une personnalisation initiale ou une modification.
 - **getMotDePasse(): String** : Retourne le mot de passe, essentiel pour l’authentification lors de la connexion.
@@ -18,7 +17,7 @@
 
 ---
 
-### 2. **Progression**
+#### 2. **Progression**
 - **Progression(): Progression** : Initialise une nouvelle instance de progression, créant un état vide pour suivre les étapes.
 - **validerEtape(): boolean** : Vérifie si l’étape courante est complétée (e.g., conditions remplies), retournant vrai pour autoriser l’avancement.
 - **accepterEtape(): void** : Valide et passe à l’étape suivante si les conditions sont remplies, mettant à jour l’état.
@@ -28,31 +27,31 @@
 
 ---
 
-### 3. **Observable** (interface/abstraite)
+#### 3. **Observable** (interface/abstraite)
 - **mettreAJourObservateur(Observable observateur): void** : Met à jour un observateur spécifique avec les données de l’observable, permettant une synchronisation ciblée.
 - **notifierObservateur(): void** : Envoie une notification à tous les observateurs enregistrés, diffusant les changements globalement.
 
 ---
 
-### 4. **Observateur** (interface)
+#### 4. **Observateur** (interface)
 - **mettreAJourObservateur(Observable observateur): void** : Reçoit et traite une mise à jour d’un observable, permettant aux classes comme Partie de réagir aux événements.
 
 ---
 
-### 5. **Labyrinthe**
+#### 5. **Labyrinthe**
 - **getHauteur(): int** : Retourne la hauteur de la grille, utilisée pour les calculs ou l’affichage.
 - **getLargeur(): int** : Retourne la largeur de la grille, complétant les informations structurelles.
-- **deplaceGauche(): void** : Déplace le joueur ou un curseur vers la gauche, gérant la navigation.
-- **deplaceDroite(): void** : Déplace vers la droite, partie de la navigation multidirectionnelle.
-- **deplaceHaut(): void** : Déplace vers le haut, permettant un mouvement vertical.
-- **deplaceBas(): void** : Déplace vers le bas, complétant les directions cardinales.
+- **deplaceGauche(): void** : Déplace le joueur vers la gauche.
+- **deplaceDroite(): void** : Déplace vers la droite.
+- **deplaceHaut(): void** : Déplace vers le haut.
+- **deplaceBas(): void** : Déplace vers le bas.
 - **blaguerFovement(): boolean** *(probablement "bloquerMouvement")* : Vérifie si un mouvement est bloqué (e.g., mur), retournant un statut pour éviter les collisions.
 - **genererLabyrinthe(): void** : Crée ou initialise la grille du labyrinthe (via un algorithme comme DFS), préparant le terrain.
 - **labyrinthe(): Labyrinthe** *(constructeur ou getter)* : Initialise ou retourne l’instance du labyrinthe, assurant sa création.
 
 ---
 
-### 6. **Case**
+#### 6. **Case**
 - **getX(): int** : Retourne la coordonnée X de la case, pour sa localisation.
 - **getY(): int** : Retourne la coordonnée Y, complétant la position.
 - **setCoordEntree(int x, int y): void** : Définit les coordonnées d’entrée d’une case, initialisant le point de départ.
@@ -63,27 +62,27 @@
 
 ---
 
-### 7. **Partie**
+#### 7. **Partie**
 - **Partie(): Partie** : Initialise une nouvelle instance de partie, créant un contexte de jeu vide.
 - **chargerProfil(): void** : Charge les données du joueur (e.g., depuis une sauvegarde), préparant la session.
 - **terminerPartieLabyrinthe(Joueur joueur): boolean** : Finalise la partie associée au labyrinthe, retournant un statut (victoire/échec).
 
 ---
 
-### 8. **PartieLabyrinthe**
+#### 8. **PartieLabyrinthe**
 - **PartieLabyrinthe(Joueur joueur): Partie** : Initialise une partie spécifique au labyrinthe avec un joueur.
 - **terminerPartieLabyrinthe(): boolean** : Termine la session labyrinthe, retournant un statut de fin.
 - **semerPartieLabyrinthe(): boolean** *(probablement "sauvegarderPartieLabyrinthe")* : Sauvegarde l’état de la partie labyrinthe, retournant un statut de succès.
 
 ---
 
-### 9. **PartieProgression**
+#### 9. **PartieProgression**
 - **PartieProgression(Joueur joueur): Partie** : Initialise une partie axée sur la progression avec un joueur.
 - **terminerPartieProgression(): boolean** : Termine la progression globale, retournant un statut de fin.
 
 ---
 
-### 10. **ProgressionController**
+#### 10. **ProgressionController**
 - **ProgressionController(Progression progression): ProgressionController** : Initialise le contrôleur avec une progression, liant modèle et contrôle.
 - **chargeProfilController(Progression progression): void** : Charge les données de progression dans le contrôleur, synchronisant l’état.
 - **startStage(): void** : Lance une nouvelle étape de progression, déclenchant le début d’une phase.
@@ -92,19 +91,19 @@
 
 ---
 
-### 11. **LabyrintheController**
+#### 11. **LabyrintheController**
 - **LabyrintheController(Labyrinthe labyrinthe): LabyrintheController** : Initialise le contrôleur avec un labyrinthe, liant modèle et contrôle.
 - **chargeProfilController(Labyrinthe labyrinthe): void** : Charge les données du labyrinthe dans le contrôleur, préparant l’environnement.
-- **deplaceGauche(): void** : Délègue le déplacement gauche au modèle, servant d’interface pour l’UI.
-- **deplaceDroite(): void** : Délègue le déplacement droite, complétant les directions.
-- **deplaceHaut(): void** : Délègue le déplacement haut, gérant la navigation verticale.
-- **deplaceBas(): void** : Délègue le déplacement bas, finalisant les mouvements.
+- **deplaceGauche(): void** : Délègue le déplacement gauche.
+- **deplaceDroite(): void** : Délègue le déplacement droite.
+- **deplaceHaut(): void** : Délègue le déplacement haut.
+- **deplaceBas(): void** : Délègue le déplacement bas.
 - **afficherStage(): void** : Affiche l’état du labyrinthe via la vue, synchronisant l’interface.
 - **startStage(): void** : Lance l’étape labyrinthe, débutant une phase spécifique.
 
 ---
 
-### 12. **LabyrintheView**
+#### 12. **LabyrintheView**
 - **LabyrintheView(): LabyrintheView** : Initialise l’instance de la vue, préparant l’affichage.
 - **afficherStage(): void** : Affiche l’étape courante du labyrinthe à l’écran.
 - **startStage(): void** : Démarre l’affichage d’une nouvelle étape, synchronisé avec le contrôleur.
@@ -115,29 +114,40 @@
 
 ---
 
-### 13. **HomeView**
+#### 13. **LabyrintheLibreView**
+- **LabyrintheLibreView(): LabyrintheView** : Initialise l’instance de la vue, préparant l’affichage.
+- **afficherStage(): void** : Affiche l’étape courante du labyrinthe à l’écran.
+- **startStage(): void** : Démarre l’affichage d’une nouvelle étape, synchronisé avec le contrôleur.
+- **nextStage(): void** : Met à jour l’affichage pour l’étape suivante, assurant la continuité.
+- **afficherChem(ViewJoueur viewJoueur): void** : Affiche le chemin parcouru par le joueur, utilisant une vue spécifique.
+- **visionZoom(Color color): void** : Applique un zoom ou une vue spéciale avec une couleur, améliorant l’expérience visuelle.
+- **disparaitreColor(): void** : Fait disparaître une couleur (effet visuel), ajustant l’affichage dynamiquement.
+
+---
+
+#### 14. **HomeView**
 - **HomeView(): HomeView** : Initialise l’interface d’accueil, préparant l’écran principal.
 
 ---
 
-### 14. **ProgressionView**
+#### 15. **ProgressionView**
 - **ProgressionView(): ProgressionView** : Initialise l’affichage dédié à la progression.
 
 ---
 
-### 15. **ChargementController**
+#### 16. **ChargementController**
 - **ChargementController(): ChargementController** : Initialise le contrôleur de chargement.
 - **startStage(): void** : Lance le processus de chargement (e.g., fichiers ou données).
 
 ---
 
-### 16. **CreateJoueur**
+#### 17. **CreateJoueur**
 - **CreateJoueur(): CreateJoueur** : Initialise l’outil de création de joueur.
 - **affcherFinStage(): void** *(probablement "afficherFinStage")* : Affiche la fin de l’étape de création (e.g., confirmation).
 
 ---
 
-### 17. **Sauvegarde**
+#### 18. **Sauvegarde**
 - **savegarderProfilJoueur(Progression progression): void** : Sauvegarde le profil du joueur avec sa progression.
 - **chargerProfilJoueur(): Progression** : Charge et retourne la progression sauvegardée, rétablissant l’état.
 - **crypterDonnee(String donnee, String nomFichier): void** : Crypte des données dans un fichier, sécurisant les sauvegardes.
@@ -147,7 +157,7 @@
 
 ---
 
-### 18. **Parcours**
+#### 19. **Parcours**
 - **Parcours(Labyrinthe labyrinthe): Parcours** : Initialise une instance pour gérer les chemins avec un labyrinthe.
 - **genererChem(List<Case> listChem): boolean** : Génère un chemin à partir d’une liste de cases, retournant un statut de succès.
 - **getChem(): List<Case>** : Retourne la liste du chemin généré, utile pour l’affichage ou la résolution.
@@ -156,18 +166,66 @@
 
 ---
 
-### 19. **Difficulte**
+#### 20. **Difficulte**
 - **getPourcentage(): double** : Retourne le pourcentage de complexité (e.g., densité de murs), influençant la difficulté.
 - **Difficulte(int hauteur, int largeur, double pourcentage): Difficulte** : Initialise une difficulté avec dimensions et pourcentage, définissant le niveau.
 
----
+### Détails de l'UML Jalon 2 
 
-### 20. **CheminMinimum **
+#### 1. **CheminMinimum**
 - **getVoisinsInternesValides(Case c, Labyrinthe laby, Set<Case> chemin) List<Case>** : Retourne la liste des cases voisines internes qui ne sont ni des murs ni déjà dans le chemin principal, permettant d’étendre le chemin sans collision
 - **connecterAuBord(Case depart, Case arrivee, Labyrinthe laby, Set<Case> chemin) void** : Crée un chemin direct entre la dernière case du chemin principal et la case de sortie choisie sur le bord.
 - **sontAdjacents(Case a, Case b) boolean** : Retourne vrai si les deux cases sont directement adjacentes horizontalement ou verticalement.
 - **genererAvecCheminMinimum(int largeur, int hauteur, int longueurCheminMin, Difficulte difficulte) Labyrinthe** : Génère un labyrinthe avec un chemin solution garanti d’au moins longueurCheminMin cases.
 
+---
+
+#### 2. **LabyrintheParfait**
+- **enleverMur(int x1, int x2, int y1, int y2)** : Permet de retirer un mur entre 2 cases (selon leurs coordonnées respectives).
+- **construireGrilleDepuisMurs()** : Permet de construire une grille du labyrinthe parfait servant à la vue.
+
+--- 
+
+#### 3. **LabyrintheParfaitView**
+- **afficher(Stage stage)** : Initialisation de l'instance de la vue.
+- **vueRestrainte()** : Permet de créer la vue restreinte pour les dernières étapes.
+- **majMiniCarte()** : Permet de mettre à jour la carte du labyrinthe au fur et à mesure que le joueur se déplace.
+- **majVueGlobal()** : Crée une vue autour du joueur, et l'affiche.
+
+---
+
+#### 3. **LabyrintheParfaitLibreView**
+
+
+---
+
+#### 4. **Parametre**
+
+
+---
+
+#### 5. **LabyrintheParfaitController**
+- **deplaceGauche()** : Délègue le déplacement gauche.
+- **deplaceDroite()** : Délègue le déplacement droite.
+- **deplaceHaut()** : Délègue le déplacement haut.
+- **deplaceBas()** : Délègue le déplacement bas.
+- **creerMiniGrille()** : Permet de créer la mini carte du labyrinthe.
+- **visionZoom()** : Gère la vision du joueur dans le labyrinthe. 
+- **deplacer(Direction dir)** : Déplace le pion du joueur dans le labyrinthe. 
+- **murEntreCases()** : Renvoie un boolean indiquant s'il existe un mur entre deux cases (selon leur coordonnées respectives).
+
+---
+
+#### 6. **Modification des _Model_ du Jalon 1** 
+* _Parcours_ : amélioration du code pour le rendre plus efficace.
+
+---
+
+#### 7. **Modification des _View_ du Jalon 1**
+* Ajout d'images pour l'affichage des labyrinthe
+* Adaptation de la taille du labyrinthe par rapport à l'écran
+
+---
 ## Choix de l'UML
 
 * `modele.joueur` :  
