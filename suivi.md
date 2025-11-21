@@ -104,7 +104,9 @@ Mot de passe : moebius
 ## Semaine 6 (du 16/11 au 21/11)
 
 ### Eva
-- 
+- Finalisation de l'étape 6
+- Correction de bug
+- Affichage (vue) du labyrithne parfait
 
 ### Antoine 
 - Rapport R3.02
