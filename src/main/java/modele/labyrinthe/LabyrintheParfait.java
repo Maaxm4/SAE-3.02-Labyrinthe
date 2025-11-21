@@ -53,6 +53,10 @@ public class LabyrintheParfait extends Labyrinthe{
         this.coordSortie = coordSortie;
     }
 
+    public void setCoordEntree(int[] coordEntree) {
+        this.coordEntree = coordEntree;
+    }
+
     public int[] getCoordJoueur() {
         return coordJoueur;
     }
@@ -260,4 +264,5 @@ public class LabyrintheParfait extends Labyrinthe{
         this.grille = g;
     }
     public Case[][] getGrille() { return grille; }
+
 }

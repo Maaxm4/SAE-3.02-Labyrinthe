@@ -1,164 +1,157 @@
 package modele.labyrinthe;
 
+import java.lang.reflect.Field;
 import java.util.*;
 
 public class CheminMinimum {
 
-    private static int find(int[] parent, int i) {
-        if (parent[i] != i) {
-            parent[i] = find(parent, parent[i]);
+    private static class Cell {
+        int x, y;
+        Cell(int x, int y) { this.x = x; this.y = y; }
+        @Override public boolean equals(Object o) {
+            if (!(o instanceof Cell c)) return false;
+            return x == c.x && y == c.y;
         }
-        return parent[i];
+        @Override public int hashCode() { return x * 1000 + y; }
     }
 
-    private static void union(int[] parent, int x, int y) {
-        int px = find(parent, x);
-        int py = find(parent, y);
-        if (px != py) {
-            parent[px] = py;
+    // Union-Find
+    private static Cell find(Map<Cell, Cell> parent, Cell c) {
+        if (parent.get(c) != c) {
+            parent.put(c, find(parent, parent.get(c)));
         }
+        return parent.get(c);
     }
 
-    public static Labyrinthe genererAvecCheminMinimum(int largeur, int hauteur, int longueurCheminMin, Difficulte difficulte) {
-        if (longueurCheminMin < 2) {
-            throw new IllegalArgumentException("longueurCheminMin doit être >= 2");
-        }
+    public static Labyrinthe genererAvecCheminMinimum(int largeur, int hauteur,
+                                                     int longueurCheminMin, Difficulte difficulte) {
+        if (longueurCheminMin < 2) throw new IllegalArgumentException(">=2");
 
-        Labyrinthe laby = new Labyrinthe(largeur, hauteur, difficulte);
         Random rand = new Random();
 
-        int cellulesX = (largeur - 1) / 2;
-        int cellulesY = (hauteur - 1) / 2;
+        LabyrintheParfait laby = new LabyrintheParfait(largeur, hauteur, 0);
 
-        int[] parent = new int[cellulesX * cellulesY];
-        for (int i = 0; i < parent.length; i++) {
-            parent[i] = i;
-        }
+        try {
+            // === Accès aux champs privés via réflexion ===
+            Field mursVField = LabyrintheParfait.class.getDeclaredField("mursVerticaux");
+            Field mursHField = LabyrintheParfait.class.getDeclaredField("murHorizontaux");
+            Field coordEntreeField = LabyrintheParfait.class.getDeclaredField("coordEntree");
+            Field coordSortieField = LabyrintheParfait.class.getDeclaredField("coordSortie");
+            Field coordJoueurField = LabyrintheParfait.class.getDeclaredField("coordJoueur");
 
-        List<Arete> aretes = new ArrayList<>();
-        for (int y = 0; y < cellulesY; y++) {
-            for (int x = 0; x < cellulesX; x++) {
-                if (x < cellulesX - 1) aretes.add(new Arete(x, y, x + 1, y));
-                if (y < cellulesY - 1) aretes.add(new Arete(x, y, x, y + 1));
-            }
-        }
-        Collections.shuffle(aretes, rand);
+            mursVField.setAccessible(true);
+            mursHField.setAccessible(true);
+            coordEntreeField.setAccessible(true);
+            coordSortieField.setAccessible(true);
+            coordJoueurField.setAccessible(true);
 
-        for (Arete a : aretes) {
-            int id1 = a.y1 * cellulesX + a.x1;
-            int id2 = a.y2 * cellulesX + a.x2;
+            // Réinitialiser les murs
+            boolean[][] mursV = new boolean[largeur - 1][hauteur];
+            boolean[][] mursH = new boolean[hauteur - 1][largeur];
+            for (boolean[] row : mursV) Arrays.fill(row, true);
+            for (boolean[] row : mursH) Arrays.fill(row, true);
 
-            if (find(parent, id1) != find(parent, id2)) {
-                union(parent, id1, id2);
+            mursVField.set(laby, mursV);
+            mursHField.set(laby, mursH);
 
-                int px1 = a.x1 * 2 + 1;
-                int py1 = a.y1 * 2 + 1;
-                int px2 = a.x2 * 2 + 1;
-                int py2 = a.y2 * 2 + 1;
+            // Entrée
+            int entreeX = rand.nextInt(largeur - 2) + 1;
+            coordEntreeField.set(laby, new int[]{entreeX, 0});
+            coordJoueurField.set(laby, new int[]{entreeX, 0});
 
-                laby.getCase(px1, py1).setMur(false);
-                laby.getCase(px2, py2).setMur(false);
+            // === Chemin long garanti ===
+            Set<Cell> visite = new HashSet<>();
+            List<Cell> cheminLong = new ArrayList<>();
+            Cell courant = new Cell(entreeX, 1);
+            cheminLong.add(courant);
+            visite.add(courant);
 
-                if (a.x1 == a.x2) {
-                    int murY = Math.min(py1, py2) + 1;
-                    laby.getCase(px1, murY).setMur(false);
+            int[][] dirs = {{0,1},{1,0},{0,-1},{-1,0}};
+
+            while (cheminLong.size() < longueurCheminMin - 1) {
+                List<Cell> voisins = new ArrayList<>();
+                for (int[] d : dirs) {
+                    int nx = courant.x + d[0];
+                    int ny = courant.y + d[1];
+                    if (nx >= 1 && nx < largeur-1 && ny >= 1 && ny < hauteur-1) {
+                        Cell v = new Cell(nx, ny);
+                        if (!visite.contains(v)) voisins.add(v);
+                    }
+                }
+                if (voisins.isEmpty()) break;
+
+                courant = voisins.get(rand.nextInt(voisins.size()));
+                cheminLong.add(courant);
+                visite.add(courant);
+
+                Cell prev = cheminLong.get(cheminLong.size() - 2);
+                if (courant.x == prev.x) {
+                    int minY = Math.min(courant.y, prev.y);
+                    mursH[minY][courant.x] = false;
                 } else {
-                    int murX = Math.min(px1, px2) + 1;
-                    laby.getCase(murX, py1).setMur(false);
+                    int minX = Math.min(courant.x, prev.x);
+                    mursV[minX][courant.y] = false;
                 }
             }
-        }
 
-        int entreeCellX = rand.nextInt(cellulesX - 2) + 1;
-        int entreePhysX = entreeCellX * 2 + 1;
-        laby.setCoordEntree(entreePhysX, 0);
-        laby.getCase(entreePhysX, 0).setMur(false);
-        laby.getCase(entreePhysX, 1).setMur(false);
-
-        List<int[]> candidatsSortie = new ArrayList<>();
-        for (int x = 1; x < cellulesX - 1; x++) {
-            int cellX = x;
-            int cellY = cellulesY - 1;
-            int physX = x * 2 + 1;
-            int physY = hauteur - 2;
-            if (distanceChemin(laby, entreePhysX, 1, physX, hauteur - 2) >= longueurCheminMin - 1) {
-                candidatsSortie.add(new int[]{physX, hauteur - 1});
-            }
-        }
-
-        int[] sortie;
-        if (candidatsSortie.isEmpty()) {
-            int maxDist = 0;
-            int bestX = 1;
-            for (int x = 1; x < cellulesX - 1; x++) {
-                int d = distanceChemin(laby, entreePhysX, 1, x * 2 + 1, hauteur - 2);
-                if (d > maxDist) {
-                    maxDist = d;
-                    bestX = x;
+            // === Kruskal pour connecter tout ===
+            List<int[]> aretes = new ArrayList<>();
+            for (int x = 1; x < largeur-1; x++) {
+                for (int y = 1; y < hauteur-1; y++) {
+                    if (x < largeur-2) aretes.add(new int[]{x, y, x+1, y});
+                    if (y < hauteur-2) aretes.add(new int[]{x, y, x, y+1});
                 }
             }
-            sortie = new int[]{bestX * 2 + 1, hauteur - 1};
-        } else {
-            sortie = candidatsSortie.get(rand.nextInt(candidatsSortie.size()));
-        }
+            Collections.shuffle(aretes, rand);
 
-        laby.setCoordSortie(sortie[0], sortie[1]);
-        laby.getCase(sortie[0], sortie[1]).setMur(false);
-        laby.getCase(sortie[0], sortie[1] - 1).setMur(false);
+            Map<Cell, Cell> parent = new HashMap<>();
+            for (int x = 1; x < largeur-1; x++)
+                for (int y = 1; y < hauteur-1; y++)
+                    parent.put(new Cell(x,y), new Cell(x,y));
 
-        laby.setCoordJoueur(entreePhysX, 0);
-
-        if (difficulte != Difficulte.FACILE) {
-            double taux = difficulte.getPourcentage();
-            for (int x = 1; x < largeur - 1; x++) {
-                for (int y = 1; y < hauteur - 1; y++) {
-                    Case c = laby.getCase(x, y);
-                    if (!c.estMur() && rand.nextDouble() < taux) {
-                        if (x % 2 == 1 && y % 2 == 1) continue;
-                        if (x == entreePhysX && y <= 1) continue;
-                        if (x == sortie[0] && y >= hauteur - 2) continue;
-                        c.setMur(true);
+            for (int[] a : aretes) {
+                Cell c1 = new Cell(a[0], a[1]);
+                Cell c2 = new Cell(a[2], a[3]);
+                if (find(parent, c1) != find(parent, c2)) {
+                    parent.put(find(parent, c1), find(parent, c2));
+                    if (a[0] == a[2]) {
+                        mursH[Math.min(a[1], a[3])][a[0]] = false;
+                    } else {
+                        mursV[Math.min(a[0], a[2])][a[1]] = false;
                     }
                 }
             }
+
+            // === Choisir la sortie la plus éloignée ===
+            int meilleurX = largeur / 2;
+            int maxDist = -1;
+
+            // On utilise la méthode privée via réflexion
+            java.lang.reflect.Method distanceMethod = LabyrintheParfait.class
+                .getDeclaredMethod("distanceDepuisEntree", int.class, int.class);
+            distanceMethod.setAccessible(true);
+
+            for (int x = 1; x < largeur - 1; x++) {
+                int d = (int) distanceMethod.invoke(laby, x, hauteur - 2);
+                if (d > maxDist && d < Integer.MAX_VALUE) {
+                    maxDist = d;
+                    meilleurX = x;
+                }
+            }
+
+            if (maxDist < longueurCheminMin * 0.6 && !cheminLong.isEmpty()) {
+                meilleurX = cheminLong.get(cheminLong.size() - 1).x;
+            }
+
+            coordSortieField.set(laby, new int[]{meilleurX, hauteur - 1});
+
+            // Reconstruire l'affichage
+            laby.construireGrilleDepuisMurs();
+
+        } catch (Exception e) {
+            e.printStackTrace();
         }
 
         return laby;
-    }
-
-    private static int distanceChemin(Labyrinthe laby, int startX, int startY, int endX, int endY) {
-        Queue<int[]> q = new LinkedList<>();
-        boolean[][] visite = new boolean[laby.getLARGEUR()][laby.getHAUTEUR()];
-        q.add(new int[]{startX, startY});
-        visite[startX][startY] = true;
-        int[][] dirs = {{0,1},{1,0},{0,-1},{-1,0}};
-        int dist = 0;
-
-        while (!q.isEmpty()) {
-            int size = q.size();
-            for (int i = 0; i < size; i++) {
-                int[] c = q.poll();
-                if (c[0] == endX && c[1] == endY) return dist;
-
-                for (int[] d : dirs) {
-                    int nx = c[0] + d[0];
-                    int ny = c[1] + d[1];
-                    if (nx > 0 && nx < laby.getLARGEUR() - 1 && ny > 0 && ny < laby.getHAUTEUR() - 1
-                            && !visite[nx][ny] && !laby.getCase(nx, ny).estMur()) {
-                        visite[nx][ny] = true;
-                        q.add(new int[]{nx, ny});
-                    }
-                }
-            }
-            dist++;
-        }
-        return -1;
-    }
-
-    private static class Arete {
-        int x1, y1, x2, y2;
-        Arete(int x1, int y1, int x2, int y2) {
-            this.x1 = x1; this.y1 = y1; this.x2 = x2; this.y2 = y2;
-        }
     }
 }
