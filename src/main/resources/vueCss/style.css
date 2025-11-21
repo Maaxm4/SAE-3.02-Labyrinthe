@@ -54,6 +54,13 @@
     -fx-font-weight: bold;
     -fx-text-fill: white;
 }
+/* Label erreur */
+.label-erreur-petit {
+    -fx-font-size: 14px;
+    -fx-text-fill: #ff5555;
+    -fx-font-weight: normal;
+}
+
 /*Titre principal */
 .titre-section {
     -fx-font-size: 48px;
