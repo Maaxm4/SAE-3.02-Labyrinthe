@@ -73,6 +73,7 @@ Mot de passe : moebius
 - Ajout des étapes supplémentaires
 - Implémentation de la vue limitée
 - Ajustement du labyrinthe pour qu'il ne dépasse pas l'écran
+- Changement 1 diffuculté nécessaire pour passer étapes suivantes
 
 ### Maxence
 - Création d'un nouveau CSS
@@ -88,6 +89,8 @@ Mot de passe : moebius
 
 ### Eva
 - Génération labyrinthe parfait pas complète (poursuite)
+- Ajout limite taille labyrinthe
+- Commencement étape 6 
 
 ### Antoine
 - Nouvelle saisie du chemin le plus court
