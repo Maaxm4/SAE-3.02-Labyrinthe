@@ -69,8 +69,8 @@ public class LabyrintheParfaitLibreView implements Observateur {
                 StackPane spCase = new StackPane();
                 spCase.setPrefSize(taille_case, taille_case);
                 spCase.setAlignment(Pos.CENTER);
-                spCase.setPadding(Insets.EMPTY); // enlever padding
-                GridPane.setMargin(spCase, Insets.EMPTY); // enlever margin
+                spCase.setPadding(Insets.EMPTY);
+                GridPane.setMargin(spCase, Insets.EMPTY);
 
                 // Murs en bordures
                 boolean murHaut = (y == 0) || laby.murHorizontaux[y - 1][x];
@@ -81,18 +81,27 @@ public class LabyrintheParfaitLibreView implements Observateur {
                         new BorderWidths(murHaut ? 2 : 0, murDroite ? 2 : 0, murBas ? 2 : 0, murGauche ? 2 : 0))));
 
                 // Fond chemin
-                Region fond = new Region();
-                fond.setPrefSize(taille_case, taille_case);
-                fond.setBackground(new Background(new BackgroundFill(Color.LIGHTGRAY, CornerRadii.EMPTY, Insets.EMPTY)));
+                ImageView cheminView = new ImageView(imgChemin);
+                cheminView.setFitWidth(taille_case);
+                cheminView.setFitHeight(taille_case);
+                cheminView.setPreserveRatio(false);
+                cheminView.setSmooth(true);
+                cheminView.setOpacity(0.5);
+                spCase.getChildren().add(cheminView);
 
-                // Entrée et sortie
+                // Entrée et sortie en couleur
+                Region overlay = new Region();
+                overlay.setPrefSize(taille_case, taille_case);
+
                 if (x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1]) {
-                    fond.setBackground(new Background(new BackgroundFill(Color.GREEN, CornerRadii.EMPTY, Insets.EMPTY)));
+                    overlay.setBackground(new Background(new BackgroundFill(Color.GREEN, CornerRadii.EMPTY, Insets.EMPTY)));
                 } else if (x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1]) {
-                    fond.setBackground(new Background(new BackgroundFill(Color.RED, CornerRadii.EMPTY, Insets.EMPTY)));
+                    overlay.setBackground(new Background(new BackgroundFill(Color.RED, CornerRadii.EMPTY, Insets.EMPTY)));
+                } else {
+                    overlay.setBackground(Background.EMPTY);
                 }
 
-                spCase.getChildren().add(fond);
+                spCase.getChildren().add(overlay);
 
                 casesPane[x][y] = spCase;
                 grid.add(spCase, x, y);
@@ -111,10 +120,10 @@ public class LabyrintheParfaitLibreView implements Observateur {
         Button bas = new Button("\u2193");
         Button gauche = new Button("\u2190");
         Button droite = new Button("\u2192");
-
         for (Button b : new Button[]{haut, bas, gauche, droite}) {
             b.setFocusTraversable(false);
             b.setMinSize(40, 40);
+            b.getStyleClass().add("button-direction");
         }
 
         haut.setOnAction(e -> controller.deplacerHaut());
@@ -132,8 +141,11 @@ public class LabyrintheParfaitLibreView implements Observateur {
         boutons.setAlignment(Pos.CENTER);
 
         Button reset = new Button("Reset");
+        reset.getStyleClass().add("button-principal");
         reset.setOnAction(e -> resetLabyrinthe(stage));
+
         Button accueil = new Button("Accueil");
+        accueil.getStyleClass().add("button-principal");
         accueil.setOnAction(e -> new HomeView().start(stage));
 
         VBox topBar = new VBox(10, reset, accueil);
@@ -206,7 +218,17 @@ public class LabyrintheParfaitLibreView implements Observateur {
             int y = pos[1];
 
             boolean aFrappeMur = (x == ancienX && y == ancienY);
-            if (!aFrappeMur) cpt++; else cptMur++;
+            if (!aFrappeMur) {
+                StackPane ancienneCase = casesPane[ancienX][ancienY];
+                ImageView cheminView = new ImageView(imgChemin);
+                cheminView.setFitWidth(taille_case);
+                cheminView.setFitHeight(taille_case);
+                // Ajout derrière les autres enfants
+                ancienneCase.getChildren().add(0, cheminView);
+                cpt++;
+            } else {
+                cptMur++;
+            }
 
             casesPane[ancienX][ancienY].getChildren().remove(joueurView);
             casesPane[x][y].getChildren().add(joueurView);

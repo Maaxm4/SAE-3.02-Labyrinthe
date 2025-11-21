@@ -35,10 +35,10 @@ public class ChoixLibre extends Application {
         Label labelPourcentageMurs = new Label("Pourcentage de Murs");
         labelPourcentageMurs.getStyleClass().add("label-section");
 
-        Label labelLargeur = new Label("Largeur du labyrinthe (0-100)");
+        Label labelLargeur = new Label("Largeur du labyrinthe (10-70)");
         labelLargeur.getStyleClass().add("label-section");
 
-        Label labelHauteur = new Label("Hauteur du labyrinthe(0-100)");
+        Label labelHauteur = new Label("Hauteur du labyrinthe(10-70)");
         labelHauteur.getStyleClass().add("label-section");
 
         Label labelTaille = new Label("");
@@ -100,7 +100,7 @@ public class ChoixLibre extends Application {
                 lpv.afficher(stage);
             }else{
                 porcentage = Integer.parseInt(champPourcentage.getText()) * 0.01;
-                lbl = new LabyrintheLibreView(largeur, hauteur, porcentage,labyParfait);
+                lbl = new LabyrintheLibreView(largeur, hauteur, porcentage);
                 lbl.afficher(stage);
             }
         });

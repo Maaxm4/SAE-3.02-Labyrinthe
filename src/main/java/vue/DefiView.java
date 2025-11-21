@@ -46,8 +46,8 @@ public class DefiView {
 
             // Action sur clic
             btnDefi.setOnAction(e -> {
-                System.out.println("Lancement du labyrinthe : étape " + numEtape + ", difficulté " + diff);
-                new LabyrintheView(joueur, numEtape, diff,progcontroller).afficherLaby(stage);
+                /*if(numEtape < 4) */new LabyrintheView(joueur, numEtape, diff,progcontroller).afficherLaby(stage);
+                //else new LabyrintheParfaitView(joueur, numEtape, diff,progcontroller).afficher(stage);
             });
 
             vb.getChildren().add(btnDefi);

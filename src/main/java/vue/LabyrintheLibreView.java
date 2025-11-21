@@ -27,9 +27,6 @@ public class LabyrintheLibreView implements Observateur {
     private LabyrintheController controller;
     private int ancienX, ancienY;
     private Rectangle[][] cell;
-    private int largeur;
-    private int hauteur;
-    private double pourcentageMurs;
     private Label compteur;
     private Label labelCptMur;
     private int cpt = 0;
@@ -43,11 +40,8 @@ public class LabyrintheLibreView implements Observateur {
     private StackPane[][] casesPane;
     private int taille_case = 0;
 
-    public LabyrintheLibreView(int largeur, int hauteur, double pourcentageMurs, boolean labyParfait) {
-        this.largeur = largeur;
-        this.hauteur = hauteur;
-        this.pourcentageMurs = pourcentageMurs;
-        this.labyParfait = labyParfait;
+    public LabyrintheLibreView(int largeur, int hauteur, double pourcentageMurs) {
+        this.laby = GenererLabyrinthe.genererAlea(largeur, hauteur, pourcentageMurs);
     }
     public void afficher(Stage stage) {
         this.stage = stage;
@@ -57,15 +51,8 @@ public class LabyrintheLibreView implements Observateur {
         imgMur = new Image(getClass().getResourceAsStream("/images/mur.jpg"));
         imgChemin = new Image(getClass().getResourceAsStream("/images/chemin.png"));
 
-        
-        // Crée le labyrinthe
-        if(labyParfait){
-            this.laby = GenererLabyrinthe.genererParfait(largeur, hauteur, pourcentageMurs);
-        }else{
-            this.laby = GenererLabyrinthe.genererAlea(largeur, hauteur, pourcentageMurs);
-        }
-       
-        
+        int largeur = laby.getLARGEUR();
+        int hauteur = laby.getHAUTEUR();
 
         laby.ajouterObservateur(this);
         controller = new LabyrintheController(laby);
