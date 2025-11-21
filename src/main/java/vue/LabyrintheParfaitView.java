@@ -99,6 +99,19 @@ public class LabyrintheParfaitView implements Observateur {
                 cheminView.setOpacity(0.5);
                 spCase.getChildren().add(cheminView);
 
+                Region overlay = new Region();
+                overlay.setPrefSize(taille_case, taille_case);
+
+                if (x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1]) {
+                    overlay.setBackground(new Background(new BackgroundFill(Color.GREEN, CornerRadii.EMPTY, Insets.EMPTY)));
+                } else if (x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1]) {
+                    overlay.setBackground(new Background(new BackgroundFill(Color.RED, CornerRadii.EMPTY, Insets.EMPTY)));
+                } else {
+                    overlay.setBackground(Background.EMPTY);
+                }
+
+                spCase.getChildren().add(overlay);
+
                 casesPane[x][y] = spCase;
                 grid.add(spCase, x, y);
             }
@@ -251,6 +264,18 @@ public class LabyrintheParfaitView implements Observateur {
                 majVueGlobal();
             }
 
+            boolean aFrappeMur = (x == ancienX && y == ancienY);
+            if (!aFrappeMur) {
+                ImageView cheminView = new ImageView(imgChemin);
+                cheminView.setFitWidth(taille_case);
+                cheminView.setFitHeight(taille_case);
+                casesPane[ancienX][ancienY].getChildren().add(cheminView);
+
+                cpt++;
+            } else {
+                cptMur++;
+            }
+
             casesPane[ancienX][ancienY].getChildren().remove(joueurView);
             casesPane[x][y].getChildren().add(joueurView);
             ancienX = x;
@@ -259,10 +284,12 @@ public class LabyrintheParfaitView implements Observateur {
             compteur.setText("Nombre de coups : " + cpt);
             labelCptMur.setText(texteCptMur(cptMur));
 
-            if (partie.terminerPartie(laby, joueur.getProgression(), diff)) {
+            if (partie.terminerPartie(laby)) {
                 laby.bloquerMouvement();
                 joueur.getProgression().validerDefi(numEtape - 1, diff);
                 Sauvegarde.majJoueurSer(joueur);
+                compteur.setText("Défi terminé !");
+                new FinLabyrinthe().afficherFin(new Stage(), stage, progController, joueur, numEtape);
             }
         });
     }
