@@ -33,14 +33,14 @@ public class Parametre {
 
 
         // === Boutons ===
-        Button annuler = new Button("Annuler");
-        annuler.getStyleClass().add("button-principal");
+        Button retour = new Button("Retour");
+        retour.getStyleClass().add("button-principal");
 
         // Partie du haut ou du centre (au choix)
         VBox centre = new VBox(20, choixBackground);
         centre.setAlignment(Pos.CENTER);
 
-        HBox bas = new HBox(annuler);
+        HBox bas = new HBox(retour);
         bas.setAlignment(Pos.BOTTOM_RIGHT);
         bas.setPadding(new Insets(20));
 
@@ -93,7 +93,7 @@ public class Parametre {
         });
 
 
-        annuler.setOnAction(e -> new HomeView().start(stage));
+        retour.setOnAction(e -> new HomeView().start(stage));
 
         BorderPane bp = new BorderPane();
         bp.setCenter(centre);
