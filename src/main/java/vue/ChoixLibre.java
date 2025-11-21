@@ -1,6 +1,7 @@
 package vue;
 
 import javafx.application.Application;
+import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -32,7 +33,7 @@ public class ChoixLibre extends Application {
         HBox choixType = new HBox(20, parfait, aleatoire);
         choixType.setAlignment(Pos.CENTER);
 
-        Label labelPourcentageMurs = new Label("Pourcentage de Murs");
+        Label labelPourcentageMurs = new Label("Pourcentage de Murs (Laby Aléatoire)");
         labelPourcentageMurs.getStyleClass().add("label-section");
 
         Label labelLargeur = new Label("Largeur du labyrinthe (10-70)");
@@ -41,11 +42,10 @@ public class ChoixLibre extends Application {
         Label labelHauteur = new Label("Hauteur du labyrinthe(10-70)");
         labelHauteur.getStyleClass().add("label-section");
 
+        Label labelMinimum = new Label("Chemin minimum (Laby Parfait)");
+        labelMinimum.getStyleClass().add("label-section");
+
         Label labelTaille = new Label("");
-
-
-        TextField champPourcentage = new TextField();
-        champPourcentage.getStyleClass().add("text-field");
 
         TextField champLargeur = new TextField();
         champLargeur.getStyleClass().add("text-field");
@@ -53,22 +53,34 @@ public class ChoixLibre extends Application {
         TextField champHauteur = new TextField();
         champHauteur.getStyleClass().add("text-field");
 
+        TextField champPourcentage = new TextField();
+        champPourcentage.getStyleClass().add("text-field");
 
-        HBox lignePourcentage = new HBox(10, labelPourcentageMurs, champPourcentage);
-        lignePourcentage.setAlignment(Pos.CENTER);
+        TextField champMinimum = new TextField();
+        champMinimum.getStyleClass().add("text-field");
 
-        HBox ligneLargeur = new HBox(10, labelLargeur, champLargeur);
-        ligneLargeur.setAlignment(Pos.CENTER);
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(10);
+        grid.setAlignment(Pos.CENTER);
 
-        HBox ligneHauteur = new HBox(10, labelHauteur, champHauteur);
-        ligneHauteur.setAlignment(Pos.CENTER);
+        grid.add(labelLargeur, 0, 0);
+        grid.add(champLargeur, 1, 0);
 
-        HBox ligneTaille = new HBox(10, labelTaille);
-        ligneHauteur.setAlignment(Pos.CENTER);
+        grid.add(labelHauteur, 0, 1);
+        grid.add(champHauteur, 1, 1);
 
-        VBox contenu = new VBox(20,choixType, ligneHauteur, ligneLargeur, lignePourcentage, ligneTaille);
+        grid.add(labelPourcentageMurs, 0, 2);
+        grid.add(champPourcentage, 1, 2);
+
+        grid.add(labelMinimum, 0, 3);
+        grid.add(champMinimum, 1, 3);
+
+        grid.add(labelTaille, 1, 4);
+
+
+        VBox contenu = new VBox(20, choixType, grid);
         contenu.setAlignment(Pos.CENTER);
-
 
         Button valider = new Button("Valider");
         valider.getStyleClass().add("button-principal");
@@ -95,7 +107,7 @@ public class ChoixLibre extends Application {
             }
             double distance , porcentage;
             if(labyParfait) {
-                distance = Integer.parseInt(champPourcentage.getText());
+                distance = Integer.parseInt(champMinimum.getText());
                 lpv = new LabyrintheParfaitLibreView(largeur, hauteur,distance);
                 lpv.afficher(stage);
             }else{
