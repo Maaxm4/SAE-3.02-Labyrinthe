@@ -29,6 +29,7 @@ public class Parametre {
                 "Fond ambiance chaude"
         );
         choixBackground.getStyleClass().add("combo-theme");
+        choixBackground.setPromptText("Choisir un fond");
 
 
         // === Boutons ===
