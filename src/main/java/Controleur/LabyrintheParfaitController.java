@@ -1,9 +1,9 @@
 package Controleur;
 
 import modele.labyrinthe.*;
+import javafx.geometry.Insets;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
 
 public class LabyrintheParfaitController {
     private LabyrintheParfait laby;
@@ -30,58 +30,61 @@ public class LabyrintheParfaitController {
         deplacer(Direction.DROITE);
     }
 
-    public GridPane creerMiniGrille(Rectangle[][] miniCell, int vision) {
+    public GridPane creerMiniGrille(StackPane[][] miniCell, int vision, int tailleMiniCase) {
         GridPane miniGrid = new GridPane();
         for (int i = 0; i < vision; i++) {
             for (int j = 0; j < vision; j++) {
-                Rectangle r = new Rectangle(20, 20);
-                r.setStroke(Color.GRAY);
-                r.setFill(Color.DARKGRAY);
-                miniCell[i][j] = r;
-                miniGrid.add(r, i, j);
+                StackPane sp = new StackPane();
+                sp.setPrefSize(tailleMiniCase, tailleMiniCase);
+
+                // Bordure fine pour représenter le mur
+                sp.setBorder(new Border(new BorderStroke(Color.BROWN, BorderStrokeStyle.SOLID, CornerRadii.EMPTY,
+                        new BorderWidths(1))));
+
+                // Fond initial de la case
+                Region fond = new Region();
+                fond.setPrefSize(tailleMiniCase, tailleMiniCase);
+                fond.setBackground(new Background(new BackgroundFill(Color.DARKGRAY, CornerRadii.EMPTY, Insets.EMPTY)));
+
+                sp.getChildren().add(fond);
+                miniCell[i][j] = sp;
+                miniGrid.add(sp, i, j);
             }
         }
         return miniGrid;
     }
 
-    public Color[][] visionZoom(){
+
+
+    public Color[][] visionZoom() {
+        Color[][] vision = new Color[VISION][VISION];
         int[] pos = laby.getCoordJoueur();
         int jx = pos[0];
         int jy = pos[1];
-        int centre = VISION / 2;
 
-        Color[][] vision = new Color[VISION][VISION];
-
-        for (int cx = -centre; cx < centre; cx++) {
-            for (int cy = -centre; cy < centre; cy++) {
-                int x = jx + cx;
-                int y = jy + cy;
-                int gx = cx + centre;
-                int gy = cy + centre;
-                boolean marqEntree = x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1];
-                boolean marqSortie = x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1];
+        for (int i = 0; i < VISION; i++) {
+            for (int j = 0; j < VISION; j++) {
+                int x = jx - VISION/2 + i;
+                int y = jy - VISION/2 + j;
 
                 if (x < 0 || y < 0 || x >= laby.getLARGEUR() || y >= laby.getHAUTEUR()) {
-                    vision[gx][gy] = Color.BLACK; // hors limites
+                    vision[i][j] = Color.BLACK;
                 } else {
                     Case c = laby.getGrille()[x][y];
-                    if (x == jx && y == jy) {
-                        vision[gx][gy] = Color.GOLD;
-                    } else if (c.estMur()) {
-                        vision[gx][gy] = Color.BLACK;
-                    } else if(marqEntree){
-                        vision[gx][gy] = Color.GREEN;
-                    } else if(marqSortie){
-                        vision[gx][gy] = Color.RED;
-                    }else {
-                        vision[gx][gy] = Color.WHITE;
-                    }
+                    if (x == jx && y == jy) vision[i][j] = Color.GOLD;
+                    else if (c.estMur()) vision[i][j] = Color.BLACK;
+                    else if (x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1])
+                        vision[i][j] = Color.GREEN;
+                    else if (x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1])
+                        vision[i][j] = Color.RED;
+                    else vision[i][j] = Color.WHITE;
                 }
             }
         }
-
         return vision;
     }
+
+
 
     private void deplacer(Direction dir) {
         int[] pos = laby.getCoordJoueur();
