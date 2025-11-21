@@ -233,7 +233,7 @@ public class LabyrintheParfaitView implements Observateur {
             for (int y = 0; y < casesPane[0].length; y++) {
                 StackPane pane = casesPane[x][y];
                 boolean dansVision = Math.abs(x - jx) <= rayon && Math.abs(y - jy) <= rayon;
-                pane.setOpacity(dansVision ? 1.0 : 0.15);
+                pane.setOpacity(dansVision ? 1.0 : 0);
             }
         }
     }
@@ -328,7 +328,7 @@ private void majMiniCarte() {
                 }
                 else if (!decouvert[x][y]) {
                     // jamais vu = très sombre
-                    pane.setOpacity(0.03);
+                    pane.setOpacity(0);
                 }
             }
         }

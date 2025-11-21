@@ -154,16 +154,18 @@ public class LabyrintheParfaitLibreView implements Observateur {
         topBar.setPadding(new Insets(10));
         topBar.setAlignment(Pos.TOP_RIGHT);
 
+        int nbDeplacements = CheminMinimum.plusCourtCheminParfait(laby).size()-2;
+        Label CheminMin = new Label("Labyrinthe possible en " + nbDeplacements + " mouvement.");
+
         compteur = new Label("Nombre de coups : " + cpt);
         labelCptMur = new Label("");
+        VBox panneauBas = new VBox(5,CheminMin, compteur, labelCptMur);
+        panneauBas.setPadding(new Insets(10));
+        panneauBas.setAlignment(Pos.BOTTOM_CENTER);
 
         VBox panneauGauche = new VBox(20, boutons);
         panneauGauche.setPadding(new Insets(10));
         panneauGauche.setAlignment(Pos.CENTER);
-
-        VBox mouvement = new VBox(5, compteur, labelCptMur);
-        mouvement.setPadding(new Insets(10));
-        mouvement.setAlignment(Pos.BOTTOM_CENTER);
 
         grid.setAlignment(Pos.CENTER);
 
@@ -175,7 +177,7 @@ public class LabyrintheParfaitLibreView implements Observateur {
         BorderPane bp = new BorderPane();
         bp.setLeft(panneauGauche);
         bp.setCenter(grid);
-        bp.setBottom(mouvement);
+        bp.setBottom(panneauBas);
         bp.setTop(topBar);
         bp.setBackground(Background.EMPTY);
 
