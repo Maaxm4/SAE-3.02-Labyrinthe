@@ -45,14 +45,14 @@ public class LabyrintheParfaitLibreView implements Observateur {
         this.stage = stage;
         initialiserLabyrinthe();
 
-        BorderPane rootPane = new BorderPane();
-        rootPane.setCenter(creerGrille());
-        rootPane.setLeft(creerBoutonsDeplacement());
-        rootPane.setTop(creerTopBar());
-        rootPane.setBottom(creerPanneauBas());
+        BorderPane bp = new BorderPane();
+        bp.setCenter(creerGrille());
+        bp.setLeft(creerBoutonsDeplacement());
+        bp.setTop(creerTopBar());
+        bp.setBottom(creerPanneauBas());
 
         Region background = creerBackground();
-        StackPane root = new StackPane(background, rootPane);
+        StackPane root = new StackPane(background, bp);
 
         Scene scene = new Scene(root);
         scene.getStylesheets().add(getClass().getResource("/vueCss/style.css").toExternalForm());
@@ -63,9 +63,9 @@ public class LabyrintheParfaitLibreView implements Observateur {
         stage.setFullScreenExitHint("");
         stage.show();
         stage.centerOnScreen();
-        rootPane.requestFocus();
+        bp.requestFocus();
 
-        gererClavier(rootPane);
+        gererClavier(bp);
     }
 
     private void initialiserLabyrinthe() {
