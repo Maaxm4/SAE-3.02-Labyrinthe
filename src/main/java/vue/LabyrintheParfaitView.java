@@ -58,143 +58,21 @@ public class LabyrintheParfaitView implements Observateur {
     public void afficher(Stage stage) {
         this.stage = stage;
 
-        imgJoueur = new Image(getClass().getResourceAsStream("/images/joueur.jpg"));
-        imgChemin = new Image(getClass().getResourceAsStream("/images/chemin.png"));
+        chargerImages();
 
-        int largeur = (numEtape == 4) ? 8 : 25;
-        int hauteur = (numEtape == 4) ? 6 : 25;
-        laby = GenererLabyrinthe.genererParfait(largeur, hauteur, 0.0);
-        laby.construireGrilleDepuisMurs();
-        laby.ajouterObservateur(this);
+        initialiserLabyrinthe();
 
-        controller = new LabyrintheParfaitController(laby);
-        partie = new PartieProgression(laby, joueur);
-        decouvert = new boolean[laby.getLARGEUR()][laby.getHAUTEUR()];
-
-
-        int[] entree = laby.getCoordEntree();
-        laby.setCoordJoueur(entree[0], entree[1]);
-        int[] posJoueur = laby.getCoordJoueur();
-        ancienX = posJoueur[0];
-        ancienY = posJoueur[1];
-
-        double screenWidth = javafx.stage.Screen.getPrimary().getBounds().getWidth();
-        double screenHeight = javafx.stage.Screen.getPrimary().getBounds().getHeight();
-        taille_case = (int) Math.min(screenWidth * 0.6 / laby.getLARGEUR(), screenHeight * 0.7 / laby.getHAUTEUR());
-
-        GridPane grid = new GridPane();
-        casesPane = new StackPane[laby.getLARGEUR()][laby.getHAUTEUR()];
-
-        for (int x = 0; x < laby.getLARGEUR(); x++) {
-            for (int y = 0; y < laby.getHAUTEUR(); y++) {
-                StackPane spCase = new StackPane();
-                spCase.setPrefSize(taille_case, taille_case);
-
-                boolean murHaut = (y == 0) || laby.murHorizontaux[y - 1][x];
-                boolean murBas = (y == laby.getHAUTEUR() - 1) || laby.murHorizontaux[y][x];
-                boolean murGauche = (x == 0) || laby.mursVerticaux[x - 1][y];
-                boolean murDroite = (x == laby.getLARGEUR() - 1) || laby.mursVerticaux[x][y];
-                spCase.setBorder(new Border(new BorderStroke(Color.BROWN, BorderStrokeStyle.SOLID, CornerRadii.EMPTY,
-                        new BorderWidths(murHaut ? 2 : 0, murDroite ? 2 : 0, murBas ? 2 : 0, murGauche ? 2 : 0))));
-
-                ImageView cheminView = new ImageView(imgChemin);
-                cheminView.setFitWidth(taille_case);
-                cheminView.setFitHeight(taille_case);
-                cheminView.setOpacity(0.5);
-                spCase.getChildren().add(cheminView);
-
-                Region overlay = new Region();
-                overlay.setPrefSize(taille_case, taille_case);
-
-                if (x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1]) {
-                    overlay.setBackground(new Background(new BackgroundFill(Color.GREEN, CornerRadii.EMPTY, Insets.EMPTY)));
-                } else if (x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1]) {
-                    overlay.setBackground(new Background(new BackgroundFill(Color.RED, CornerRadii.EMPTY, Insets.EMPTY)));
-                } else {
-                    overlay.setBackground(Background.EMPTY);
-                }
-
-                spCase.getChildren().add(overlay);
-
-                casesPane[x][y] = spCase;
-                grid.add(spCase, x, y);
-            }
-        }
-
-        joueurView = new ImageView(imgJoueur);
-        joueurView.setFitWidth(taille_case - 4);
-        joueurView.setFitHeight(taille_case - 4);
-        casesPane[ancienX][ancienY].getChildren().add(joueurView);
-
-        if (numEtape == 6) {
-            int tailleMiniCase = 20; // ou ce que tu veux
-            miniGrid = controller.creerMiniGrille(miniCell, VISION, tailleMiniCase);
-            majMiniCarte();
-        }
-
-
-        // Boutons direction
-        Button haut = new Button("\u2191");
-        Button bas = new Button("\u2193");
-        Button gauche = new Button("\u2190");
-        Button droite = new Button("\u2192");
-        for (Button b : new Button[]{haut, bas, gauche, droite}) {
-            b.setFocusTraversable(false);
-            b.setMinSize(40, 40);
-            b.getStyleClass().add("button-direction");
-        }
-        haut.setOnAction(e -> controller.deplacerHaut());
-        bas.setOnAction(e -> controller.deplacerBas());
-        gauche.setOnAction(e -> controller.deplacerGauche());
-        droite.setOnAction(e -> controller.deplacerDroite());
-
-        GridPane boutons = new GridPane();
-        boutons.add(haut, 1, 0); boutons.add(gauche, 0, 1); boutons.add(droite, 2, 1); boutons.add(bas, 1, 2);
-        boutons.setHgap(5); boutons.setVgap(5); boutons.setAlignment(Pos.CENTER);
-
-        Button retour = new Button("Retour");
-        retour.getStyleClass().add("button-principal");
-        retour.setOnAction(e -> new DefiView(progController, joueur).afficher(stage, numEtape));
-
-        VBox panneauGauche = new VBox(10, boutons);
-        panneauGauche.setPadding(new Insets(10));
-        panneauGauche.setAlignment(Pos.CENTER_LEFT);
-
-        HBox topBox = new HBox();
-        topBox.setPadding(new Insets(10));
-        topBox.setAlignment(Pos.TOP_RIGHT);
-        topBox.getChildren().add(retour);
-
-
-        int nbDeplacements = CheminMinimum.plusCourtCheminParfait(laby).size()-2;
-        Label CheminMin = new Label("Labyrinthe possible en " + nbDeplacements + " mouvement.");
-
-        compteur = new Label("Nombre de coups : " + cpt);
-        labelCptMur = new Label("");
-        VBox panneauBas = new VBox(5,CheminMin, compteur, labelCptMur);
-        panneauBas.setPadding(new Insets(10));
-        panneauBas.setAlignment(Pos.BOTTOM_CENTER);
+        creerGrille();
 
         BorderPane bp = new BorderPane();
-        bp.setLeft(panneauGauche);
-        bp.setTop(topBox);
-        HBox centerBox;
-        if (miniGrid != null) {
-            centerBox = new HBox(30, grid, miniGrid); // 30 px d'espacement
-        } else {
-            centerBox = new HBox(grid);
-        }
-        centerBox.setAlignment(Pos.CENTER);
+        bp.setLeft(creerBoutons());
+        bp.setTop(creerTopBar());
+        bp.setCenter(creerCenterBox());
+        bp.setBottom(creerPanneauBas());
 
-        bp.setCenter(centerBox);
-        bp.setBottom(panneauBas);
-
-        Region background = new Region();
-        background.setId(ThemeManager.getCurrentBackground());
-        background.prefWidthProperty().bind(stage.widthProperty());
-        background.prefHeightProperty().bind(stage.heightProperty());
-
+        Region background = creerBackground();
         StackPane root = new StackPane(background, bp);
+
         Scene scene = new Scene(root);
         scene.getStylesheets().add(getClass().getResource("/vueCss/style.css").toExternalForm());
 
@@ -206,6 +84,170 @@ public class LabyrintheParfaitView implements Observateur {
         stage.centerOnScreen();
         bp.requestFocus();
 
+        gererClavier(bp);
+    }
+
+    private void chargerImages() {
+        imgJoueur = new Image(getClass().getResourceAsStream("/images/joueur.jpg"));
+        imgChemin = new Image(getClass().getResourceAsStream("/images/chemin.png"));
+    }
+
+    private void initialiserLabyrinthe() {
+        int largeur = (numEtape == 4) ? 8 : 25;
+        int hauteur = (numEtape == 4) ? 6 : 25;
+        laby = GenererLabyrinthe.genererParfait(largeur, hauteur, 0.0);
+        laby.construireGrilleDepuisMurs();
+        laby.ajouterObservateur(this);
+
+        controller = new LabyrintheParfaitController(laby);
+        partie = new PartieProgression(laby, joueur);
+        decouvert = new boolean[laby.getLARGEUR()][laby.getHAUTEUR()];
+
+        int[] entree = laby.getCoordEntree();
+        laby.setCoordJoueur(entree[0], entree[1]);
+        int[] posJoueur = laby.getCoordJoueur();
+        ancienX = posJoueur[0];
+        ancienY = posJoueur[1];
+
+        double screenWidth = javafx.stage.Screen.getPrimary().getBounds().getWidth();
+        double screenHeight = javafx.stage.Screen.getPrimary().getBounds().getHeight();
+        taille_case = (int) Math.min(screenWidth * 0.6 / laby.getLARGEUR(), screenHeight * 0.7 / laby.getHAUTEUR());
+    }
+
+    private void creerGrille() {
+        GridPane grid = new GridPane();
+        casesPane = new StackPane[laby.getLARGEUR()][laby.getHAUTEUR()];
+
+        for (int x = 0; x < laby.getLARGEUR(); x++) {
+            for (int y = 0; y < laby.getHAUTEUR(); y++) {
+                casesPane[x][y] = creerCase(x, y);
+                grid.add(casesPane[x][y], x, y);
+            }
+        }
+
+        joueurView = new ImageView(imgJoueur);
+        joueurView.setFitWidth(taille_case - 4);
+        joueurView.setFitHeight(taille_case - 4);
+        casesPane[ancienX][ancienY].getChildren().add(joueurView);
+    }
+
+    private StackPane creerCase(int x, int y) {
+        StackPane sp = new StackPane();
+        sp.setPrefSize(taille_case, taille_case);
+
+        boolean murHaut = (y == 0) || laby.murHorizontaux[y - 1][x];
+        boolean murBas = (y == laby.getHAUTEUR() - 1) || laby.murHorizontaux[y][x];
+        boolean murGauche = (x == 0) || laby.mursVerticaux[x - 1][y];
+        boolean murDroite = (x == laby.getLARGEUR() - 1) || laby.mursVerticaux[x][y];
+
+        sp.setBorder(new Border(new BorderStroke(Color.BROWN, BorderStrokeStyle.SOLID, CornerRadii.EMPTY,
+                new BorderWidths(murHaut ? 2 : 0, murDroite ? 2 : 0, murBas ? 2 : 0, murGauche ? 2 : 0))));
+
+        ImageView chemin = new ImageView(imgChemin);
+        chemin.setFitWidth(taille_case);
+        chemin.setFitHeight(taille_case);
+        chemin.setOpacity(0.5);
+        sp.getChildren().add(chemin);
+
+        Region overlay = new Region();
+        overlay.setPrefSize(taille_case, taille_case);
+
+        if (x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1])
+            overlay.setBackground(new Background(new BackgroundFill(Color.GREEN, CornerRadii.EMPTY, Insets.EMPTY)));
+        else if (x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1])
+            overlay.setBackground(new Background(new BackgroundFill(Color.RED, CornerRadii.EMPTY, Insets.EMPTY)));
+
+        sp.getChildren().add(overlay);
+        return sp;
+    }
+
+    private VBox creerBoutons() {
+        Button haut = new Button("\u2191");
+        Button bas = new Button("\u2193");
+        Button gauche = new Button("\u2190");
+        Button droite = new Button("\u2192");
+
+        for (Button b : new Button[]{haut, bas, gauche, droite}) {
+            b.setFocusTraversable(false);
+            b.setMinSize(40, 40);
+            b.getStyleClass().add("button-direction");
+        }
+
+        haut.setOnAction(e -> controller.deplacerHaut());
+        bas.setOnAction(e -> controller.deplacerBas());
+        gauche.setOnAction(e -> controller.deplacerGauche());
+        droite.setOnAction(e -> controller.deplacerDroite());
+
+        GridPane grid = new GridPane();
+        grid.add(haut, 1, 0);
+        grid.add(gauche, 0, 1);
+        grid.add(droite, 2, 1);
+        grid.add(bas, 1, 2);
+        grid.setHgap(5);
+        grid.setVgap(5);
+        grid.setAlignment(Pos.CENTER);
+
+        VBox panneau = new VBox(grid);
+        panneau.setPadding(new Insets(10));
+        panneau.setAlignment(Pos.CENTER_LEFT);
+        return panneau;
+    }
+
+    private VBox creerTopBar() {
+        Button retour = new Button("Retour");
+        retour.getStyleClass().add("button-principal");
+        retour.setOnAction(e -> new DefiView(progController, joueur).afficher(stage, numEtape));
+
+        VBox topBar = new VBox(retour);
+        topBar.setPadding(new Insets(10));
+        topBar.setAlignment(Pos.TOP_RIGHT);
+        return topBar;
+    }
+
+    private VBox creerPanneauBas() {
+        int nbDeplacements = CheminMinimum.plusCourtCheminParfait(laby).size() - 2;
+        Label cheminMin = new Label("Labyrinthe possible en " + nbDeplacements + " mouvements.");
+        compteur = new Label("Nombre de coups : " + cpt);
+        labelCptMur = new Label("");
+
+        VBox panneauBas = new VBox(5, cheminMin, compteur, labelCptMur);
+        panneauBas.setPadding(new Insets(10));
+        panneauBas.setAlignment(Pos.BOTTOM_CENTER);
+        return panneauBas;
+    }
+
+    private HBox creerCenterBox() {
+        HBox centerBox = new HBox(30, casesPaneToGrid());
+        centerBox.setAlignment(Pos.CENTER);
+
+        if (numEtape == 6) {
+            int tailleMiniCase = 20;
+            miniGrid = controller.creerMiniGrille(miniCell, VISION, tailleMiniCase);
+            majMiniCarte();
+            centerBox.getChildren().add(miniGrid);
+        }
+
+        return centerBox;
+    }
+
+    private GridPane casesPaneToGrid() {
+        GridPane grid = new GridPane();
+        for (int x = 0; x < laby.getLARGEUR(); x++)
+            for (int y = 0; y < laby.getHAUTEUR(); y++)
+                grid.add(casesPane[x][y], x, y);
+        grid.setAlignment(Pos.CENTER);
+        return grid;
+    }
+
+    private Region creerBackground() {
+        Region background = new Region();
+        background.setId(ThemeManager.getCurrentBackground());
+        background.prefWidthProperty().bind(stage.widthProperty());
+        background.prefHeightProperty().bind(stage.heightProperty());
+        return background;
+    }
+
+    private void gererClavier(BorderPane bp) {
         bp.setOnKeyPressed(event -> {
             switch (event.getCode()) {
                 case UP -> controller.deplacerHaut();
