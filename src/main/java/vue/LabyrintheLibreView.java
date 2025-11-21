@@ -206,10 +206,6 @@ public class LabyrintheLibreView implements Observateur {
 
         return boutons;
     }
-
-    /**
-     * Crée la barre supérieure contenant les boutons Accueil et Reset.
-     */
     private VBox creerTopBar(Stage stage) {
 
         Button reset = new Button("Reset");
@@ -263,9 +259,11 @@ public class LabyrintheLibreView implements Observateur {
 
     private void resetLabyrinthe(Stage stage) {
         cpt = 0;
-        laby = null;
+        cptMur = 0;
+        this.laby = GenererLabyrinthe.genererAlea(laby.getLARGEUR(), laby.getHAUTEUR(),0.3);
         afficher(stage);
     }
+
 
     @Override
     public void mettreAJour(Observable o) {
