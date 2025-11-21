@@ -29,7 +29,7 @@ public class LabyrintheParfaitView implements Observateur {
     private Difficulte diff;
     private ProgressionController progController;
     private Stage stage;
-
+    private boolean[][] decouvert;
     private StackPane[][] casesPane;
     private Image imgJoueur;
     private Image imgChemin;
@@ -40,7 +40,8 @@ public class LabyrintheParfaitView implements Observateur {
 
     private final int VISION = 8;
     private GridPane miniGrid;
-    private Rectangle[][] miniCell = new Rectangle[VISION][VISION];
+    private StackPane[][] miniCell = new StackPane[VISION][VISION];
+
     private int cpt = 0;
     private int cptMur = 0;
     private Label compteur;
@@ -63,10 +64,13 @@ public class LabyrintheParfaitView implements Observateur {
         int largeur = (numEtape == 4) ? 8 : 25;
         int hauteur = (numEtape == 4) ? 6 : 25;
         laby = GenererLabyrinthe.genererParfait(largeur, hauteur, 0.0);
+        laby.construireGrilleDepuisMurs();
         laby.ajouterObservateur(this);
 
         controller = new LabyrintheParfaitController(laby);
         partie = new PartieProgression(laby, joueur);
+        decouvert = new boolean[laby.getLARGEUR()][laby.getHAUTEUR()];
+
 
         int[] entree = laby.getCoordEntree();
         laby.setCoordJoueur(entree[0], entree[1]);
@@ -123,11 +127,11 @@ public class LabyrintheParfaitView implements Observateur {
         casesPane[ancienX][ancienY].getChildren().add(joueurView);
 
         if (numEtape == 6) {
-            miniGrid = controller.creerMiniGrille(miniCell, VISION);
-            for (int i = 0; i < VISION; i++)
-                for (int j = 0; j < VISION; j++)
-                    miniCell[i][j].setFill(Color.DARKGRAY);
+            int tailleMiniCase = 20; // ou ce que tu veux
+            miniGrid = controller.creerMiniGrille(miniCell, VISION, tailleMiniCase);
+            majMiniCarte();
         }
+
 
         // Boutons direction
         Button haut = new Button("\u2191");
@@ -156,9 +160,13 @@ public class LabyrintheParfaitView implements Observateur {
         panneauGauche.setPadding(new Insets(10));
         panneauGauche.setAlignment(Pos.CENTER);
 
+
+        int nbDeplacements = CheminMinimum.plusCourtCheminParfait(laby).size()-2;
+        Label CheminMin = new Label("Labyrinthe possible en " + nbDeplacements + " mouvement.");
+
         compteur = new Label("Nombre de coups : " + cpt);
         labelCptMur = new Label("");
-        VBox panneauBas = new VBox(5, compteur, labelCptMur);
+        VBox panneauBas = new VBox(5,CheminMin, compteur, labelCptMur);
         panneauBas.setPadding(new Insets(10));
         panneauBas.setAlignment(Pos.BOTTOM_CENTER);
 
@@ -217,37 +225,102 @@ public class LabyrintheParfaitView implements Observateur {
         }
     }
 
-    private void majMiniCarte() {
-        Color[][] vision = controller.visionZoom();
-        for (int i = 0; i < VISION; i++)
-            for (int j = 0; j < VISION; j++)
-                miniCell[i][j].setFill(vision[i][j]);
+private void majMiniCarte() {
+    int[] pos = laby.getCoordJoueur();
+    int jx = pos[0];
+    int jy = pos[1];
+    int centre = VISION / 2;
+
+    for (int i = 0; i < VISION; i++) {
+        for (int j = 0; j < VISION; j++) {
+            int x = jx - centre + i;  // coordonnée réelle dans le labyrinthe
+            int y = jy - centre + j;
+
+            StackPane sp = miniCell[i][j];
+            Region fond = (Region) sp.getChildren().get(0);
+
+            // Cas hors limites : fond noir et pas de bordure
+            if (x < 0 || y < 0 || x >= laby.getLARGEUR() || y >= laby.getHAUTEUR()) {
+                fond.setBackground(new Background(new BackgroundFill(Color.BLACK, CornerRadii.EMPTY, Insets.EMPTY)));
+                sp.setBorder(Border.EMPTY);
+                continue;
+            }
+
+            // Fond de la case
+            if (x == jx && y == jy) {
+                fond.setBackground(new Background(new BackgroundFill(Color.GOLD, CornerRadii.EMPTY, Insets.EMPTY)));
+            } else if (x == laby.getCoordEntree()[0] && y == laby.getCoordEntree()[1]) {
+                fond.setBackground(new Background(new BackgroundFill(Color.GREEN, CornerRadii.EMPTY, Insets.EMPTY)));
+            } else if (x == laby.getCoordSortie()[0] && y == laby.getCoordSortie()[1]) {
+                fond.setBackground(new Background(new BackgroundFill(Color.RED, CornerRadii.EMPTY, Insets.EMPTY)));
+            } else {
+                fond.setBackground(new Background(new BackgroundFill(Color.WHITE, CornerRadii.EMPTY, Insets.EMPTY)));
+            }
+
+            // Bordures pour représenter les murs fins
+            boolean murHaut = (y == 0) || laby.murHorizontaux[y - 1][x];
+            boolean murBas = (y == laby.getHAUTEUR() - 1) || laby.murHorizontaux[y][x];
+            boolean murGauche = (x == 0) || laby.mursVerticaux[x - 1][y];
+            boolean murDroite = (x == laby.getLARGEUR() - 1) || laby.mursVerticaux[x][y];
+
+            sp.setBorder(new Border(new BorderStroke(Color.BROWN, BorderStrokeStyle.SOLID, CornerRadii.EMPTY,
+                    new BorderWidths(murHaut ? 1 : 0, murDroite ? 1 : 0, murBas ? 1 : 0, murGauche ? 1 : 0))));
+        }
     }
+}
 
     private void majVueGlobal() {
         int[] pos = laby.getCoordJoueur();
-        int jx = pos[0];
-        int jy = pos[1];
-        int rayon;
-        switch (diff) {
-            case FACILE -> rayon = 7;
-            case NORMAL -> rayon = 4;
-            case DIFFICILE -> rayon = 3;
-            default -> rayon = 5;
-        }
+            int jx = pos[0];
+            int jy = pos[1];
 
-        for (int x = Math.max(0, jx - rayon); x <= Math.min(laby.getLARGEUR() - 1, jx + rayon); x++) {
-            for (int y = Math.max(0, jy - rayon); y <= Math.min(laby.getHAUTEUR() - 1, jy + rayon); y++) {
-                casesPane[x][y].setOpacity(1.0);
+            switch (diff) {
+                case FACILE -> vision5 = 8;
+                case NORMAL -> vision5 = 6;
+                case DIFFICILE -> vision5 = 3;
+                default -> vision5 = 5;
             }
-        }
+            int rayon = vision5 / 2;
+
         for (int x = 0; x < laby.getLARGEUR(); x++) {
             for (int y = 0; y < laby.getHAUTEUR(); y++) {
-                if (casesPane[x][y].getOpacity() != 1.0)
-                    casesPane[x][y].setOpacity(0.03);
+
+                boolean dansVision =
+                    Math.abs(x - jx) <= rayon &&
+                    Math.abs(y - jy) <= rayon;
+
+                if (dansVision) {
+                    decouvert[x][y] = true;
+                }
+            }
+        }
+
+        // Affichage
+        for (int x = 0; x < laby.getLARGEUR(); x++) {
+            for (int y = 0; y < laby.getHAUTEUR(); y++) {
+
+                StackPane pane = casesPane[x][y];
+
+                if (decouvert[x][y]) {
+                    pane.setOpacity(1);
+                }
+
+                boolean dansVision =
+                    Math.abs(x - jx) <= rayon &&
+                    Math.abs(y - jy) <= rayon;
+
+                if (dansVision) {
+                    // dans vision = 100%
+                    pane.setOpacity(1.0);
+                }
+                else if (!decouvert[x][y]) {
+                    // jamais vu = très sombre
+                    pane.setOpacity(0.03);
+                }
             }
         }
     }
+
 
     @Override
     public void mettreAJour(Observable o) {
@@ -258,10 +331,6 @@ public class LabyrintheParfaitView implements Observateur {
 
             if (numEtape == 5) {
                 vueRestrainte();
-            }
-            if (numEtape == 6) {
-                majMiniCarte();
-                majVueGlobal();
             }
 
             boolean aFrappeMur = (x == ancienX && y == ancienY);
@@ -275,11 +344,15 @@ public class LabyrintheParfaitView implements Observateur {
             } else {
                 cptMur++;
             }
-
-            casesPane[ancienX][ancienY].getChildren().remove(joueurView);
-            casesPane[x][y].getChildren().add(joueurView);
-            ancienX = x;
-            ancienY = y;
+            if(numEtape == 6){
+                majMiniCarte();
+                majVueGlobal();
+            }else{
+                casesPane[ancienX][ancienY].getChildren().remove(joueurView);
+                casesPane[x][y].getChildren().add(joueurView);
+                ancienX = x;
+                ancienY = y;
+            }
 
             compteur.setText("Nombre de coups : " + cpt);
             labelCptMur.setText(texteCptMur(cptMur));
