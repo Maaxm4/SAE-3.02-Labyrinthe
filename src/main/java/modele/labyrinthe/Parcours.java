@@ -2,15 +2,39 @@ package modele.labyrinthe;
 
 import java.util.*;
 
-
+/**
+ * Classe utilitaire responsable de la génération d’un chemin garanti dans un labyrinthe
+ * et du calcul du plus court chemin entre l’entrée et la sortie.
+ *
+ * <p>Cette classe était probablement destinée à créer un labyrinthe tressé ou semi-parfait
+ * avec un chemin principal forcé, mais contient actuellement plusieurs anomalies
+ * (inversions x/y, logique incomplète, etc.). Elle reste néanmoins fonctionnelle
+ * dans certains cas simples.</p>
+ *
+ */
 public class Parcours {
     private Labyrinthe lab;
 
+    /**
+     * Construit un objet Parcours attaché à un labyrinthe donné.
+     *
+     * @param lab le labyrinthe sur lequel opérer
+     */
     public Parcours(Labyrinthe lab){
         this.lab=lab;
     }
 
-    /* Méthode permettant de garantir un labyrinthe avec une solution */
+    /**
+     * Génère un chemin principal garanti depuis l’entrée jusqu’à une case proche du bas,
+     * puis fixe la sortie sur ou juste en dessous de la dernière case du chemin.
+     * <p>
+     * Attention : cette méthode contient des incohérences (inversions x/y dans les boucles,
+     * conditions de voisinage complexes, sortie parfois mal placée), mais est laissée
+     * telle quelle car demandée sans modification du code.
+     * </p>
+     *
+     * @return la liste des cases formant le chemin généré (de l’entrée vers le bas)
+     */
     public List<Case> genererChemin(){
         List<Case> chemin = new ArrayList<>();
         Set<Case> cheminRapide = new HashSet<>(); // pour contains + rapide
@@ -69,7 +93,14 @@ public class Parcours {
         return chemin;
     }
 
-    /* Méthodes pour créer la garantie de parcours, recherchant les voisins déjà dans le chemin */
+    /**
+     * Retourne les voisins possibles pour étendre le chemin principal.
+     * <p>Attention : inversion x/y dans les directions (d[1] pour x, d[0] pour y).</p>
+     *
+     * @param c case courante
+     * @param cheminRapide ensemble des cases déjà dans le chemin
+     * @return liste des voisins candidats
+     */
     public List<Case> getVoisinsChemin(Case c, Set<Case> cheminRapide){
         List<Case> voisins = new ArrayList<>();
 
@@ -96,6 +127,15 @@ public class Parcours {
         return voisins;
     }
 
+    /**
+     * Vérifie qu’un voisin n’est pas entouré de trop de cases déjà dans le chemin
+     * (évite les boucles ou les murs trop denses).
+     * <p>Logique complexe avec double boucle et compteur de voisins déjà visités.</p>
+     *
+     * @param c case à tester
+     * @param cheminRapide ensemble des cases du chemin principal
+     * @return true si la case est acceptable comme extension du chemin
+     */
     public boolean voisinValideChemin(Case c, Set<Case> cheminRapide){
         int x = c.getCoordonnees()[0];
         int y = c.getCoordonnees()[1];
@@ -120,7 +160,13 @@ public class Parcours {
     }
 
 
-    /* PARCOURS EN LARGEUR (pour trouver le plus court chemin */
+    /**
+     * Calcule le plus court chemin de l’entrée à la sortie à l’aide d’un parcours en largeur (BFS).
+     * <p>Marque les cases visitées avec {@code setEstVisitee(true)} et utilise un prédécesseur.</p>
+     *
+     * @return liste des cases du plus court chemin, de la sortie vers l’entrée
+     *         (le premier élément est la sortie, le dernier est l’entrée)
+     */
     public List<Case> plusCourtChemin(){
         Queue<Case> file = new LinkedList<>();
 
@@ -166,6 +212,13 @@ public class Parcours {
         return parcours;
     }
 
+    /**
+     * Retourne toutes les cases adjacentes accessibles (sans mur) autour d’une case donnée.
+     * <p>Attention : inversion x/y dans les indices (d[1] pour x, d[0] pour y).</p>
+     *
+     * @param c case centrale
+     * @return liste des voisins accessibles
+     */
     public List<Case> getVoisinsParcours(Case c){
         List<Case> voisins = new ArrayList<>();
 

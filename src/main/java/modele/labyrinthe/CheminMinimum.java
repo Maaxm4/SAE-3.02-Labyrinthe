@@ -3,19 +3,43 @@ package modele.labyrinthe;
 import java.lang.reflect.Field;
 import java.util.*;
 
+/**
+ * Classe utilitaire permettant de générer un labyrinthe parfait avec un chemin minimum garanti
+ * entre l'entrée et la sortie, ainsi que de calculer le plus court chemin dans un labyrinthe parfait.
+ * 
+ * Cette classe utilise des algorithmes de génération (Kruskal modifié + chemin forcé) et de résolution
+ * tout en accédant à des membres privés de {@link LabyrintheParfait}
+ * via la réflexion Java.
+ * 
+ */
 public class CheminMinimum {
 
+    /**
+     * Classe interne représentant une cellule du labyrinthe par ses coordonnées (x, y).
+     * Utilisée principalement pour l'algorithme Union-Find de Kruskal.
+     */
     private static class Cell {
         int x, y;
+        
+        /** Construit une cellule avec les coordonnées données. */
         Cell(int x, int y) { this.x = x; this.y = y; }
+        
         @Override public boolean equals(Object o) {
             if (!(o instanceof Cell c)) return false;
             return x == c.x && y == c.y;
         }
+        
         @Override public int hashCode() { return x * 1000 + y; }
     }
 
-    // Union-Find
+    /**
+     * Recherche le représentant (racine) d'une cellule dans la structure Union-Find
+     * avec compression de chemin.
+     * 
+     * @param parent map associant chaque cellule à son parent
+     * @param c la cellule dont on cherche la racine
+     * @return la racine de l'ensemble contenant c
+     */
     private static Cell find(Map<Cell, Cell> parent, Cell c) {
         if (parent.get(c) != c) {
             parent.put(c, find(parent, parent.get(c)));
@@ -23,6 +47,26 @@ public class CheminMinimum {
         return parent.get(c);
     }
 
+    /**
+     * Génère un labyrinthe parfait avec un chemin d'au moins {@code longueurCheminMin} cases
+     * entre l'entrée (en haut) et la sortie (en bas).
+     * 
+     * <p>La méthode combine deux approches :</p>
+     * <ul>
+     *   <li>Un chemin long forcé est créé au début depuis l'entrée</li>
+     *   <li>L'algorithme de Kruskal est ensuite utilisé pour connecter toutes les cases restantes</li>
+     *   <li>La sortie est placée sur la cellule du bas la plus éloignée de l'entrée</li>
+     * </ul>
+     * 
+     * <p>L'accès aux champs privés de {@link LabyrintheParfait} se fait par réflexion.</p>
+     * 
+     * @param largeur largeur du labyrinthe (nombre de colonnes)
+     * @param hauteur hauteur du labyrinthe (nombre de lignes)
+     * @param longueurCheminMin longueur minimale garantie du chemin solution (doit être >= 2)
+     * @param difficulte paramètre de difficulté (non utilisé dans cette version)
+     * @return un {@link LabyrintheParfait} avec un chemin solution d'au moins {@code longueurCheminMin} cases
+     * @throws IllegalArgumentException si {@code longueurCheminMin < 2}
+     */
     public static Labyrinthe genererAvecCheminMinimum(int largeur, int hauteur,
                                                      int longueurCheminMin, Difficulte difficulte) {
         if (longueurCheminMin < 2) throw new IllegalArgumentException(">=2");
@@ -155,7 +199,17 @@ public class CheminMinimum {
         return laby;
     }
 
-    // PARCOURS EN LARGEUR pour Laby Parfait
+    /**
+     * Calcule le plus court chemin entre l'entrée et la sortie dans un labyrinthe parfait
+     * à l'aide d'un parcours en largeur (BFS).
+     * 
+     * <p>Le chemin retourné inclut à la fois l'entrée et la sortie.</p>
+     * <p>La liste est construite de la sortie vers l'entrée (premier élément = sortie, dernier = entrée).
+     * Il est conseillé d'inverser la liste si l'ordre entrée → sortie est préféré.</p>
+     * 
+     * @param lab le labyrinthe parfait dans lequel chercher le chemin
+     * @return une liste de tableaux {@code int[]{x, y}} représentant les cases du plus court chemin
+     */
     public static List<int[]> plusCourtCheminParfait(LabyrintheParfait lab) {
 
         int largeur = lab.getLARGEUR();
@@ -166,7 +220,6 @@ public class CheminMinimum {
 
         Queue<int[]> file = new LinkedList<>();
         Map<String, int[]> parent = new HashMap<>(); // clé sous la forme : "x,y" et après int[] pr les coord (values)
-
 
         file.add(entree);
         parent.put(entree[0] + "," + entree[1], null); // entrée n'a pas de parent pcq c'est le début
@@ -197,7 +250,7 @@ public class CheminMinimum {
 
         // Reconstruction du chemin depuis la sortie
         List<int[]> chemin = new ArrayList<>();
-        String key = sortie[0] + "," + sortie[1];
+        String key = sortie[0] + "," + + sortie[1];
 
         boolean fini = false;
         while (!fini) {
