@@ -95,6 +95,7 @@ Mot de passe : moebius
 
 ### Maxence
 - Amélioration affichage
+- ajout fonctionalité background
 
 
 ### Loïse
@@ -112,6 +113,8 @@ Mot de passe : moebius
 
 ### Maxence
 - Affichage (vue) du labyrinthe parfait
+- Refactor de toute les vues
+- Correction affichage
 
 ### Loïse  
 - Modification du README
