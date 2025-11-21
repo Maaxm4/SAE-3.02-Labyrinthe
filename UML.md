@@ -197,12 +197,19 @@
 ---
 
 #### 3. **LabyrintheParfaitLibreView**
-
+- **LabyrintheParfaitView(Joueur joueur, int numEtape, Difficulte diff, ProgressionController progController)** : Initialise la vue d'un labyrinthe parfait.
+- **afficher(Stage stage)** : Crée et affiche l'interface du labyrinthe parfait.
+- **vueRestrainte()** : Applique une vision limitée autour du joueur (étape 5).
+- **majMiniCarte()** :  Met à jour une carte 8x8 avec les couleurs de la vision du joueur (étape 6).
+- **majVueGlobal()** : Rend visible une zone autour du joueur et assombrit le reste (étape 6).
+- **mettreAJour(Observable o)** : Méthoe de l'interface Observateur, met à jour le jeu.
+- **texteCptMur(int cptMur)** : Retourne un message humoristique selon le nombre de fois où le joueur à foncé dans un mur.
 
 ---
 
 #### 4. **Parametre**
 
+- **afficher(Stage stage)** : Affiche l'écran des paramètres
 
 ---
 
@@ -260,6 +267,31 @@ L'équipe a choisi cette organisation pour :
 Une organisation différente (par exemple : un seul packages ou plusieurs fonctionnalités pour une même classe) aurait rendu notre code plus difficile à maintenir et tester.
 Ainsi, ce type de structure nous offrait un équilibre entre travail, clarté et extensibilité.
 Néanmoins, les classes actuelles peuvent être remanier afin de gagner en clarté du code et en efficacité.
+
+--- 
+
+Choix pour le Jalon 2 :
+
+Nous avons choisi de nous concentrer sur la refonte complète de la génération et de l’affichage des labyrinthes parfaits, tout en introduisant des modes de jeu plus **immersifs** et **variés**.
+Nous avons créé la classe `LabyrintheParfait` qui implémente une génération de labyrinthe parfait via l’algorithme de *parcours en profondeur randomisé* , garantissant l’unicité du chemin solution et l’absence de boucles. Cette structure nous a permis d’ajouter facilement des fonctionnalités avancées comme le retrait ciblé de murs et la construction dynamique de la grille visible.
+Côté affichage, `LabyrintheParfaitView` remplace l’ancien affichage basique par une interface riche :
+
+- utilisation d’images (joueur, chemin, fond) pour une meilleure immersion,
+- adaptation automatique de la taille des cases à la résolution de l’écran,
+- plein écran natif,
+- compteur de mouvements et messages humoristiques en cas de collision avec un mur.
+
+Nous avons également implémenté de **nouvelles mécaniques** selon l’étape :
+
+- Étape 4 : labyrinthe parfait, 
+- Étape 5 : labyrinthe parfait + vue restreinte avec un rayon variable selon la difficulté,
+- Étape 6 : labyrinthe parfait + combinaison d’une mini-carte 8×8 en temps réel et d’une zone éclairée autour du joueur.
+
+Le mode **libre** réutilisera cette base tout en supprimant les contraintes de progression et de vision limitée, offrant ainsi une expérience détendue et contemplative.
+Enfin, l’ajout d’un écran Paramètres avec changement de thème (9 fonds différents) et la centralisation des styles via ThemeManager permettent une personnalisation immédiate de l’ambiance visuelle, sans redémarrage.
+
+Ces choix nous ont permis de proposer une expérience bien plus riche, immersive et modulable que lors du Jalon 1, tout en conservant une architecture propre..
+
 
 Pour conclure, cet UML nous a permis d'assurer à l'équipe une base de développement cohérente tout au long du projet.
 Chaque membre de l'équipe a pu travailler de manière efficace sur des tâches précises, et selon les compétences de chacuns.
