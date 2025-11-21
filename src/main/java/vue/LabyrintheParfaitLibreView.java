@@ -73,12 +73,14 @@ public class LabyrintheParfaitLibreView implements Observateur {
                 GridPane.setMargin(spCase, Insets.EMPTY);
 
                 // Murs en bordures
+                Color murColor = Color.web("#4E342E");
+                double epaisseur = 0.8;
                 boolean murHaut = (y == 0) || laby.murHorizontaux[y - 1][x];
                 boolean murBas = (y == laby.getHAUTEUR() - 1) || laby.murHorizontaux[y][x];
                 boolean murGauche = (x == 0) || laby.mursVerticaux[x - 1][y];
                 boolean murDroite = (x == laby.getLARGEUR() - 1) || laby.mursVerticaux[x][y];
-                spCase.setBorder(new Border(new BorderStroke(Color.BROWN, BorderStrokeStyle.SOLID, CornerRadii.EMPTY,
-                        new BorderWidths(murHaut ? 2 : 0, murDroite ? 2 : 0, murBas ? 2 : 0, murGauche ? 2 : 0))));
+                spCase.setBorder(new Border(new BorderStroke(Color.BLACK, BorderStrokeStyle.SOLID, CornerRadii.EMPTY,
+                        new BorderWidths(murHaut ? epaisseur : 0, murDroite ? epaisseur : 0, murBas ? epaisseur : 0, murGauche ? epaisseur : 0))));
 
                 // Fond chemin
                 ImageView cheminView = new ImageView(imgChemin);

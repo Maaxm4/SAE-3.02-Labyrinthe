@@ -22,14 +22,11 @@ public class Parametre {
                 "Fond rouge",
                 "Fond vert",
                 "Fond violet",
-                "Fond noir",
-                "Fond blanc",
+                "Fond jaune",
                 "Fond sunrise",
                 "Fond gamer",
                 "Fond nature",
-                "Fond ambiance chaude",
-                "Fond cyberpunk",
-                "Fond glass"
+                "Fond ambiance chaude"
         );
         choixBackground.getStyleClass().add("combo-theme");
 
@@ -71,13 +68,9 @@ public class Parametre {
                     region.setId("background-violet");
                     ThemeManager.setCurrentBackground("background-violet");
                     break;
-                case "Fond noir":
-                    region.setId("background-noir");
-                    ThemeManager.setCurrentBackground("background-noir");
-                    break;
-                case "Fond blanc":
-                    region.setId("background-blanc");
-                    ThemeManager.setCurrentBackground("background-blanc");
+                case "Fond jaune":
+                    region.setId("background-jaune");
+                    ThemeManager.setCurrentBackground("background-jaune");
                     break;
                 case "Fond sunrise":
                     region.setId("background-sunrise");
@@ -94,14 +87,6 @@ public class Parametre {
                 case "Fond ambiance chaude":
                     region.setId("background-chaude");
                     ThemeManager.setCurrentBackground("background-chaude");
-                    break;
-                case "Fond cyberpunk":
-                    region.setId("background-cyberpunk");
-                    ThemeManager.setCurrentBackground("background-cyberpunk");
-                    break;
-                case "Fond glass":
-                    region.setId("background-glass");
-                    ThemeManager.setCurrentBackground("background-glass");
                     break;
             }
         });
