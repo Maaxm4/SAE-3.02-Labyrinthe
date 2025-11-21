@@ -124,3 +124,4 @@ Mot de passe : moebius
 - Mise à jour des tests (tests des nouvelles classes)
 - Refactoring : rendre plus efficace la génération des labyrinthes efficace
 - Début de "nettoyage" de code pour qu'il soit plus lisible et plus propre
+- Parcours du plus court chemin pour labyrinthe parfait
