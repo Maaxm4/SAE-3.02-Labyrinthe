@@ -16,19 +16,11 @@
 }
 
 #background-chaude {
-    -fx-background-color: linear-gradient(to bottom right, #e52d27, #ff512f);
-}
-
-#background-cyberpunk {
-    -fx-background-color: linear-gradient(to bottom right, #000428, #004e92);
-}
-
-#background-glass {
-    -fx-background-color: linear-gradient(to bottom, #ffffff, #bdc3c7, #2c3e50);
+    -fx-background-color: linear-gradient(to bottom right, #FF6B5C, #FF8C42);
 }
 
 #background-rouge {
-    -fx-background-color: #E74C3C;
+    -fx-background-color: #FF6B6B;
 }
 
 #background-vert {
@@ -43,12 +35,8 @@
     -fx-background-color: #9B59B6;
 }
 
-#background-noir {
-    -fx-background-color: #2C3E50;
-}
-
-#background-blanc {
-    -fx-background-color: #F7F9FA;
+#background-jaune {
+    -fx-background-color: #B8860B;
 }
 
 

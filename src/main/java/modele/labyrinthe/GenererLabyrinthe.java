@@ -20,6 +20,11 @@ public class GenererLabyrinthe {
         Parcours prc = new Parcours(laby);
         List<Case> chemin = prc.genererChemin();
 
+        for(Case c : chemin){
+            c.setMur(false);
+            c.setChemin(true);
+        }
+
         Random rand = new Random();
 
         // Création de la grille
@@ -27,21 +32,18 @@ public class GenererLabyrinthe {
             for (int y = 0; y < hauteur; y++) {
                 Case c = laby.getCase(x, y);
 
-                // Entrée et sortie
-                if (chemin.contains(c)) {
-                    c.setMur(false);
-                    c.setChemin(true);
-                }
                 // Murs sur les côtés
-                else if (x == 0 || x == largeur - 1 || y == 0 || y == hauteur - 1) {
-                    c.setMur(true);
-                }
-                // Murs aléatoires à l'intérieur
-                else {
-                    c.setMur(rand.nextDouble() < pourcentageMurs);
-                }
+                if(!c.estChemin()){
+                    if (x == 0 || x == largeur - 1 || y == 0 || y == hauteur - 1) {
+                        c.setMur(true);
+                    }
+                    // Murs aléatoires à l'intérieur
+                    else {
+                        c.setMur(rand.nextDouble() < pourcentageMurs);
+                    }
 
-                laby.getGrille()[x][y] = c;
+                    laby.getGrille()[x][y] = c;
+                }
             }
         }
         return laby;
@@ -95,13 +97,14 @@ public class GenererLabyrinthe {
     }
 
 
-    public static void main(String[] args) {
-        //LabyrintheParfait lab = GenererLabyrinthe.genererParfait(15, 20,10);
-        //lab.afficher();
-
-        
-        //LabyrintheParfait lab = (LabyrintheParfait) 
-        //CheminMinimum.genererAvecCheminMinimum(21, 21, 80, Difficulte.FACILE);
-        //lab.afficher();
-    }
+//    public static void main(String[] args) {
+//        LabyrintheParfait lab = GenererLabyrinthe.genererParfait(15, 20,10);
+//        System.out.println("Chemin minimal : "+CheminMinimum.plusCourtCheminParfait(lab).size());
+//        lab.afficher();
+//
+//
+//
+////        CheminMinimum.genererAvecCheminMinimum(5, 5, 11, Difficulte.FACILE);
+////        lab.afficher();
+//    }
 }

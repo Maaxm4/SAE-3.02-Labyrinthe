@@ -2,6 +2,18 @@ package modele.labyrinthe;
 
 import java.util.*;
 
+/**
+ * Représente un labyrinthe parfait (sans boucle, une seule solution).
+ * Hérite de {@link Labyrinthe} et implémente une structure basée sur des tableaux
+ * de murs horizontaux et verticaux.
+ *
+ * <p>Le labyrinthe est généré avec une distance minimale garantie entre l’entrée
+ * et la sortie grâce au paramètre {@code CHEMINMIN}.</p>
+ *
+ * <p>La grille d’affichage (utilisée par la vue) peut être reconstruite à partir
+ * des murs via {@link #construireGrilleDepuisMurs()}.</p>
+ *
+ */
 public class LabyrintheParfait extends Labyrinthe{
 //    private final int super.getLARGEUR(), super.getHAUTEUR();
     private final double CHEMINMIN;
@@ -12,7 +24,14 @@ public class LabyrintheParfait extends Labyrinthe{
     private int[] coordSortie;
     private int[] coordJoueur;
 
-    /* Constructeur */
+    /**
+     * Construit un labyrinthe parfait vide avec tous les murs fermés.
+     * L’entrée et la sortie sont placées aléatoirement sur les bordures haute et basse.
+     *
+     * @param largeur  largeur du labyrinthe (nombre de cases)
+     * @param hauteur  hauteur du labyrinthe (nombre de cases)
+     * @param cheminMin distance minimale souhaitée entre entrée et sortie
+     */
     public LabyrintheParfait(int largeur, int hauteur, double cheminMin){
         super(largeur,hauteur,null);
         this.CHEMINMIN = cheminMin;
@@ -41,40 +60,56 @@ public class LabyrintheParfait extends Labyrinthe{
 
     /*Getters et Setters */
 
+    /** @return les coordonnées {x, y} de l’entrée */
     public int[] getCoordEntree() {
         return coordEntree;
     }
 
+    /** @return les coordonnées {x, y} de la sortie */
     public int[] getCoordSortie() {
         return coordSortie;
     }
 
+    /** @param coordSortie nouvelles coordonnées de la sortie */
     public void setCoordSortie(int[] coordSortie) {
         this.coordSortie = coordSortie;
     }
 
+    /** @param coordEntree nouvelles coordonnées de l’entrée */
     public void setCoordEntree(int[] coordEntree) {
         this.coordEntree = coordEntree;
     }
 
+    /** @return la position actuelle {x, y} du joueur */
     public int[] getCoordJoueur() {
         return coordJoueur;
     }
 
+    /** @param coordJoueur nouvelle position du joueur */
     public void setCoordJoueur(int[] coordJoueur) {
         this.coordJoueur = coordJoueur;
     }
 
+    /** @return la hauteur du labyrinthe */
     public int getHAUTEUR() {
         return super.getHAUTEUR();
     }
 
+    /** @return la largeur du labyrinthe */
     public int getLARGEUR() {
         return super.getLARGEUR();
     }
 
     /*Méthodes :*/
 
+    /**
+     * Supprime le mur entre deux cases adjacentes.
+     *
+     * @param x1 x de la première case
+     * @param y1 y de la première case
+     * @param x2 x de la seconde case
+     * @param y2 y de la seconde case
+     */
     public void enleverMur(int x1, int y1, int x2, int y2){ //coordonnées des deux cellules
         if(y1==y2){
             int minX = Math.min(x1, x2);
@@ -85,6 +120,10 @@ public class LabyrintheParfait extends Labyrinthe{
         }
     }
 
+    /**
+     * Affiche le labyrinthe dans la console avec des caractères ASCII.
+     * E = entrée, S = sortie, espaces = chemin, | et - = murs.
+     */
     public void afficher() {
         // Affichage la ligne du haut
         for (int x = 0; x < super.getLARGEUR(); x++) System.out.print("+---");
@@ -123,6 +162,14 @@ public class LabyrintheParfait extends Labyrinthe{
         System.out.println("+");
     }
 
+    /**
+     * Calcule la distance minimale (en nombre de cases) entre l’entrée et la case donnée.
+     * Utilise un BFS interne.
+     *
+     * @param sx coordonnée x de la case cible
+     * @param sy coordonnée y de la case cible
+     * @return distance depuis l’entrée, ou {@link Integer#MAX_VALUE} si inaccessible
+     */
     private int distanceDepuisEntree(int sx, int sy) {
         Queue<int[]> queue = new LinkedList<>();
         boolean[][] visited = new boolean[super.getLARGEUR()][super.getHAUTEUR()];
@@ -160,7 +207,16 @@ public class LabyrintheParfait extends Labyrinthe{
         return Integer.MAX_VALUE;
     }
 
-    private boolean murEntreCases(int x1, int y1, int x2, int y2){
+    /**
+     * Vérifie s’il existe un mur entre deux cases adjacentes.
+     *
+     * @param x1 x de la première case
+     * @param y1 y de la première case
+     * @param x2 x de la seconde case
+     * @param y2 y de la seconde case
+     * @return true s’il y a un mur, false sinon
+     */
+    public boolean murEntreCases(int x1, int y1, int x2, int y2){
         if(x1 == x2){ // déplacement vertical
             int minY = Math.min(y1, y2);
             return murHorizontaux[minY][x1];
@@ -170,6 +226,12 @@ public class LabyrintheParfait extends Labyrinthe{
         }
     }
 
+    /**
+     * Déplace le joueur dans la direction indiquée si aucun mur ne bloque le passage.
+     * Notifie les observateurs après un déplacement valide.
+     *
+     * @param dir direction du déplacement
+     */
     public void deplacerJoueur(Direction dir) {
         int x = coordJoueur[0];
         int y = coordJoueur[1];
@@ -197,6 +259,10 @@ public class LabyrintheParfait extends Labyrinthe{
     }
 
 
+    /**
+     * Place la sortie sur une case du bas respectant la distance minimale {@link #CHEMINMIN}.
+     * Lance une exception si aucune case valide n’est trouvée.
+     */
     private void placerSortieAvecDistanceMin() {
         List<int[]> candidats = new ArrayList<>();
 
@@ -216,6 +282,10 @@ public class LabyrintheParfait extends Labyrinthe{
         this.coordSortie = candidats.get(r.nextInt(candidats.size()));
     }
 
+   /**
+    * Construit une grille d’affichage agrandie (avec murs visibles) à partir des tableaux
+    * de murs horizontaux et verticaux. Utilisée pour l’affichage graphique.
+    */
    public void construireGrilleDepuisMurs() {
         int W = super.getLARGEUR()/2;
         int H = super.getHAUTEUR()/2;
@@ -263,6 +333,8 @@ public class LabyrintheParfait extends Labyrinthe{
         }
         this.grille = g;
     }
+    
+    /** @return la grille d’affichage construite (ou null si pas encore appelée) */
     public Case[][] getGrille() { return grille; }
 
 }

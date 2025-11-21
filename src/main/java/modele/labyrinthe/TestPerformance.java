@@ -6,7 +6,29 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Classe de test de performance pour comparer :
+ * <ul>
+ *   <li>Le temps de génération de labyrinthes aléatoires (non parfaits) selon le pourcentage de murs</li>
+ *   <li>Le coût de construction de la grille d’affichage {@code Case[][]} à partir de la structure optimisée
+ *       (tableaux booléens de murs) dans {@link LabyrintheParfait}</li>
+ * </ul>
+ *
+ * <p>Ce programme mesure les temps moyens sur plusieurs essais et affiche les résultats sous forme de tableaux Markdown.</p>
+ *
+ */
 public class TestPerformance {
+    
+    /**
+     * Point d’entrée du programme.
+     * Exécute deux séries de benchmarks :
+     * <ol>
+     *   <li>Influence du pourcentage de murs sur la génération aléatoire</li>
+     *   <li>Comparaison entre la création du labyrinthe (structure interne) et la construction de la grille d’affichage</li>
+     * </ol>
+     *
+     * @param args arguments en ligne de commande (non utilisés)
+     */
     public static void main(String[] args) {
 
     int[] ns = {20, 40, 60, 80, 100};
@@ -60,42 +82,59 @@ public class TestPerformance {
 }
 
 
-private static double mesureTempsAleatoire(int largeur, int hauteur, double pourcentageMurs, int essais) {
-    long total = 0;
-    Random r = new Random(123); 
+    /**
+     * Mesure le temps moyen nécessaire pour générer un labyrinthe aléatoire
+     * (non parfait) avec un pourcentage donné de murs conservés.
+     * <p>
+     * La génération consiste à :
+     * <ul>
+     *   <li>Initialiser tous les murs à {@code true}</li>
+     *   <li>Construire une liste de tous les murs possibles</li>
+     *   <li>Mélanger cette liste et retirer un nombre calculé de murs</li>
+     * </ul>
+     *
+     * @param largeur         largeur du labyrinthe
+     * @param hauteur          hauteur du labyrinthe
+     * @param pourcentageMurs  proportion de murs à conserver (ex: 0.20 = 20%)
+     * @param essais           nombre d’exécutions pour calculer la moyenne
+     * @return temps moyen en millisecondes
+     */
+    private static double mesureTempsAleatoire(int largeur, int hauteur, double pourcentageMurs, int essais) {
+        long total = 0;
+        Random r = new Random(123); 
 
-    for (int i = 0; i < essais; i++) {
-        long debut = System.nanoTime();
+        for (int i = 0; i < essais; i++) {
+            long debut = System.nanoTime();
 
-        boolean[][] mursV = new boolean[largeur - 1][hauteur];
-        boolean[][] mursH = new boolean[hauteur - 1][largeur];
+            boolean[][] mursV = new boolean[largeur - 1][hauteur];
+            boolean[][] mursH = new boolean[hauteur - 1][largeur];
 
-        int totalMurs = (largeur - 1) * hauteur + (hauteur - 1) * largeur;
-        int mursARetirer = (int) (totalMurs * (1.0 - pourcentageMurs));
+            int totalMurs = (largeur - 1) * hauteur + (hauteur - 1) * largeur;
+            int mursARetirer = (int) (totalMurs * (1.0 - pourcentageMurs));
 
-        
-        for (boolean[] row : mursV) Arrays.fill(row, true);
-        for (boolean[] row : mursH) Arrays.fill(row, true);
+            
+            for (boolean[] row : mursV) Arrays.fill(row, true);
+            for (boolean[] row : mursH) Arrays.fill(row, true);
 
-        
-        List<int[]> listeMurs = new ArrayList<>();
-        for (int x = 0; x < largeur - 1; x++)
-            for (int y = 0; y < hauteur; y++)
-                listeMurs.add(new int[]{x, y, 0}); 
-        for (int x = 0; x < largeur; x++)
-            for (int y = 0; y < hauteur - 1; y++)
-                listeMurs.add(new int[]{x, y, 1}); 
+            
+            List<int[]> listeMurs = new ArrayList<>();
+            for (int x = 0; x < largeur - 1; x++)
+                for (int y = 0; y < hauteur; y++)
+                    listeMurs.add(new int[]{x, y, 0}); 
+            for (int x = 0; x < largeur; x++)
+                for (int y = 0; y < hauteur - 1; y++)
+                    listeMurs.add(new int[]{x, y, 1}); 
 
-        Collections.shuffle(listeMurs, r);
-        for (int k = 0; k < mursARetirer; k++) {
-            int[] m = listeMurs.get(k);
-            if (m[2] == 0) mursV[m[0]][m[1]] = false;
-            else mursH[m[1]][m[0]] = false;
+            Collections.shuffle(listeMurs, r);
+            for (int k = 0; k < mursARetirer; k++) {
+                int[] m = listeMurs.get(k);
+                if (m[2] == 0) mursV[m[0]][m[1]] = false;
+                else mursH[m[1]][m[0]] = false;
+            }
+
+            long fin = System.nanoTime();
+            total += (fin - debut);
         }
-
-        long fin = System.nanoTime();
-        total += (fin - debut);
+        return total / (double) essais / 1_000_000.0;
     }
-    return total / (double) essais / 1_000_000.0;
-}
 }

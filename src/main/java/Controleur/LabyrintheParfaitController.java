@@ -124,8 +124,4 @@ public class LabyrintheParfaitController {
         }
         return true; // Déplacement diagonal impossible
     }
-
-    public enum Direction {
-        HAUT, BAS, GAUCHE, DROITE
-    }
 }

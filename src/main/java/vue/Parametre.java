@@ -22,27 +22,25 @@ public class Parametre {
                 "Fond rouge",
                 "Fond vert",
                 "Fond violet",
-                "Fond noir",
-                "Fond blanc",
+                "Fond jaune",
                 "Fond sunrise",
                 "Fond gamer",
                 "Fond nature",
-                "Fond ambiance chaude",
-                "Fond cyberpunk",
-                "Fond glass"
+                "Fond ambiance chaude"
         );
         choixBackground.getStyleClass().add("combo-theme");
+        choixBackground.setPromptText("Choisir un fond");
 
 
         // === Boutons ===
-        Button annuler = new Button("Annuler");
-        annuler.getStyleClass().add("button-principal");
+        Button retour = new Button("Retour");
+        retour.getStyleClass().add("button-principal");
 
         // Partie du haut ou du centre (au choix)
         VBox centre = new VBox(20, choixBackground);
         centre.setAlignment(Pos.CENTER);
 
-        HBox bas = new HBox(annuler);
+        HBox bas = new HBox(retour);
         bas.setAlignment(Pos.BOTTOM_RIGHT);
         bas.setPadding(new Insets(20));
 
@@ -71,13 +69,9 @@ public class Parametre {
                     region.setId("background-violet");
                     ThemeManager.setCurrentBackground("background-violet");
                     break;
-                case "Fond noir":
-                    region.setId("background-noir");
-                    ThemeManager.setCurrentBackground("background-noir");
-                    break;
-                case "Fond blanc":
-                    region.setId("background-blanc");
-                    ThemeManager.setCurrentBackground("background-blanc");
+                case "Fond jaune":
+                    region.setId("background-jaune");
+                    ThemeManager.setCurrentBackground("background-jaune");
                     break;
                 case "Fond sunrise":
                     region.setId("background-sunrise");
@@ -95,19 +89,11 @@ public class Parametre {
                     region.setId("background-chaude");
                     ThemeManager.setCurrentBackground("background-chaude");
                     break;
-                case "Fond cyberpunk":
-                    region.setId("background-cyberpunk");
-                    ThemeManager.setCurrentBackground("background-cyberpunk");
-                    break;
-                case "Fond glass":
-                    region.setId("background-glass");
-                    ThemeManager.setCurrentBackground("background-glass");
-                    break;
             }
         });
 
 
-        annuler.setOnAction(e -> new HomeView().start(stage));
+        retour.setOnAction(e -> new HomeView().start(stage));
 
         BorderPane bp = new BorderPane();
         bp.setCenter(centre);
