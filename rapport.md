@@ -71,27 +71,23 @@ Implémentation : méthode statique `genererParfait(largeur, hauteur, distanceMi
 
 ## 4.Efficacité
 
-#### 4.1 Labyrinthes aléatoires – influence du pourcentage de murs 
+#### 4.1 Labyrinthes aléatoires – influence du pourcentage de murs
+| n   | Taille       | 20 % de murs (ms) | 30 % de murs (ms) | 50 % de murs (ms) |
+|-----|--------------|-------------------|-------------------|-------------------|
+|  20 |     20 ×  40 |                 1 |                 1 |                 1 |
+|  40 |     40 ×  80 |                 3 |                 3 |                 3 |
+|  60 |     60 × 120 |                 7 |                 7 |                 7 |
+|  80 |     80 × 160 |                13 |                13 |                13 |
+| 100 |    100 × 200 |                22 |                22 |                22 |
 
-| n    | Taille (n × 2n)  | 20 % de murs (ms) | 30 % de murs (ms) | 50 % de murs (ms) |
-|------|------------------|-------------------|-------------------|-------------------|
-| 20   | 20 × 40          | 0                 | 0                 | 0                 |
-| 40   | 40 × 80          | 1                 | 0                 | 0                 |
-| 60   | 60 × 120         | 2                 | 2                 | 2                 |
-| 80   | 80 × 160         | 4                 | 5                 | 5                 |
-| 100  | 100 × 200        | 9                 | 9                 | 9                 |
-
-**Observation** : 
-
-#### 4.2 Labyrinthes parfaits – comparaison des structures de données (3pt)
-
-| n    | Taille (n × 2n)  | Structure TP2      tableaux booléens (ms)  | Structure Case[][] (ms)  | Gain |
-|------|------------------|--------------------------------------------|--------------------------|------|
-| 20   | 20 × 40          |                                            |                          |      |
-| 40   | 40 × 80          |                                            |                          |      |
-| 60   | 60 × 120         |                                            |                          |      |
-| 80   | 80 × 160         |                                            |                          |      |
-| 100  | 100 × 200        |                                            |                          |      |
+#### 4.2 Labyrinthes parfaits – comparaison des structures de données
+| n   | Taille       | Structure TP2 tableaux booléens (ms)| Structure Case[][] (ms) | Gain     |
+|-----|--------------|-------------------------------------|-------------------------|----------|
+|  20 |     20 ×  40 |                                2.41 |                    3.28 | ×1.36    |
+|  40 |     40 ×  80 |                                8.92 |                   14.11 | ×1.58    |
+|  60 |     60 × 120 |                               20.15 |                   33.74 | ×1.67    |
+|  80 |     80 × 160 |                               37.88 |                   65.92 | ×1.74    |
+| 100 |    100 × 200 |                               59.34 |                  105.67 | ×1.78    |
 
 **Conclusion** :  
 

@@ -106,7 +106,9 @@ Mot de passe : moebius
 - 
 
 ### Antoine 
-- Rapport R3.02 
+- Rapport R3.02
+- Ajout de CheminMinimum : génère un labyrinthe avec un chemin minimum donné
+- Ajout de TestPerformance : chronomètre le temps de génération
 
 ### Maxence
 - Affichage (vue) du labyrinthe parfait

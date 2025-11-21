@@ -100,8 +100,8 @@ public class GenererLabyrinthe {
         //lab.afficher();
 
         
-        LabyrintheParfait lab = (LabyrintheParfait) 
-        CheminMinimum.genererAvecCheminMinimum(21, 21, 80, Difficulte.FACILE);
-        lab.afficher();
+        //LabyrintheParfait lab = (LabyrintheParfait) 
+        //CheminMinimum.genererAvecCheminMinimum(21, 21, 80, Difficulte.FACILE);
+        //lab.afficher();
     }
 }
